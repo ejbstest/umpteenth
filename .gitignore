@@ -1,0 +1,20 @@
+node_modules/
+dist/
+coverage/
+.vite/
+.vitest/
+test-results/
+playwright-report/
+blob-report/
+__screenshots__/
+*.log
+.DS_Store
+.env
+.env.*
+*.local
+
+# Real exports live here. Never commit, log, or send anything from it.
+private/
+
+# Generated large fixtures
+fixtures/large/

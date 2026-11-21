@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Afterword share card</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&amp;family=Hedvig+Letters+Serif&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1080px; height: 1350px; box-sizing: border-box; padding: 88px 88px 72px; background: #16203A; color: #EEF1F5; font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<span style="font-family: 'Hedvig Letters Serif', Georgia, serif; font-size: 34px">Afterword</span>
+<span style="font-size: 26px; color: #B9C2D6">February to November 2026</span>
+</div>
+
+<h1 style="margin: 96px 0 0; max-width: 16ch; font-family: 'Hedvig Letters Serif', Georgia, serif; font-weight: 400; font-size: 92px; line-height: 1.02; letter-spacing: -0.025em">I re-explained my voice to AI 195 times this year.</h1>
+
+<div role="img" aria-label="Signature of about 300 conversations, colored where friction happened" style="display: flex; align-items: flex-end; gap: 1px; height: 236px; margin: 84px 0 0; border-bottom: 2px solid #3A4766">
+<sc-for list="{{ticks}}" as="t" hint-placeholder-count="300">
+<div style="{{t.style}}"></div>
+</sc-for>
+</div>
+<div aria-hidden="true" style="display: flex; justify-content: space-between; padding: 14px 0 0; font-size: 22px; color: #B9C2D6">
+<sc-for list="{{months}}" as="m" hint-placeholder-count="10">
+<span>{{m}}</span>
+</sc-for>
+</div>
+
+<ul style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 48px; margin: 64px 0 0; padding: 0; list-style: none">
+<sc-for list="{{types}}" as="k" hint-placeholder-count="5">
+<li style="display: grid; grid-template-columns: 26px 118px minmax(0, 1fr); align-items: center; gap: 14px">
+<span aria-hidden="true" style="{{k.glyph}}"></span>
+<span style="font-family: 'Hedvig Letters Serif', Georgia, serif; font-size: 52px; line-height: 1; font-variant-numeric: tabular-nums">{{k.count}}</span>
+<span style="font-size: 26px; line-height: 1.25; color: #DCE2EE">{{k.label}}</span>
+</li>
+</sc-for>
+</ul>
+
+<div style="margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding-top: 40px; border-top: 2px solid #3A4766">
+<p style="margin: 0; max-width: 30ch; font-size: 24px; line-height: 1.4; color: #DCE2EE">Made with Afterword. My chats never left my browser.</p>
+<span style="font-size: 24px; color: #B9C2D6">[afterword URL]</span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1080,"height":1350}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var clips = {
+      circle: 'circle(50%)',
+      square: 'inset(0)',
+      triangle: 'polygon(50% 0, 100% 100%, 0 100%)',
+      diamond: 'polygon(50% 0, 100% 50%, 50% 100%, 0 50%)',
+      cross: 'polygon(35% 0, 65% 0, 65% 35%, 100% 35%, 100% 65%, 65% 65%, 65% 100%, 35% 100%, 35% 65%, 0 65%, 0 35%, 35% 35%)'
+    };
+    var base = [
+      { id: 'voice', color: '#8FA8F5', shape: 'circle', count: 195, label: 'times I re-explained my voice' },
+      { id: 'length', color: '#4FC2B8', shape: 'square', count: 101, label: 'times I asked for shorter' },
+      { id: 'handoff', color: '#E0A35A', shape: 'diamond', count: 95, label: 'times I rebuilt the context' },
+      { id: 'tells', color: '#C39BEF', shape: 'triangle', count: 62, label: 'times I removed AI tells' },
+      { id: 'format', color: '#B5C27A', shape: 'cross', count: 36, label: 'times I fixed the format' }
+    ];
+    var types = base.map(function (t) {
+      return { count: t.count, label: t.label,
+        glyph: 'display: inline-block; width: 22px; height: 22px; background: ' + t.color + '; clip-path: ' + clips[t.shape] };
+    });
+    var s = 20261119;
+    function rnd() { s = (s * 1103515245 + 12345) % 2147483648; return s / 2147483648; }
+    var weights = {
+      voice:   [0.06, 0.14, 0.22, 0.24, 0.18, 0.12, 0.07, 0.06, 0.05, 0.04],
+      length:  [0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08],
+      handoff: [0.02, 0.03, 0.04, 0.05, 0.07, 0.09, 0.12, 0.16, 0.2, 0.22],
+      tells:   [0.01, 0.02, 0.02, 0.03, 0.04, 0.05, 0.07, 0.09, 0.11, 0.12],
+      format:  [0.03, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04]
+    };
+    var colorOf = {};
+    base.forEach(function (t) { colorOf[t.id] = t.color; });
+    var order = ['voice', 'length', 'handoff', 'tells', 'format'];
+    var ticks = [];
+    var N = 300;
+    for (var i = 0; i < N; i++) {
+      var m = Math.min(9, Math.floor(i / N * 10));
+      var h = Math.round(30 + Math.pow(rnd(), 1.6) * 200);
+      var color = '#3A4766';
+      var r = rnd();
+      var acc = 0;
+      for (var k = 0; k < order.length; k++) {
+        acc += weights[order[k]][m];
+        if (r < acc) { color = colorOf[order[k]]; break; }
+      }
+      var w = color === '#3A4766' ? '1px' : '2px';
+      ticks.push({ style: 'flex: 1 1 0; min-width: ' + w + '; height: ' + h + 'px; background: ' + color + '; border-radius: 1px' });
+    }
+    return {
+      types: types,
+      ticks: ticks,
+      months: ['Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov']
+    };
+  }
+}
+</script>
+</body>
+</html>

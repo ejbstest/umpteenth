@@ -1,0 +1,91 @@
+# Afterword build plan
+
+Written 2026-11-21. The build prompt wins over the specs where they conflict. Decisions and their reasons are in [DECISIONS.md](DECISIONS.md).
+
+## Milestones
+
+Each milestone ends with its acceptance tests green, a commit, and (from M4) reviewed screenshots.
+
+| Milestone | Scope | Acceptance |
+|---|---|---|
+| **M1. Parsers** (`packages/parsers`) | ChatGPT, Claude, generic JSONL and `messages[]`. Beta: Claude Code, Codex CLI, Gemini Takeout, per-thread Markdown (Perplexity). Content-based detection, typed blocks, streaming worker with progress, redaction pass with report. | Fixtures match snapshots (branched ChatGPT, Claude with non-text blocks). A 300 MB synthetic export parses in a worker with progress events and no main-thread long task over 200 ms. A test fails on any network call from parser code. Unknown input returns `unknown` with a warning. |
+| **M2. Detection and stats** (`packages/detect`, `packages/analyze`) | Versioned JSON rule packs for ten friction types. Per-type counts, monthly and per-conversation series, follow-up share, top n-grams, 3–10 user-only snippets, extra-turn estimate. Usage profile. Opt-in semantic layer: Transformers.js embeddings, IndexedDB cache, density clustering, n-gram labels, promote a cluster to a custom rule. | ≥90% recall and ≥85% precision per type on a seeded export (table printed in CI). The semantic pass finds a seeded hidden cluster the rules miss. A test proves assistant text is never shown as the user's words. |
+| **M3. Fixes** (`packages/fixes`, `packages/llm`) | Deterministic templates: ChatGPT and Claude instructions with live limits, CLAUDE.md, AGENTS.md, memory candidates, SKILL.md folders, voice guide, Baton handoff. Optional LLM polish (WebLLM local, or your own Anthropic, OpenAI or Gemini key) with a send preview. | Instructions stay within limits. Every line links to its evidence. Skill folders validate. LLM off by default, and the send preview appears before any request (Playwright, mocked provider). |
+| **M4. Web app** (`apps/web`) | All screens and states. The report and the portrait share card must match `docs/design/*.dc.html`. | Side-by-side screenshots at 1440 px against the references, with deviations listed in DESIGN.md. Zero axe violations on every screen. Baselines at 390, 768, 1024 and 1440 px. |
+| **M5. Share, history, comparison** | SVG to PNG export with embedded fonts, copy image, Markdown and single-file HTML report, fixes zip, saved audits, compare, delete all. | PNGs exactly 1080×1350 and 1200×630. PNG text matches the screen within a pixel-diff tolerance. Comparison math unit-tested. |
+| **M6. P2 client features** | Replay check (labeled heuristic), before and after with your own key, team aggregate export and merge. | The aggregate JSON contains no message text. A merge of three synthetic aggregates renders. |
+| **M7. Privacy, performance, release** | CSP that widens only on opt-in, service worker with offline mode, air-gapped Playwright run, performance budgets, README with demo GIF, social preview, DESIGN.md, Netlify config (no deploy). | Air-gapped audit passes end to end. FCP < 1.5 s, 50 MB rules-only analysis < 30 s, no main-thread task > 200 ms. |
+| **M8. Optional** (only if asked) | Afterword index backend and Tauri desktop: designs and flagged stubs only, no cloud resources. | — |
+
+## Status
+
+| Milestone | State | Notes |
+|---|---|---|
+| M1 | Done 2026-11-21 | 68 Node tests and 2 browser tests. 300 MB parsed in a worker in 2.5 s, longest main-thread task 0 ms. Spec 01's `cep` CLI is not in this prompt's M1 and is deferred to when the package is published |
+| M2–M8 | Not started | |
+
+## Packages (versions checked on npm, 2026-11-21)
+
+Exact versions get pinned in the lockfile. `pnpm-workspace.yaml` sets `minimumReleaseAge` to 7 days, so a release published this week can't be installed. Supply-chain attacks are usually caught within that window.
+
+| Package | Latest checked | Use | Notes |
+|---|---|---|---|
+| pnpm | 12.22.0 (pinned 12.20.0) | Workspaces | Pinned through corepack in `packageManager` |
+| typescript | 7.0.2 latest, **6.0.3 used** | Strict typecheck | `typescript-eslint` 8.73 supports only `<6.1.0`. Move to 7 when it does |
+| vite | 8.3.8 | App build, worker bundling | Node `^20.19 \|\| >=22.12` |
+| react, react-dom | 19.3.1 | UI | |
+| react-router | 8.5.2 | Routes | Library mode, no framework/SSR |
+| zustand | 5.1.0 | App state | |
+| tailwindcss, @tailwindcss/vite | 4.3.5 | Styling, tokens in `@theme` | |
+| idb | 8.0.4 | IndexedDB wrapper | |
+| comlink | 4.4.2 | Worker RPC | Last release 2024-11, but stable, small and widely used. A risk noted below |
+| fflate | 0.8.3 | Streaming unzip, zip export | MIT, no dependencies. Chosen over JSZip (dual MIT/GPL, no streaming inflate) |
+| yaml | 2.9.1 | SKILL.md front matter validation (M3) | |
+| vitest, @vitest/browser-playwright | 5.1.1 | Unit tests, browser tests for the worker | |
+| @playwright/test | 1.65.x | E2E, screenshots | |
+| @axe-core/playwright | 4.14.0 | Accessibility | MPL-2.0, dev only |
+| @huggingface/transformers | 4.3.2 | Embeddings (M2, opt-in) | |
+| @mlc-ai/web-llm | 0.2.89 | Local polish (M3, opt-in) | Lazy-loaded chunk |
+| @resvg/resvg-wasm | 2.6.2 | SVG to PNG with embedded fonts (M5) | MPL-2.0. Compared against canvas in M5 |
+| @fontsource/hedvig-letters-serif | 5.3.1 | Display type | OFL-1.1 |
+| @fontsource/atkinson-hyperlegible-next | 5.3.0 | Interface type | OFL-1.1 |
+| vite-plugin-pwa | 2.0.0 | Service worker (M7) | Or a hand-written worker if the plugin fights the offline-block rule |
+| hdbscan-ts | 1.0.17 | Clustering candidate (M2) | To be evaluated against a small in-worker implementation |
+
+## Environment
+
+- **Node:** CI and `.nvmrc` use Node 24 LTS. This machine has Node 26.13, which satisfies every engine range above.
+- **Disk:** this Mac had about **2 GB free** at the start of M1. The workspace's dependencies plus Playwright's Chromium need roughly 1 GB. Transformers.js and WebLLM in M2 and M3 add a few hundred MB more. The 300 MB parse test generates its data in memory and never writes it to disk.
+
+## Risks
+
+1. **Unverified export formats.** Claude Code, Codex, Gemini and Perplexity have no official schema. Those adapters stay behind the beta flag until checked against a real file.
+2. **Memory on huge exports.** A 300 MB `conversations.json` can't go through one `JSON.parse` call on every device. The parser streams the top-level array element by element.
+3. **The design canvas runtime.** The reference HTML can't run without `support.js`, so the comparison renders a static copy of it with the `sc-for` loops expanded. See DECISIONS.md.
+4. **Comlink maintenance.** If it breaks with a new browser or bundler, the worker API is small enough to replace with plain `postMessage`.
+5. **Model downloads.** EmbeddingGemma and WebLLM models are hundreds of MB. Download sizes show before you opt in, and failures have a designed error state.
+6. **Disk space** on this machine (see above).
+
+## Open questions and TODO(VERIFY)
+
+| Item | Status | Safe default until resolved |
+|---|---|---|
+| ChatGPT export field shapes (`mapping`, `current_node`, `content_type` values, `metadata.model_slug`) | Built from known public structure. Needs your real file | Unknown content types become counted warnings, never dropped silently |
+| Claude export: how conversations join `projects.json` | **Unresolved.** No documented key on conversations | Join only if a conversation carries `project_uuid` or `project.uuid`. Otherwise warn that projects couldn't be attached |
+| Claude Code session JSONL schema | Community-documented only: `type`, `uuid`, `parentUuid`, `sessionId`, `timestamp`, `cwd`, `message.content[]` | Beta adapter. Ignores unknown line types |
+| Codex CLI rollout JSONL schema | Community-documented only: `{timestamp, type, payload}`, with types `session_meta`, `response_item`, `event_msg`, `turn_context` | Beta adapter. JSONL layout only (v0.8+). The old flat `.json` layout isn't read |
+| Gemini Takeout | Official: My Activity → Gemini Apps, HTML by default, JSON optional. Documented fields are `header`, `title`, `time`, `products`. Where the prompt and response text live isn't documented | Beta adapter reads JSON `title` as the prompt, strips a leading "Prompted ", and leaves responses empty with a warning |
+| Perplexity bulk export | No self-serve official bulk export confirmed (Pro "Export my data" and GDPR requests are reported, format unknown) | Beta per-thread Markdown adapter |
+| Custom-instruction limits (ChatGPT, Claude) | M3 | The reference copy's 1,500 characters for ChatGPT, until checked |
+| Agent Skills `SKILL.md` format | M3 | `name` and `description` front matter |
+| EmbeddingGemma ONNX repo ID and license (Gemma terms) | M2 | all-MiniLM-L6-v2 (Apache-2.0) if the Gemma terms don't fit |
+| Hugging Face hosts Transformers.js fetches from (for CSP) | M2/M7 | CSP closed until opt-in |
+| Anthropic browser CORS header | M3 | LLM path off by default |
+| WebLLM models that run well on WebGPU | M3 | Smallest listed instruct model, size shown first |
+| Atkinson Hyperlegible Next non-slashed zero | M4 | Document if no alternate exists |
+| Redaction typeface license | Not swapping. Hedvig Letters Serif stays | — |
+
+### Questions only you can answer
+
+- May I run a key-only schema dump (field names and types, no values) on your own `~/.claude/projects` and `~/.codex/sessions` files, or will you provide samples? Either one lets the beta adapters graduate.
+- The final domain for the share card footer. It stays `[afterword URL]` until you set one.
