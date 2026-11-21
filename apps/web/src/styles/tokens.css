@@ -43,7 +43,7 @@
   --color-tick-dark: #3a4766;
 
   /* Type */
-  --font-display: 'Hedvig Letters Serif', Georgia, serif;
+  --font-display: 'Hedvig Letters Serif', 'Hedvig Letters Serif Fallback', Georgia, serif;
   --font-sans: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible Next Fallback', system-ui, sans-serif;
 
   --text-display: 76px;
@@ -91,6 +91,7 @@
   --container-prose: 68ch;
   --container-drawer: 520px;
   --container-dialog-wide: 1040px; /* before and after, two replies side by side */
+  --container-social-headline: 18ch;
   --spacing-control: 44px; /* minimum height of buttons, tabs and pills */
 
   /* Motion: the one moment */

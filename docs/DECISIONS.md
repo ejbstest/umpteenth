@@ -178,3 +178,27 @@ A team summary (`afterword-team-aggregate`, version 1) carries counts by pattern
 ## 2026-11-21: A footer with the secondary screens
 
 Settings was reachable only from the Import screen, and Compare only from Settings. A hairline footer on every screen now links Compare audits, Team audit, Settings and Privacy. All visual baselines were re-recorded for it.
+
+## 2026-11-21: The security policy in three layers
+
+The spec asks for a policy that changes with your settings: model hosts only after semantic analysis is on, a provider only once its key is saved. An HTTP header can't know your settings, so there are three layers, all generated from `apps/web/src/security/policy.ts`:
+
+1. **The header** (`netlify.toml`, and `vite preview` for tests) is the outer limit: this site, plus every host any setting could allow. A unit test keeps `netlify.toml` and the code in step.
+2. **A `<meta>` policy** written by `/boot.js` before the app loads, from the settings and the list of providers with saved keys (names only, mirrored to localStorage). Policies intersect, so this narrows the header. A page can only make its policy stricter, so turning on offline mode adds a stricter policy at once, while a newly saved key needs a reload; the app says so and offers it. Semantic analysis doesn't need the reload, because its downloads run in the worker.
+3. **The service worker** applies the same allowlist to every request from the page and its workers, and refuses all other sites in offline mode. A page's `<meta>` policy doesn't reach dedicated workers, so this is what holds the worker to your settings.
+
+`/boot.js` and `/sw.js` are written at build time from TypeScript functions through `Function.prototype.toString`, so there is one source of hosts, and the unit tests run the same text the browser does. The hosts were measured, not guessed: a real model download hit `huggingface.co` and `us.aws.cdn.hf.co`.
+
+## 2026-11-21: A hand-written service worker
+
+`vite-plugin-pwa` (Workbox) was the plan. A hand-written worker of about 80 lines was simpler once it had to block requests by your settings, which Workbox doesn't do. It precaches the app shell and every built file under 2 MB (38 files), keeps anything else the app loads from `/assets/` or `/ort/` for later, serves the cached page when the network is gone, and matches cached files ignoring `Vary` (a server's `Vary: Origin` hid fonts from `fetch()` offline; the air-gapped test caught it). The 6 MB local-model library and the 26 MB model runtime aren't precached; they're kept when first used.
+
+## 2026-11-21: Performance
+
+The budgets already passed before any tuning (first paint 432 ms, the 50 MB audit 7.5 s, longest task 137 ms). Lazy loading then cut the first-load bundle from 1,027 kB to 322 kB: the Settings, Share, Compare, Team and Privacy screens load when opened, and the polish and before-and-after dialogs (with the provider SDKs) when first used. The duplicate copy of the 26 MB ONNX runtime that Transformers.js emitted is dropped from the build. The mid laptop profile is this machine's CPU slowed 2× with Lighthouse's desktop network (10 Mbps, 40 ms), from an empty cache.
+
+The font fallbacks were measured, not estimated: Atkinson Hyperlegible Next is 98.6% of Arial's width (the old fallback scaled Arial up to 104%), and Hedvig Letters Serif is 103.4% of Georgia's. Both fallbacks now carry measured ascent and descent overrides, and the test checks there is no layout shift on load.
+
+## 2026-11-21: The demo GIF
+
+`e2e/record-demo.ts` drives the production build at 1280×800 and 2×, screenshots continuously, and encodes the GIF in JavaScript: gifenc picks each frame's colors and omggif writes the frame at an offset, so each frame holds only the part of the screen that changed (155 screenshots become 33 frames, 3.3 MB for 15 s). Playwright's own video needs ffmpeg to become a GIF, and ImageMagick isn't something every contributor has. A drag can't be scripted (a synthetic drag event hung the page under Playwright), so the file is handed to the drop zone's input.

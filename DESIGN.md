@@ -72,6 +72,7 @@ Type tokens: `display` 76 px / 1.02 / −0.025 em (44 px under 640 px wide), `se
 - **Rows** are divided by hairlines, not cards. A pattern row is a real button with `aria-expanded`, and expands in place to show your words.
 - **Drawer.** Pattern detail opens in a drawer on desktop and a full sheet under 768 px. It is a modal dialog: focus moves in, Escape closes, focus returns to the button that opened it.
 - **Focus.** A visible 3 px Voice ring with a 2 px offset on every control.
+- **Reload notice.** When a setting needs a site the page's security policy still blocks (a key you just saved), a bordered note under the header says which site and offers "Reload now". It mentions that an open audit would be cleared.
 
 ## Motion
 
@@ -93,6 +94,7 @@ From the screenshot reviews in M4 (each screen at 390, 768, 1024 and 1440 px; ba
 - Dialog states are captured at viewport size, because a full-page capture draws the top-layer dialog in the middle of the page.
 - M5: the exported HTML report first drew its legend with plain dots, so patterns there were told apart by color only. It now uses the same glyphs as the app, and its month labels were enlarged from about 10 px to about 14 px as displayed.
 - M6: the merged team report's format rule had no text (the format builder needed matched wording); it now falls back to editing in place, and the rule list skips any empty rule. "Paste into A project, then Set project instructions" now reads "the project’s instructions (open the project, then Set project instructions)". On phones the team table uses the short pattern names, which wrapped mid-word before. A sample-data rounding slip ("8 to 31 of 30 follow-ups") was fixed.
+- M7: the sans fallback font was scaled the wrong way (104% of Arial, when Atkinson is 98.6%); both fallbacks are now measured, with ascent and descent overrides, and the load has no layout shift. The social preview (`/social`, captured to `docs/social-preview.png`) uses the sample Signature, the display serif and the five headline glyphs, in the product's own palette.
 - The reference renderer itself had a bug (the privacy pill's check icon was created in the HTML namespace and did not draw); fixed, so the comparison now shows the icon in both.
 
 ## Deviations from the reference

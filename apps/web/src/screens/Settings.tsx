@@ -6,6 +6,7 @@ import { bytes, num } from '../lib/format';
 import { btn, cx, sectionTitle } from '../lib/ui';
 import { stopWorker } from '../lib/worker';
 import { useAudit } from '../store/audit';
+import { useSavedKeys } from '../security/runtime';
 import { deleteAllData, deleteAudit, listAudits, type SavedAudit } from '../store/audits';
 import { useSettings } from '../store/settings';
 import { useToast } from '../store/toast';
@@ -126,7 +127,13 @@ function PolishSection() {
   const [models, setModels] = useState<string[]>();
   const [unlockPass, setUnlockPass] = useState('');
   const provider = s.llm.provider;
-  const refresh = async () => setKeys(await (await IdbKeyStorage.open()).list());
+  const setSavedKeys = useSavedKeys((k) => k.set);
+  const refresh = async () => {
+    const list = await (await IdbKeyStorage.open()).list();
+    setKeys(list);
+    // Provider names only, for the page's security policy at the next load.
+    setSavedKeys(list.map((k) => k.provider));
+  };
   useEffect(() => {
     void refresh().catch(() => undefined);
   }, []);
@@ -336,6 +343,7 @@ function DeleteAll() {
               useAudit.getState().reset();
               await deleteAllData();
               useSettings.getState().reset();
+              useSavedKeys.getState().set([]);
               toast('All data deleted');
               navigate('/');
             }}

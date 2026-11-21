@@ -27,7 +27,8 @@ Each milestone ends with its acceptance tests green, a commit, and (from M4) rev
 | M4 | Done 2026-11-21 | Report and portrait card compared side by side with the reference (4.74% and 1.60% of pixels differ, deviations in DESIGN.md); axe clean on 14 screens and states at 1440 and 390 px; 56 baselines at 390, 768, 1024 and 1440 px; flows, send preview and share card tested end to end |
 | M5 | Done 2026-11-21 | Share card PNG exactly 1080×1350 and 1200×630 in both themes, 0.000% of pixels different from the card on screen (whole card, headline and footer checked); Copy image tested, plus its download fallback; report as Markdown and as one HTML page that loads nothing; fixes zip with skill folders; two saved audits compared and removed by delete-all; comparison and export unit-tested |
 | M6 | Done 2026-11-21 | Three team summaries made by the app from synthetic exports contain no message text (no title, no message, no run of four words from any message) and merge into a team report with the Signature, a pattern table and team instructions; tampered or foreign files are refused; replay check unit-tested and labeled as a heuristic in the app and the exports; before and after sends exactly the two previewed requests, only after Send |
-| M7–M8 | Not started | |
+| M7 | Done 2026-11-21 | Header CSP plus a per-load `<meta>` policy from your settings, tested: nothing beyond the site by default, a provider only after its key is saved (with a reload), nothing in offline mode. Service worker for offline use, enforcing the same allowlist. Air-gapped test: a full audit with the network cut, no request out, no policy violation. Budgets on the production build: first paint 304 ms median (2× CPU slowdown, 10 Mbps, 40 ms), no layout shift, a 50 MB export (6,277 conversations) in 8.5 s with the longest main-thread task 70 ms. README in the required order, 15 s demo GIF from `e2e/record-demo.ts`, 1280×640 social preview, `netlify.toml` with security headers. Not deployed |
+| M8 | Not started (only if asked) | |
 
 ## Packages (versions checked on npm, 2026-11-21)
 
@@ -85,7 +86,9 @@ Exact versions get pinned in the lockfile. `pnpm-workspace.yaml` sets `minimumRe
 | Agent Skills `SKILL.md` format | **Resolved 2026-11-21** from agentskills.io/specification | — |
 | EmbeddingGemma ONNX repo ID and license | **Resolved 2026-11-21:** `onnx-community/embeddinggemma-300m-ONNX`, not gated, Gemma Terms of Use (shown before download). `Xenova/all-MiniLM-L6-v2` is Apache-2.0. Sizes from the Hub listing | — |
 | EmbeddingGemma on WebGPU (`q4f16`) | **Open.** Headless Chromium here has no WebGPU, so only the WASM path was measured | Gemma is the default only where WebGPU works; otherwise MiniLM |
-| Hugging Face hosts Transformers.js fetches from (for CSP) | M7: record the hosts the model download actually hits (huggingface.co redirects to a CDN host) in a Playwright test | CSP closed until opt-in |
+| Hugging Face hosts Transformers.js fetches from (for CSP) | **Resolved 2026-11-21** by recording a real MiniLM download in the app: `huggingface.co`, then the regional CDN `us.aws.cdn.hf.co`. The policy allows `huggingface.co`, `*.huggingface.co` and `*.hf.co`, only with semantic analysis or a local model on | — |
+| Netlify builds with pnpm 12 through corepack | **Open.** `netlify.toml` runs `corepack enable` first; not tried, since nothing is deployed | Change the build command if Netlify's image disagrees |
+| A Content-Security-Policy `<meta>` added by script applies in Safari and Firefox | **Open.** Verified in Chromium only (the CSP test) | The header policy and the service worker still apply |
 | Anthropic browser CORS header | **Resolved 2026-11-21** from the installed SDK source (`dangerouslyAllowBrowser` sends `anthropic-dangerous-direct-browser-access: true`) | — |
 | Gemini API key header | Open: `x-goog-api-key` is from Google's examples, not the reference pages read | Request fails with an auth error if wrong; nothing leaks |
 | WebLLM models that run well on WebGPU | **Partly resolved:** IDs, memory needs and download sizes come from WebLLM's list and the model manifests. Speed and quality on real hardware are not measured yet (no WebGPU here) | Size shown before download |
@@ -109,6 +112,13 @@ Exact versions get pinned in the lockfile. `pnpm-workspace.yaml` sets `minimumRe
 - **The PNG is tested in Chromium only.** WebKit applies fonts embedded in an SVG image late, so the card is drawn twice a frame apart; check it in Safari before release.
 - **The HTML report's Signature** fits all conversations into 1,200 units, so past about 600 conversations the bars overlap. It still reads as density over time; the table under it has the numbers.
 - **M7's CSP** must allow `img-src data:` (the PNG is drawn from a data URL) and `connect-src 'self'` (the fonts are read back from the app's own files).
+
+### Known limits after M7
+
+- **CI runners are slower than this machine.** The budgets have room (first paint 304 ms of 1,500; the 50 MB audit 8.5 s of 30), but a loaded runner could still fail them. If it does, look at the numbers the test prints before loosening anything.
+- **Semantic analysis downloads run in the worker,** which a page's `<meta>` policy doesn't cover. There, the header policy is the limit and the service worker applies your settings. On the very first visit, before the service worker is active, only the header policy and the app's own off-by-default switch stand in the way.
+- **No README badge yet** for the air-gapped test: it needs the repository's URL. Add it once the repository is public.
+- **The social preview** must be uploaded by hand in the repository's settings (GitHub has no file for it). It is `docs/social-preview.png`.
 
 ### Known limits after M6
 

@@ -12,7 +12,9 @@
     "typecheck": "pnpm -r --if-present typecheck",
     "test": "pnpm -r --if-present test",
     "test:browser": "pnpm -r --if-present test:browser",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "record:demo": "tsx e2e/record-demo.ts",
+    "record:social": "tsx e2e/record-social.ts"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",

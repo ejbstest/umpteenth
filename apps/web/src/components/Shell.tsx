@@ -3,6 +3,7 @@ import { Link, Outlet, useLocation, useNavigate } from 'react-router';
 import { useAudit } from '../store/audit';
 import { useToast } from '../store/toast';
 import { btn, page } from '../lib/ui';
+import { ReloadNotice } from './ReloadNotice';
 
 export function PrivacyPill() {
   return (
@@ -91,6 +92,7 @@ export function Shell() {
       </a>
       <div className={page}>
         <Header />
+        <ReloadNotice />
         <main id="main" tabIndex={-1} className="outline-none">
           <Outlet />
         </main>

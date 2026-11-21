@@ -1,6 +1,10 @@
 import type { AuditReport } from '@afterword/analyze';
 import { buildInstructions, orList, skillZip, type FixLine, type Fixes, type InstructionTarget } from '@afterword/fixes';
-import { useMemo, useState } from 'react';
+import { lazy, Suspense, useMemo, useState } from 'react';
+
+// The dialogs that talk to AI providers (and their SDKs) load only when opened.
+const PolishDialog = lazy(() => import('./PolishDialog').then((m) => ({ default: m.PolishDialog })));
+const CompareDialog = lazy(() => import('./CompareDialog').then((m) => ({ default: m.CompareDialog })));
 import { copyText, download } from '../lib/actions';
 import { countWord, num } from '../lib/format';
 import { Glyph } from '../lib/glyphs';
@@ -8,8 +12,6 @@ import { typeColor } from '../lib/types';
 import { btn, cx, sectionTitle, tab } from '../lib/ui';
 import { useSettings } from '../store/settings';
 import { useToast } from '../store/toast';
-import { CompareDialog } from './CompareDialog';
-import { PolishDialog } from './PolishDialog';
 
 type Tab = 'instructions' | 'claude' | 'agents' | 'memory' | 'skills' | 'voice' | 'handoff';
 const TABS: { id: Tab; label: string }[] = [
@@ -118,7 +120,8 @@ function Instructions({ fixes, report, onFixes, showTargets }: { fixes: Fixes; r
         )}
       </div>
       <Replay fixes={fixes} report={report} shown={result.lines} />
-      {comparing && <CompareDialog instructions={result.text} onClose={() => setComparing(false)} />}
+      <Suspense fallback={null}>
+        {comparing && <CompareDialog instructions={result.text} onClose={() => setComparing(false)} />}
       {polishing && (
         <PolishDialog
           lines={fixes.rules}
@@ -127,6 +130,7 @@ function Instructions({ fixes, report, onFixes, showTargets }: { fixes: Fixes; r
           onPolished={(rules) => onFixes({ ...fixes, rules })}
         />
       )}
+      </Suspense>
     </div>
   );
 }

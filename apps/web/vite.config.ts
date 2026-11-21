@@ -1,9 +1,11 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, type Plugin } from 'vite';
+import { allowedConnect, boot, HOSTS, KEYS_KEY, metaTemplate, readInput, SECURITY_HEADERS, serviceWorker, SETTINGS_KEY } from './src/security/policy';
 
 /**
  * Serves the ONNX runtime's WASM files from this app at /ort/, so the semantic pass never loads
@@ -32,11 +34,44 @@ function ortFiles(): Plugin {
   };
 }
 
+/**
+ * Production only: /boot.js writes the page's security policy before the app loads, and /sw.js is
+ * the service worker with the list of files to keep for offline use. Both are generated from
+ * src/security/policy.ts, so the hosts live in one place. Also drops the copy of the ONNX runtime
+ * WASM that Transformers.js emits: the app loads it from /ort/.
+ */
+function security(): Plugin {
+  let outDir = 'dist';
+  return {
+    name: 'afterword-security',
+    apply: 'build',
+    configResolved(c) {
+      outDir = c.build.outDir.startsWith('/') ? c.build.outDir : join(c.root, c.build.outDir);
+    },
+    transformIndexHtml() {
+      return [{ tag: 'script', attrs: { src: '/boot.js' }, injectTo: 'head' }];
+    },
+    generateBundle(_o, bundle) {
+      for (const name of Object.keys(bundle)) if (/^assets\/ort-wasm.*\.wasm$/.test(name)) delete bundle[name];
+    },
+    writeBundle(_o, bundle) {
+      const bootCfg = { settingsKey: SETTINGS_KEY, keysKey: KEYS_KEY, hosts: HOSTS, template: metaTemplate() };
+      writeFileSync(join(outDir, 'boot.js'), `(${boot.toString()})(${JSON.stringify(bootCfg)}, ${allowedConnect.toString()}, ${readInput.toString()});\n`);
+      // Everything an audit needs offline. The local-model library and the model runtime are large
+      // and only used once you turn them on; they are kept when first used instead.
+      const precache = ['/', '/index.html', '/favicon.svg', ...Object.keys(bundle).filter((f) => !f.endsWith('.map') && !f.endsWith('.html') && f.startsWith('assets/') && (bundle[f]!.type === 'asset' ? (bundle[f] as { source: string | Uint8Array }).source.length : (bundle[f] as { code: string }).code.length) < 2_000_000).map((f) => `/${f}`)].sort();
+      const version = createHash('sha256').update(precache.join('\n')).digest('hex').slice(0, 12);
+      writeFileSync(join(outDir, 'sw.js'), `(${serviceWorker.toString()})(${JSON.stringify({ version, precache, hosts: HOSTS })}, ${allowedConnect.toString()});\n`);
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react(), tailwindcss(), ortFiles()],
+  plugins: [react(), tailwindcss(), ortFiles(), security()],
   worker: { format: 'es' },
   optimizeDeps: { exclude: ['@huggingface/transformers', '@mlc-ai/web-llm'] },
   server: { port: 5180, strictPort: true, fs: { allow: [fileURLToPath(new URL('../..', import.meta.url))] } },
-  preview: { port: 5180, strictPort: true },
+  // The same headers as netlify.toml, so production tests see the real policy.
+  preview: { port: 5181, strictPort: true, headers: SECURITY_HEADERS },
   build: { target: 'es2023', sourcemap: true },
 });

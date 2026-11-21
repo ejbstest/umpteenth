@@ -40,12 +40,25 @@
   }
 }
 
-/* Size-adjusted fallbacks, so text does not shift when the web fonts arrive. */
+/*
+ * Size-adjusted fallbacks, so text does not shift when the web fonts arrive. Measured in Chromium
+ * (2026-11-21) from canvas text width and font ascent and descent, against the shipped fonts.
+ */
 @font-face {
   font-family: 'Atkinson Hyperlegible Next Fallback';
   src: local('Arial');
-  size-adjust: 104%;
-  ascent-override: 92%;
+  size-adjust: 98.6%;
+  ascent-override: 99.4%;
+  descent-override: 32.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Hedvig Letters Serif Fallback';
+  src: local('Georgia');
+  size-adjust: 103.4%;
+  ascent-override: 98.6%;
+  descent-override: 30.9%;
+  line-gap-override: 0%;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -92,4 +105,11 @@
 }
 @utility tooltip-width {
   max-width: 80vw;
+}
+
+/* The social preview image (screens/Social.tsx), exactly 1280 × 640. */
+@utility social-frame {
+  width: 1280px;
+  height: 640px;
+  overflow: hidden;
 }

@@ -22,11 +22,13 @@ async function downloadText(page: Page, name: string): Promise<{ file: string; t
 
 test('the report downloads as Markdown, as a self-contained web page, and the fixes as a zip', async ({ page, context }, info) => {
   await runAudit(page, 160, 20261121);
+  // The URL changes before the report renders; wait for its headline, not the Import screen's.
+  await expect(page.getByRole('heading', { level: 1 })).toContainText(/times\.$/);
   const heading = (await page.getByRole('heading', { level: 1 }).textContent())!;
 
   const md = await downloadText(page, 'Download report as Markdown');
   expect(md.file).toMatch(/^afterword-report-\d{4}-\d{2}-\d{2}\.md$/);
-  expect(md.text.startsWith(`# ${heading}\n`)).toBe(true);
+  expect(md.text.split('\n')[0]).toBe(`# ${heading}`);
   expect(md.text).toContain('## What keeps happening');
 
   const html = await downloadText(page, 'Download report as a web page');
