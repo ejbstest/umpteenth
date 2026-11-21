@@ -26,10 +26,6 @@
             "my writing style",
             "my usual style",
             "my usual tone",
-            "how i write",
-            "the way i write",
-            "the way i talk",
-            "how i talk",
             "write like me",
             "write it like me",
             "write as me",
@@ -38,8 +34,13 @@
             "sound more like me",
             "sounding like me",
             "like i wrote it",
-            "as if i wrote it"
+            "as if i wrote it",
+            "nothing like me"
           ]
+        },
+        {
+          "id": "voice.how-i",
+          "regex": "\\b(the way|how) i (actually |really |normally |usually |naturally )?(talk|write|speak|sound)\\b"
         },
         {
           "id": "voice.not-me",
@@ -75,6 +76,10 @@
           "id": "voice.persona",
           "phrases": [],
           "comment": "Filled at runtime with persona names from your settings, for example \"as Elijah would say it\"."
+        },
+        {
+          "id": "voice.from-me",
+          "regex": "\\b(came|come|coming|comes) from me\\b|\\b(how|the way) i (would|'d) (say|put|phrase|word) (it|this|that)\\b|\\b(none|nothing|no trace) of my (personality|voice|style|tone)\\b|\\bmy (usual|normal|natural|own) (bluntness|directness|warmth|humou?r|way of (writing|talking|speaking))\\b|\\b(closer to|more like) (how|what|the way) i (sound|talk|write|speak)\\b|\\bhow i sound\\b"
         }
       ]
     },
@@ -119,6 +124,13 @@
         {
           "id": "length.just",
           "regex": "^(just )?(the )?(short|tl;?dr|one[- ]line|one[- ]sentence|quick) version\\b",
+          "when": {
+            "followUp": true
+          }
+        },
+        {
+          "id": "length.lose",
+          "regex": "\\b(lose|drop|cut|remove) (about |roughly |at least )?(half|a third|most) of (it|this|that)\\b|\\b(way |much |far |a lot )?more than i need(ed)?\\b|\\bboil (it|this|that) down\\b|\\bstrip (it|this|that) (back|down)\\b|\\b(just )?the (gist|essentials|key points only|highlights)\\b|\\bin (a|one) (sentence|line)\\b",
           "when": {
             "followUp": true
           }
@@ -181,6 +193,10 @@
           "when": {
             "minWords": 60
           }
+        },
+        {
+          "id": "handoff.restart",
+          "regex": "\\b(moving|move|taking|switching) (this|it|us)? ?(over )?to (a |another )?(new|fresh|different) (conversation|chat|thread|window|session)\\b|\\b(restart|start over|starting over|start again) (in|with) (a |another )?(new |fresh |different )?(chat|thread|conversation|window|session|tool)\\b|\\bso (a teammate|someone else|another person|my colleague|the next person|another agent|the next agent) can (take over|pick (this|it) up|continue|carry on)\\b|\\bre-?explain (the|my|our|this) (project|setup|context|situation)\\b|\\b(this|the) chat (forgot|lost)\\b|\\b(continue|carry on|pick (this|it) up) (elsewhere|somewhere else|later)\\b|\\bwhat should i paste\\b"
         }
       ]
     },
@@ -221,7 +237,7 @@
         },
         {
           "id": "tells.summary-end",
-          "regex": "\\b(remove|drop|cut|lose|no|skip|take out|delete) (the |that )?(summary|conclusion|recap|wrap-?up|closing (line|paragraph|summary)) (at|in) the end\\b|\\b(no|don'?t (add|write|include)) (a |the )?(closing|concluding) (summary|paragraph|line)\\b"
+          "regex": "\\b(remove|drop|cut|lose|no|skip|take out|delete) (the |that )?(summary|conclusion|recap|wrap-?up|closing (line|paragraph|summary)) (at|in) the end\\b|\\b(no|don'?t (add|write|include)) (a |the )?(closing|concluding) (summary|paragraph|line)\\b|\\b(remove|drop|cut|lose|delete|take out) (the |that )?(closing|concluding|final) (summary|paragraph|line|recap)\\b"
         },
         {
           "id": "tells.emoji",
@@ -233,6 +249,13 @@
         {
           "id": "tells.exclaim",
           "regex": "\\b(no|fewer|remove|drop|stop (using|with) the|less) exclamation (marks|points)\\b",
+          "when": {
+            "followUp": true
+          }
+        },
+        {
+          "id": "tells.chatbot",
+          "regex": "\\b(nobody|no one|no human) (talks|writes|speaks) like (this|that)\\b|\\bfancy words\\b|\\bchatbot\\b|\\bscreams (ai|chatgpt|gpt|robot)\\b|\\brhetorical questions\\b|['\"“]?in conclusion['\"”]?\\b",
           "when": {
             "followUp": true
           }
@@ -283,6 +306,13 @@
         {
           "id": "format.keep-structure",
           "regex": "\\b(keep|preserve|don'?t change|do not change|leave) (the |my )?(structure|formatting|format|layout|headings|section order)\\b"
+        },
+        {
+          "id": "format.as-other",
+          "regex": "\\b(as|in|into) (a |an )?(spreadsheet|sheet|table instead|list instead|outline|two-column|three-column)\\b|\\bwhy (did|would) you (turn|make|put|format) (it|this|that) (into|as|in) \\w+|\\buse the (outline|template|structure|format|layout) i (gave|sent|shared|provided)\\b|\\bcolumns( please)?\\s*:|\\bsame layout\\b",
+          "when": {
+            "followUp": true
+          }
         }
       ]
     },
@@ -323,6 +353,13 @@
         {
           "id": "correction.again",
           "regex": "\\b(again,? (no|wrong|stop)|for the (second|third|last|nth|fifth|tenth) time|how many times (do|have|must) i)\\b"
+        },
+        {
+          "id": "correction.wrong-first",
+          "regex": "^(wrong|incorrect|not quite|not correct|that'?s not quite|actually,? no)\\b|\\bcontradicts what i (told you|said|wrote)\\b|\\bthat'?s the wrong (file|person|date|number|version|one|doc|document)\\b",
+          "when": {
+            "followUp": true
+          }
         }
       ],
       "detectors": [
@@ -373,11 +410,11 @@
       "rules": [
         {
           "id": "invented.not-true",
-          "regex": "\\b(that'?s|that is|this is|it'?s|that'?s just|this isn'?t|that isn'?t|that'?s simply) (not true|false|made up|invented|fabricated|not a real|not real|fake)\\b"
+          "regex": "\\b(that'?s|that is|this is|it'?s|that'?s just|this isn'?t|that isn'?t|that'?s simply) (not true|false|made up|invented|fabricated|not a real|not real|fake)\\b|\\b(is|are|was|were|looks|seems) (completely |totally |entirely |just )?(fabricated|made up|invented|fake|hallucinated)\\b"
         },
         {
           "id": "invented.made-up",
-          "regex": "\\b(you|did you) (made|make|just made|completely made|invented|fabricated|hallucinated|hallucinate) (that|this|it|those|these|up)\\b|\\bhallucinat(ed|ing|ion)\\b|\\bmade[- ]up (quote|source|number|stat|statistic|citation|reference|name|study|link|url)s?\\b"
+          "regex": "\\b(you|did you) (just |completely |totally |simply )?(made|make) (that|this|it|those|these|them|the \\w+|all of (that|this|it)) up\\b|\\byou (invented|fabricated|hallucinated|made up) (that|this|it|those|these|them|the \\w+)\\b|\\bhallucinat(ed|ing|ion)\\b|\\bmade[- ]up (quote|source|number|stat|statistic|citation|reference|name|study|link|url|fact|detail)s?\\b"
         },
         {
           "id": "invented.source",
@@ -386,6 +423,10 @@
         {
           "id": "invented.not-exist",
           "regex": "\\b(that|this|the|there'?s no|there is no) (function|method|api|endpoint|flag|option|setting|package|library|paper|study|book|quote|law|case|link|url|person|company)( name)? (does ?n[o']?t|does not|doesn'?t) exist\\b|\\b(that|this|it) (does ?n[o']?t|does not|doesn'?t) exist\\b|\\bno such (thing|function|method|option|flag|setting|package|file|command)\\b|\\b(dead|broken|fake) (link|url)s?\\b"
+        },
+        {
+          "id": "invented.not-real",
+          "regex": "\\b(statistic|stat|number|quote|study|source|figure|citation|reference|book|article)s? (is|are|was|were) (not|n'?t) real\\b|\\bprove it\\b|\\blink me (to )?the source\\b|\\bthere (is|was) no (chapter|page|section|episode|version|season|paragraph|clause|article) \\w+\\b|\\bwho (actually )?said (that|this)( quote)?\\b"
         }
       ]
     },
@@ -402,6 +443,14 @@
         {
           "id": "over_asking.you-decide",
           "regex": "\\b(you (decide|choose|pick)|your (call|choice|pick)|up to you|whatever (you think|you want|works|is best|you prefer)|(either|any|both) (one |option )?(is|are|works?) (fine|ok|okay|good)|i do ?n[o']?t (care|mind)|does ?n[o']?t matter|doesn'?t matter|use your (judgment|judgement|best judgment|best judgement)|just (pick|choose|decide)( one)?|surprise me|go with (your|whatever|the) (gut|recommendation|default|first one you suggested)|stop asking)\\b",
+          "when": {
+            "afterAssistantQuestion": true,
+            "maxWords": 30
+          }
+        },
+        {
+          "id": "over_asking.whatever",
+          "regex": "\\bgo with whatever\\b|\\bi trust you\\b|\\b(pick|choose) (the one|whichever|whatever) you (like|prefer|think|want)\\b|\\b(both|either|all) (work|works|are fine|is fine)\\b|\\bno preference\\b|\\b(choose|pick) one\\b|\\byou decide\\b",
           "when": {
             "afterAssistantQuestion": true,
             "maxWords": 30
