@@ -1,0 +1,441 @@
+{
+  "$schema": "../rule-pack.schema.json",
+  "id": "afterword-core",
+  "version": "1.0.0",
+  "description": "Afterword's built-in friction types. Phrases match whole words, ignoring case and apostrophe style. Only your own messages are scanned.",
+  "types": [
+    {
+      "id": "voice",
+      "label": "Re-explaining your voice",
+      "short": "Voice",
+      "shareLabel": "times I re-explained my voice",
+      "headline": "You re-explained your voice {count} times.",
+      "color": "#2F5BD3",
+      "darkColor": "#8FA8F5",
+      "glyph": "circle",
+      "family": "correction",
+      "rules": [
+        {
+          "id": "voice.mine",
+          "phrases": [
+            "in my voice",
+            "in my own voice",
+            "in my tone",
+            "in my style",
+            "in my own words",
+            "my writing style",
+            "my usual style",
+            "my usual tone",
+            "how i write",
+            "the way i write",
+            "the way i talk",
+            "how i talk",
+            "write like me",
+            "write it like me",
+            "write as me",
+            "sound like me",
+            "sounds like me",
+            "sound more like me",
+            "sounding like me",
+            "like i wrote it",
+            "as if i wrote it"
+          ]
+        },
+        {
+          "id": "voice.not-me",
+          "regex": "\\b(does ?n[o']?t|did ?n[o']?t|does not|did not|do ?n[o']?t|not) (sound|read)( at all)? like (me|i)\\b"
+        },
+        {
+          "id": "voice.tone-of-mine",
+          "regex": "\\b(tone|voice|style|register) of my (last|previous|other|own|earlier|usual)\\b"
+        },
+        {
+          "id": "voice.my-last-email",
+          "regex": "\\blike (my|the) (last|previous|earlier) (email|message|note|post)s? i (wrote|sent)\\b"
+        },
+        {
+          "id": "voice.formality",
+          "regex": "\\b(less|more|too|not so|not as) (formal|stiff|casual|corporate-sounding|polished|chatty|conversational)\\b",
+          "when": {
+            "followUp": true
+          }
+        },
+        {
+          "id": "voice.tone-again",
+          "regex": "\\b(wrong|off|not my) (tone|voice)\\b|\\b(tone|voice) (is|was|feels) (off|wrong|not right|not mine)\\b"
+        },
+        {
+          "id": "voice.first-person",
+          "regex": "\\b(use|write in|switch to) (the )?first person\\b",
+          "when": {
+            "followUp": true
+          }
+        },
+        {
+          "id": "voice.persona",
+          "phrases": [],
+          "comment": "Filled at runtime with persona names from your settings, for example \"as Elijah would say it\"."
+        }
+      ]
+    },
+    {
+      "id": "length",
+      "label": "Asking for something shorter",
+      "short": "Length",
+      "shareLabel": "times I asked for shorter",
+      "headline": "You asked for something shorter {count} times.",
+      "color": "#0B6F69",
+      "darkColor": "#4FC2B8",
+      "glyph": "square",
+      "family": "correction",
+      "rules": [
+        {
+          "id": "length.shorter",
+          "regex": "\\b(shorter|shorten|tighter|tighten|more concise|less wordy|less verbose|briefer|trim it|trim this|trim that|condense|cut it down|cut this down|cut that down|pare (it|this) down)\\b"
+        },
+        {
+          "id": "length.too-long",
+          "regex": "\\b(too long|way too long|far too long|too much text|too wordy|too verbose|wall of text|tl;?dr|too many words|that'?s a lot of text)\\b"
+        },
+        {
+          "id": "length.cut-to",
+          "regex": "\\b(cut|trim|reduce|keep|get) (it|this|that|them)? ?(down )?to (\\d+|one|two|three|four|five|a few|a couple of) (words|sentences|lines|bullets|paragraphs?|sentence|line)\\b"
+        },
+        {
+          "id": "length.half",
+          "regex": "\\b(half (this|that|the length|as long)|in half)\\b"
+        },
+        {
+          "id": "length.under",
+          "regex": "\\b(under|max(imum)?|no more than|at most|fewer than|less than) \\d+ (words|characters|chars)\\b",
+          "when": {
+            "followUp": true
+          }
+        },
+        {
+          "id": "length.wont-read",
+          "regex": "\\b(i|nobody|no one) (will|would|wo ?n[o']?t|is going to|is gonna) (not )?read (all )?(this|that)\\b"
+        },
+        {
+          "id": "length.just",
+          "regex": "^(just )?(the )?(short|tl;?dr|one[- ]line|one[- ]sentence|quick) version\\b",
+          "when": {
+            "followUp": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "handoff",
+      "label": "Rebuilding project context",
+      "short": "Handoff",
+      "shareLabel": "times I rebuilt the context",
+      "headline": "You rebuilt project context {count} times.",
+      "color": "#9A5208",
+      "darkColor": "#E0A35A",
+      "glyph": "diamond",
+      "rules": [
+        {
+          "id": "handoff.new-chat",
+          "regex": "\\b(new|fresh|another|separate|different) (chat|thread)\\b|\\b(new|fresh) (conversation|session) (with|in) (you|claude|chatgpt|gpt|gemini|cursor|codex)\\b|\\bfor (a|the) (new|next|fresh) (chat|thread|conversation|session)\\b|\\bstart (over|fresh) in a new\\b"
+        },
+        {
+          "id": "handoff.paste-into",
+          "regex": "\\b(prompt|summary|brief|handoff|hand-off|context) (that |which )?i can (paste|copy|drop|use|give|bring|take) (into|to|in|over to)\\b"
+        },
+        {
+          "id": "handoff.continue-in",
+          "regex": "\\b(continue|pick (this|it) up|carry on|keep going|resume|work on (this|it)) (in|with|on) (claude|chatgpt|gpt|gemini|cursor|codex|claude code|copilot|perplexity|another tool|another model|the other (tool|chat|model))\\b"
+        },
+        {
+          "id": "handoff.where-we-are",
+          "regex": "\\b(summari[sz]e|recap|write up|write down|capture) (where we are|where we left off|what we (have )?(did|done|decided|covered)|everything so far|the state of (things|play))\\b"
+        },
+        {
+          "id": "handoff.context-again",
+          "regex": "\\b(here'?s|here is|here are|pasting|re-?pasting|resending|again,? (here'?s|here is)) (the |my |our )?(context|background|brief|notes|details|project details|setup) again\\b|\\b(background|context) again,? from the top\\b|\\bfrom the top:"
+        },
+        {
+          "id": "handoff.as-mentioned",
+          "regex": "\\b(as i (said|mentioned|explained|told you) (in|on) (another|the other|a previous|an earlier|a different|our last) (chat|thread|conversation|session))\\b"
+        },
+        {
+          "id": "handoff.catch-up",
+          "regex": "\\b(catch you up|bring you up to speed|get you up to speed|fill you in)\\b"
+        },
+        {
+          "id": "handoff.handoff",
+          "phrases": [
+            "handoff doc",
+            "handoff note",
+            "handoff prompt",
+            "hand-off note",
+            "write a handoff",
+            "make a handoff",
+            "context dump"
+          ]
+        },
+        {
+          "id": "handoff.pasted-brief",
+          "regex": "^(context|background|project context|project brief|brief|recap|where we are)\\s*[:\\-–—]",
+          "when": {
+            "minWords": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "tells",
+      "label": "Removing what sounds like AI",
+      "short": "AI tells",
+      "shareLabel": "times I removed AI tells",
+      "headline": "You removed AI tells {count} times.",
+      "color": "#8A4FC7",
+      "darkColor": "#C39BEF",
+      "glyph": "triangle",
+      "family": "correction",
+      "rules": [
+        {
+          "id": "tells.sounds-ai",
+          "regex": "\\b(sounds?|reads?|feels?|looks?|smells?) (like|so|too|very|really|extremely|so much like)? ?(an? )?(ai|a bot|a robot|chatgpt|gpt|an llm|a machine|machine[- ]written|ai[- ]generated|ai[- ]written|generated)\\b"
+        },
+        {
+          "id": "tells.robotic",
+          "regex": "\\b(less|too|so|very|not) (robotic|ai-?ish|ai-?like|artificial|generic|salesy|corporate|cheesy|cringe|flowery|fluffy)\\b"
+        },
+        {
+          "id": "tells.fluff",
+          "regex": "\\b(no|cut|remove|drop|lose|without|less|kill|skip) (the )?(fluff|filler|hype|buzzwords|marketing speak|corporate speak|jargon|preamble|throat[- ]clearing|platitudes)\\b"
+        },
+        {
+          "id": "tells.dashes",
+          "regex": "\\b(no|remove|drop|lose|without|stop using|don'?t use|get rid of|kill|take out) (the |all |any )?(em[- ]?dash(es)?|en[- ]?dash(es)?|dashes)\\b|\\bem[- ]?dashes\\b"
+        },
+        {
+          "id": "tells.words",
+          "regex": "\\b(stop|don'?t|never|no more|avoid|without) (saying|using|use|writing)? ?['\"“]?(delve|leverage|utili[sz]e|tapestry|elevate|unlock|seamless(ly)?|robust|game[- ]changer|it'?s not just|in today'?s)\\b"
+        },
+        {
+          "id": "tells.person",
+          "regex": "\\b(like|as if) (a )?(real )?(person|human) (wrote|would write|said|talks|writes)\\b|\\b(more|sound|less) human\\b"
+        },
+        {
+          "id": "tells.summary-end",
+          "regex": "\\b(remove|drop|cut|lose|no|skip|take out|delete) (the |that )?(summary|conclusion|recap|wrap-?up|closing (line|paragraph|summary)) (at|in) the end\\b|\\b(no|don'?t (add|write|include)) (a |the )?(closing|concluding) (summary|paragraph|line)\\b"
+        },
+        {
+          "id": "tells.emoji",
+          "regex": "\\b(no|remove|drop|without|stop (using|adding)|don'?t (use|add)|get rid of the) emojis?\\b",
+          "when": {
+            "followUp": true
+          }
+        },
+        {
+          "id": "tells.exclaim",
+          "regex": "\\b(no|fewer|remove|drop|stop (using|with) the|less) exclamation (marks|points)\\b",
+          "when": {
+            "followUp": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "format",
+      "label": "Fixing the format",
+      "short": "Format",
+      "shareLabel": "times I fixed the format",
+      "headline": "You fixed the format {count} times.",
+      "color": "#5C6B2E",
+      "darkColor": "#B5C27A",
+      "glyph": "cross",
+      "family": "correction",
+      "rules": [
+        {
+          "id": "format.should-have-been",
+          "regex": "\\b(should (have|'ve) been|i wanted|i asked for|i needed|meant|was supposed to be) (it )?(in |as )?(a |an )?(table|list|bullets|bullet points|spreadsheet|csv|json|markdown|plain text|doc|document|slide|one paragraph|numbered list)\\b"
+        },
+        {
+          "id": "format.as-x",
+          "regex": "\\b(as|in|into|use|make (it|this|that)( into)?) (a |an )?(table|bulleted list|bullet list|bullets|bullet points|numbered list|checklist|plain text|one paragraph|single paragraph|csv|json)\\b",
+          "when": {
+            "followUp": true
+          }
+        },
+        {
+          "id": "format.same-format",
+          "regex": "\\b(keep|use|stick to|match|follow|in) the (same|original|existing|previous|old) (format|formatting|structure|layout|template|headings|order)\\b|\\bsame format as\\b"
+        },
+        {
+          "id": "format.in-place",
+          "regex": "\\b(edit|change|update|fix|revise) (it |this |that )?(in place|in-line|inline|directly in|the (file|doc|document|draft|text) i (gave|sent|shared|pasted|uploaded))\\b"
+        },
+        {
+          "id": "format.not-new",
+          "regex": "\\b(do ?n[o']?t|do not|don'?t|stop|no need to) (start|create|make|write|open|give me) (a )?(new|fresh|separate|whole new) (file|doc|document|version|draft|page|canvas|artifact)\\b|\\bnot (a|another) (doc|document|canvas|artifact|new file)\\b"
+        },
+        {
+          "id": "format.no-markdown",
+          "regex": "\\b(no|without|remove the|strip the|don'?t use) (markdown|headers|headings|bold|asterisks|formatting|bullet points|bullets)\\b",
+          "when": {
+            "followUp": true
+          }
+        },
+        {
+          "id": "format.keep-structure",
+          "regex": "\\b(keep|preserve|don'?t change|do not change|leave) (the |my )?(structure|formatting|format|layout|headings|section order)\\b"
+        }
+      ]
+    },
+    {
+      "id": "correction",
+      "label": "Correcting a mistake",
+      "short": "Corrections",
+      "shareLabel": "times I corrected a mistake",
+      "headline": "You corrected the assistant {count} times.",
+      "color": "#C2364B",
+      "darkColor": "#F08A9A",
+      "glyph": "bar",
+      "family": "correction",
+      "rules": [
+        {
+          "id": "correction.no",
+          "regex": "^(no|nope|nah|wrong)\\s*[,.!:;—–-]\\s*(?!(problem|worries|rush|need|thanks|thank|that'?s (great|perfect|fine|ok|okay|good|all))\\b)"
+        },
+        {
+          "id": "correction.wrong",
+          "regex": "\\b(that'?s|that is|this is|it'?s|you'?re|you are|still|again,? (that'?s|it'?s)) (wrong|incorrect|not (right|correct|what i (asked|wanted|meant|said)))\\b"
+        },
+        {
+          "id": "correction.i-said",
+          "regex": "\\b(i (said|told you|asked( you)?( for)?|specifically (said|asked)|already (said|told you|asked))|like i said|as i said|i just said)\\b",
+          "when": {
+            "followUp": true
+          }
+        },
+        {
+          "id": "correction.you-forgot",
+          "regex": "\\byou (forgot|missed|ignored|skipped|left out|dropped|overlooked|did ?n[o']?t (include|follow|use|read|do|listen|change|fix)|keep (doing|adding|using|making|forgetting|ignoring)|still (did|have|are|used|included|forgot))\\b"
+        },
+        {
+          "id": "correction.not-what",
+          "regex": "\\b(not what i (asked|wanted|meant|said|needed)|that'?s not it|that is not it|you misunderstood|you got (it|that) wrong|read (it|that|my message) again)\\b"
+        },
+        {
+          "id": "correction.again",
+          "regex": "\\b(again,? (no|wrong|stop)|for the (second|third|last|nth|fifth|tenth) time|how many times (do|have|must) i)\\b"
+        }
+      ],
+      "detectors": [
+        {
+          "kind": "repeat",
+          "minSimilarity": 0.7,
+          "minWords": 5,
+          "comment": "A user message that repeats an earlier user message in the same conversation."
+        }
+      ]
+    },
+    {
+      "id": "regeneration",
+      "label": "Regenerating or editing a turn",
+      "short": "Regenerations",
+      "shareLabel": "times I regenerated or edited",
+      "headline": "You regenerated or edited a turn {count} times.",
+      "color": "#4A5571",
+      "darkColor": "#B9C2D6",
+      "glyph": "ring",
+      "rules": [
+        {
+          "id": "regeneration.ask",
+          "regex": "^(please )?(regenerate|redo( it| that| this)?|try (it |that )?again|another (version|one|take|try|option)|give me (another|a different) (version|one|take|option)|one more (version|try|take)|again)[.!]?$",
+          "when": {
+            "followUp": true,
+            "maxWords": 6
+          }
+        }
+      ],
+      "detectors": [
+        {
+          "kind": "branches",
+          "comment": "Regenerated replies and edited messages, counted from the export's branches."
+        }
+      ]
+    },
+    {
+      "id": "invented",
+      "label": "Catching an invented fact",
+      "short": "Invented facts",
+      "shareLabel": "times I caught an invented fact",
+      "headline": "You caught {count} invented facts.",
+      "color": "#7A4A2E",
+      "darkColor": "#D9A27F",
+      "glyph": "hexagon",
+      "family": "correction",
+      "rules": [
+        {
+          "id": "invented.not-true",
+          "regex": "\\b(that'?s|that is|this is|it'?s|that'?s just|this isn'?t|that isn'?t|that'?s simply) (not true|false|made up|invented|fabricated|not a real|not real|fake)\\b"
+        },
+        {
+          "id": "invented.made-up",
+          "regex": "\\b(you|did you) (made|make|just made|completely made|invented|fabricated|hallucinated|hallucinate) (that|this|it|those|these|up)\\b|\\bhallucinat(ed|ing|ion)\\b|\\bmade[- ]up (quote|source|number|stat|statistic|citation|reference|name|study|link|url)s?\\b"
+        },
+        {
+          "id": "invented.source",
+          "regex": "\\b(where did you get (that|this|those|these|the (number|figure|stat|data|quote|idea that))|what'?s your source|what is your source|cite (your|a|the) sources?|can you cite|is (that|this) (real|true|accurate)|does (that|this) (even )?exist|does (this|that) (study|paper|book|law|feature|function|api|person|company|tool) (even )?exist)\\b|\\bsources?\\s*\\?"
+        },
+        {
+          "id": "invented.not-exist",
+          "regex": "\\b(that|this|the|there'?s no|there is no) (function|method|api|endpoint|flag|option|setting|package|library|paper|study|book|quote|law|case|link|url|person|company)( name)? (does ?n[o']?t|does not|doesn'?t) exist\\b|\\b(that|this|it) (does ?n[o']?t|does not|doesn'?t) exist\\b|\\bno such (thing|function|method|option|flag|setting|package|file|command)\\b|\\b(dead|broken|fake) (link|url)s?\\b"
+        }
+      ]
+    },
+    {
+      "id": "over_asking",
+      "label": "Answering the agent's questions",
+      "short": "Over-asking",
+      "shareLabel": "times I said \"you decide\"",
+      "headline": "You told the assistant to decide {count} times.",
+      "color": "#2E6B7A",
+      "darkColor": "#7CC7D6",
+      "glyph": "pentagon",
+      "rules": [
+        {
+          "id": "over_asking.you-decide",
+          "regex": "\\b(you (decide|choose|pick)|your (call|choice|pick)|up to you|whatever (you think|you want|works|is best|you prefer)|(either|any|both) (one |option )?(is|are|works?) (fine|ok|okay|good)|i do ?n[o']?t (care|mind)|does ?n[o']?t matter|doesn'?t matter|use your (judgment|judgement|best judgment|best judgement)|just (pick|choose|decide)( one)?|surprise me|go with (your|whatever|the) (gut|recommendation|default|first one you suggested)|stop asking)\\b",
+          "when": {
+            "afterAssistantQuestion": true,
+            "maxWords": 30
+          }
+        }
+      ]
+    },
+    {
+      "id": "abandonment",
+      "label": "Leaving after a correction",
+      "short": "Abandoned threads",
+      "shareLabel": "threads I left after a correction",
+      "headline": "You left {count} threads right after correcting them.",
+      "color": "#5B5E66",
+      "darkColor": "#A8ACB6",
+      "glyph": "slash",
+      "rules": [],
+      "detectors": [
+        {
+          "kind": "abandonment",
+          "families": [
+            "correction"
+          ],
+          "maxRepliesAfter": 1,
+          "ack": "\\b(thanks|thank you|thx|ty|perfect|great|awesome|works|that works|got it|nice|love it|looks good|lgtm|cheers|appreciate)\\b"
+        }
+      ]
+    }
+  ],
+  "headlineTypes": [
+    "voice",
+    "length",
+    "handoff",
+    "tells",
+    "format"
+  ]
+}

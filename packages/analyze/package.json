@@ -1,0 +1,28 @@
+{
+  "name": "@afterword/analyze",
+  "version": "0.1.0",
+  "description": "Friction statistics, usage profile and the opt-in semantic pass. Worker-safe.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./semantic": "./src/semantic/index.ts",
+    "./worker": "./src/worker.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --project node",
+    "test:browser": "vitest run --project browser"
+  },
+  "dependencies": {
+    "@afterword/detect": "workspace:*",
+    "@afterword/parsers": "workspace:*",
+    "@huggingface/transformers": "^4.3.2",
+    "comlink": "^4.4.2",
+    "idb": "^8.0.4"
+  },
+  "devDependencies": {
+    "@afterword/fixtures": "workspace:*"
+  }
+}

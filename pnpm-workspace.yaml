@@ -5,3 +5,9 @@ packages:
 
 # Only install versions that have been public for at least 7 days (see docs/DECISIONS.md).
 minimumReleaseAge: 10080
+
+# Transformers.js runs only in the browser here (WebGPU or WASM). Its Node runtime and image
+# library are ~300 MB and never used, so they are removed (see docs/DECISIONS.md).
+overrides:
+  onnxruntime-node: '-'
+  sharp: '-'
