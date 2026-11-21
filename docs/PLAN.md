@@ -78,8 +78,9 @@ Exact versions get pinned in the lockfile. `pnpm-workspace.yaml` sets `minimumRe
 | Perplexity bulk export | No self-serve official bulk export confirmed (Pro "Export my data" and GDPR requests are reported, format unknown) | Beta per-thread Markdown adapter |
 | Custom-instruction limits (ChatGPT, Claude) | M3 | The reference copy's 1,500 characters for ChatGPT, until checked |
 | Agent Skills `SKILL.md` format | M3 | `name` and `description` front matter |
-| EmbeddingGemma ONNX repo ID and license (Gemma terms) | M2 | all-MiniLM-L6-v2 (Apache-2.0) if the Gemma terms don't fit |
-| Hugging Face hosts Transformers.js fetches from (for CSP) | M2/M7 | CSP closed until opt-in |
+| EmbeddingGemma ONNX repo ID and license | **Resolved 2026-11-21:** `onnx-community/embeddinggemma-300m-ONNX`, not gated, Gemma Terms of Use (shown before download). `Xenova/all-MiniLM-L6-v2` is Apache-2.0. Sizes from the Hub listing | — |
+| EmbeddingGemma on WebGPU (`q4f16`) | **Open.** Headless Chromium here has no WebGPU, so only the WASM path was measured | Gemma is the default only where WebGPU works; otherwise MiniLM |
+| Hugging Face hosts Transformers.js fetches from (for CSP) | M7: record the hosts the model download actually hits (huggingface.co redirects to a CDN host) in a Playwright test | CSP closed until opt-in |
 | Anthropic browser CORS header | M3 | LLM path off by default |
 | WebLLM models that run well on WebGPU | M3 | Smallest listed instruct model, size shown first |
 | Atkinson Hyperlegible Next non-slashed zero | M4 | Document if no alternate exists |

@@ -23,6 +23,7 @@
     "idb": "^8.0.4"
   },
   "devDependencies": {
-    "@afterword/fixtures": "workspace:*"
+    "@afterword/fixtures": "workspace:*",
+    "fflate": "^0.8.3"
   }
 }

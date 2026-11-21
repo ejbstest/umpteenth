@@ -42,6 +42,7 @@ export function validateRulePack(value: unknown): string[] {
       if (r.phrases !== undefined && (!Array.isArray(r.phrases) || r.phrases.some((x) => typeof x !== 'string'))) errors.push(`${rw}: phrases must be a list of strings`);
       if (!r.regex && !r.phrases) errors.push(`${rw}: needs phrases or a regex`);
     });
+    if (t.examples !== undefined && (!Array.isArray(t.examples) || t.examples.some((x) => typeof x !== 'string'))) errors.push(`${where}: examples must be a list of strings`);
     for (const d of t.detectors ?? []) {
       if (!['repeat', 'branches', 'abandonment'].includes(d.kind)) errors.push(`${where}: unknown detector ${String(d.kind)}`);
       if (d.kind === 'abandonment' && d.ack) tryRegex(d.ack, `${where}.abandonment.ack`, errors);

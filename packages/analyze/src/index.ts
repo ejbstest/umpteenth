@@ -3,3 +3,4 @@ export { analyzeConversations, type AnalyzeOptions } from './report';
 export { describeTrend } from './trend';
 export { categorize, usageProfile } from './usage';
 export { monthName, monthRange, ngrams, snippet, tokens, topPhrases } from './text';
+export { createAuditApi, type AuditApi, type AuditOptions, type SemanticProgress, type SemanticRunOptions } from './worker-api';

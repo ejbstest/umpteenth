@@ -61,3 +61,37 @@ With your approval, `scripts/schema-dump.mjs` read the session logs on this mach
 - Codex: most sessions were `guardian` subagents (`session_meta.payload.source.subagent`) whose user turns Codex wrote. These are now left out. Tool output can be an array, and user messages can mix injected context with typed text, so they're split.
 
 `scripts/verify-local.ts` then parsed the real logs and printed counts only, with 0% of messages skipped. Both formats are undocumented and can change, so the format pages note the date they were checked.
+
+## 2026-11-21: Rule packs and what the rules read
+
+Friction types are versioned JSON rule packs (`packages/detect/rules/core.v1.json`, schema in `rule-pack.schema.json`), so the community can contribute without touching code. Rules read only the user's own text blocks: never code blocks, quoted lines (`> …`), assistant or system messages. For messages over about 1,400 characters, only the first 700 and last 500 characters are read, because the middle of a long message is usually pasted material. Context conditions (follow-up only, after an assistant question, word limits) keep near misses such as a first-turn "as a table" from counting.
+
+## 2026-11-21: Honest accuracy reporting
+
+The seeded export is labeled by the same person who wrote the rules, so 100% recall and precision on it is partly circular. The accuracy table therefore also reports held-out phrasings that were never used for tuning:
+
+- First held-out set: 4/40 with the first rule pack. It was then used to broaden the rules and is now the "development set".
+- Second held-out set, written before that change: 8/40 (20%).
+
+Regex rules are precise but miss new phrasing. The gate stays on seeded data (the prompt's acceptance test); the held-out number is printed in CI so it can't be forgotten. Real exports will be the true test.
+
+## 2026-11-21: HDBSCAN implemented in the worker
+
+`hdbscan-ts` builds a full n×n distance matrix from nested JS arrays, supports only Euclidean distance, sorts every row, and rescans remaining edges on each split. That's hundreds of MB and worse than quadratic time at a few thousand messages. `packages/analyze/src/semantic/hdbscan.ts` follows the reference algorithm (core distances, Prim's MST over mutual reachability, condensed tree, excess-of-mass selection) with cosine distance and linear memory. 2,000 × 384 vectors cluster in about 2 s in Node. No reference implementation was available locally to compare labels against (scikit-learn 1.0.2 predates HDBSCAN), so the tests check known structure: separated blobs, cosine groups, noise, and membership probabilities.
+
+## 2026-11-21: Thank-yous are not clustered
+
+Short acknowledgements ("Perfect, thanks", "Yes, continue") formed the largest clusters and pushed real patterns down. Messages of six words or fewer that are only acknowledgements are left out of the semantic pass.
+
+## 2026-11-21: Transformers.js without its Node runtime, and with local WASM
+
+- `pnpm-workspace.yaml` removes `onnxruntime-node` (about 300 MB) and `sharp`, which the browser build never uses.
+- By default Transformers.js loads the ONNX runtime WASM from `cdn.jsdelivr.net`. Afterword passes `wasmPaths` so the runtime is served from its own origin, and the model download from the Hugging Face Hub is the only network request. Tests serve it from `node_modules`; the app will copy it into its build (M4/M7).
+
+## 2026-11-21: EmbeddingGemma on WASM
+
+Measured in headless Chromium (no WebGPU) on this Mac:
+
+- The standard `q4` file fails on WASM ("Could not find an implementation for GatherBlockQuantized"). The repo's `model_no_gather_q4.onnx` runs, so it's used for WASM.
+- The model card's clustering prompt (`task: clustering | query: `) collapses short messages: unrelated one-line follow-ups scored 0.84–0.89 cosine similarity with it, and 0.23–0.56 without. Afterword embeds short follow-ups, so it uses no prompt.
+- Speed on WASM: 649 messages in 551 s (about 0.85 s each). That's too slow for a real export without WebGPU.

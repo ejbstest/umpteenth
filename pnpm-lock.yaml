@@ -221,6 +221,9 @@ importers:
       '@afterword/fixtures':
         specifier: workspace:*
         version: link:../../fixtures
+      fflate:
+        specifier: ^0.8.3
+        version: 0.8.3
 
   packages/detect:
     dependencies:

@@ -2,45 +2,127 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Afterword rule pack",
   "type": "object",
-  "required": ["id", "version", "types"],
+  "required": [
+    "id",
+    "version",
+    "types"
+  ],
   "properties": {
-    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
-    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
-    "description": { "type": "string" },
-    "headlineTypes": { "type": "array", "items": { "type": "string" } },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "description": {
+      "type": "string"
+    },
+    "headlineTypes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
     "types": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "label", "short", "color", "glyph", "rules"],
+        "required": [
+          "id",
+          "label",
+          "short",
+          "color",
+          "glyph",
+          "rules"
+        ],
         "properties": {
-          "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
-          "label": { "type": "string" },
-          "short": { "type": "string" },
-          "shareLabel": { "type": "string" },
-          "headline": { "type": "string" },
-          "color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
-          "darkColor": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
-          "glyph": { "enum": ["circle", "square", "diamond", "triangle", "cross", "bar", "ring", "hexagon", "pentagon", "slash", "star"] },
-          "family": { "type": "string" },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "label": {
+            "type": "string"
+          },
+          "short": {
+            "type": "string"
+          },
+          "shareLabel": {
+            "type": "string"
+          },
+          "headline": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string",
+            "pattern": "^#[0-9A-Fa-f]{6}$"
+          },
+          "darkColor": {
+            "type": "string",
+            "pattern": "^#[0-9A-Fa-f]{6}$"
+          },
+          "glyph": {
+            "enum": [
+              "circle",
+              "square",
+              "diamond",
+              "triangle",
+              "cross",
+              "bar",
+              "ring",
+              "hexagon",
+              "pentagon",
+              "slash",
+              "star"
+            ]
+          },
+          "family": {
+            "type": "string"
+          },
           "rules": {
             "type": "array",
             "items": {
               "type": "object",
-              "required": ["id"],
+              "required": [
+                "id"
+              ],
               "properties": {
-                "id": { "type": "string" },
-                "phrases": { "type": "array", "items": { "type": "string" } },
-                "regex": { "type": "string" },
-                "exclude": { "type": "string" },
-                "comment": { "type": "string" },
+                "id": {
+                  "type": "string"
+                },
+                "phrases": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "regex": {
+                  "type": "string"
+                },
+                "exclude": {
+                  "type": "string"
+                },
+                "comment": {
+                  "type": "string"
+                },
                 "when": {
                   "type": "object",
                   "properties": {
-                    "followUp": { "type": "boolean" },
-                    "minWords": { "type": "integer", "minimum": 0 },
-                    "maxWords": { "type": "integer", "minimum": 1 },
-                    "afterAssistantQuestion": { "type": "boolean" }
+                    "followUp": {
+                      "type": "boolean"
+                    },
+                    "minWords": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "maxWords": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "afterAssistantQuestion": {
+                      "type": "boolean"
+                    }
                   },
                   "additionalProperties": false
                 }
@@ -52,15 +134,38 @@
             "type": "array",
             "items": {
               "type": "object",
-              "required": ["kind"],
+              "required": [
+                "kind"
+              ],
               "properties": {
-                "kind": { "enum": ["repeat", "branches", "abandonment"] },
-                "minSimilarity": { "type": "number" },
-                "minWords": { "type": "integer" },
-                "families": { "type": "array", "items": { "type": "string" } },
-                "maxRepliesAfter": { "type": "integer" },
-                "ack": { "type": "string" },
-                "comment": { "type": "string" }
+                "kind": {
+                  "enum": [
+                    "repeat",
+                    "branches",
+                    "abandonment"
+                  ]
+                },
+                "minSimilarity": {
+                  "type": "number"
+                },
+                "minWords": {
+                  "type": "integer"
+                },
+                "families": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "maxRepliesAfter": {
+                  "type": "integer"
+                },
+                "ack": {
+                  "type": "string"
+                },
+                "comment": {
+                  "type": "string"
+                }
               },
               "additionalProperties": false
             }
@@ -69,10 +174,24 @@
             "type": "object",
             "description": "Set when a type was promoted from a semantic cluster. Used only when embeddings are on.",
             "properties": {
-              "modelId": { "type": "string" },
-              "centroid": { "type": "string", "description": "Base64 Float32Array" },
-              "threshold": { "type": "number" }
+              "modelId": {
+                "type": "string"
+              },
+              "centroid": {
+                "type": "string",
+                "description": "Base64 Float32Array"
+              },
+              "threshold": {
+                "type": "number"
+              }
             }
+          },
+          "examples": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Typical phrasings. Used by the semantic pass to match messages the rules miss."
           }
         }
       }

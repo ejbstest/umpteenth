@@ -81,6 +81,16 @@
           "id": "voice.from-me",
           "regex": "\\b(came|come|coming|comes) from me\\b|\\b(how|the way) i (would|'d) (say|put|phrase|word) (it|this|that)\\b|\\b(none|nothing|no trace) of my (personality|voice|style|tone)\\b|\\bmy (usual|normal|natural|own) (bluntness|directness|warmth|humou?r|way of (writing|talking|speaking))\\b|\\b(closer to|more like) (how|what|the way) i (sound|talk|write|speak)\\b|\\bhow i sound\\b"
         }
+      ],
+      "examples": [
+        "Rewrite this in my voice.",
+        "This does not sound like me.",
+        "Write it the way I talk.",
+        "Use my usual tone.",
+        "Too formal, write like me.",
+        "Make it sound like I wrote it.",
+        "The voice is off, I am more direct.",
+        "Match the style of my previous emails."
       ]
     },
     {
@@ -135,6 +145,16 @@
             "followUp": true
           }
         }
+      ],
+      "examples": [
+        "Shorter.",
+        "Too long, I will not read this.",
+        "Cut it to three sentences.",
+        "Make it more concise.",
+        "This is a wall of text.",
+        "Trim it down.",
+        "Get it down to 100 words.",
+        "Just the short version."
       ]
     },
     {
@@ -198,6 +218,16 @@
           "id": "handoff.restart",
           "regex": "\\b(moving|move|taking|switching) (this|it|us)? ?(over )?to (a |another )?(new|fresh|different) (conversation|chat|thread|window|session)\\b|\\b(restart|start over|starting over|start again) (in|with) (a |another )?(new |fresh |different )?(chat|thread|conversation|window|session|tool)\\b|\\bso (a teammate|someone else|another person|my colleague|the next person|another agent|the next agent) can (take over|pick (this|it) up|continue|carry on)\\b|\\bre-?explain (the|my|our|this) (project|setup|context|situation)\\b|\\b(this|the) chat (forgot|lost)\\b|\\b(continue|carry on|pick (this|it) up) (elsewhere|somewhere else|later)\\b|\\bwhat should i paste\\b"
         }
+      ],
+      "examples": [
+        "Write a prompt I can paste into a new chat with all the context.",
+        "Summarize where we are so I can continue in another tool.",
+        "Here is the background again.",
+        "Let me catch you up on the project.",
+        "Write a handoff note for the next session.",
+        "Recap everything so far so I can pick this up later.",
+        "I need to start a fresh chat, write the context to bring over.",
+        "Capture the state of things so another model can continue."
       ]
     },
     {
@@ -260,6 +290,16 @@
             "followUp": true
           }
         }
+      ],
+      "examples": [
+        "Remove anything that sounds like AI.",
+        "Less robotic, like a person wrote it.",
+        "No em dashes.",
+        "Cut the fluff and the buzzwords.",
+        "Take out the summary at the end.",
+        "This reads like ChatGPT wrote it.",
+        "Too salesy, use plain words.",
+        "Drop the hype."
       ]
     },
     {
@@ -314,6 +354,16 @@
             "followUp": true
           }
         }
+      ],
+      "examples": [
+        "That should have been a table.",
+        "Keep the same format as before.",
+        "Edit the file I gave you, do not start a new one.",
+        "Put it in a bulleted list.",
+        "Plain text, no markdown.",
+        "Keep my structure, only fix the wording.",
+        "Use the existing template.",
+        "I wanted bullets, not paragraphs."
       ]
     },
     {
@@ -369,6 +419,16 @@
           "minWords": 5,
           "comment": "A user message that repeats an earlier user message in the same conversation."
         }
+      ],
+      "examples": [
+        "No, that is wrong.",
+        "You forgot the budget line.",
+        "I said Tuesday, not Thursday.",
+        "That is not what I asked for.",
+        "You ignored the word limit.",
+        "Still wrong, read my message again.",
+        "You misunderstood.",
+        "You left out the price column."
       ]
     },
     {
@@ -428,6 +488,16 @@
           "id": "invented.not-real",
           "regex": "\\b(statistic|stat|number|quote|study|source|figure|citation|reference|book|article)s? (is|are|was|were) (not|n'?t) real\\b|\\bprove it\\b|\\blink me (to )?the source\\b|\\bthere (is|was) no (chapter|page|section|episode|version|season|paragraph|clause|article) \\w+\\b|\\bwho (actually )?said (that|this)( quote)?\\b"
         }
+      ],
+      "examples": [
+        "That is not true.",
+        "Where did you get that number?",
+        "You made that up.",
+        "What is your source?",
+        "That function does not exist.",
+        "Is that study real?",
+        "That quote is fabricated.",
+        "There is no such option."
       ]
     },
     {
@@ -456,6 +526,16 @@
             "maxWords": 30
           }
         }
+      ],
+      "examples": [
+        "You decide.",
+        "Your call.",
+        "Whatever you think is best.",
+        "Either is fine.",
+        "Just pick one.",
+        "I do not mind, choose.",
+        "Use your judgment.",
+        "Stop asking and do it."
       ]
     },
     {

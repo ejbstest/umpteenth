@@ -23,9 +23,9 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Typecheck
         run: pnpm typecheck
-      - name: Unit tests (Node, network blocked)
+      - name: Unit tests (parsers with network blocked, detectors, analysis, accuracy table)
         run: pnpm test
       - name: Install Chromium
         run: pnpm exec playwright install --with-deps chromium --only-shell
-      - name: Browser tests (300 MB worker parse)
+      - name: Browser tests (300 MB worker parse; semantic pass with all-MiniLM-L6-v2, a 24 MB model download)
         run: pnpm test:browser

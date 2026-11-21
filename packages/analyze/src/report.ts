@@ -18,6 +18,8 @@ export interface AnalyzeOptions {
   /** Only these projects. */
   projects?: string[];
   maxExamples?: number;
+  /** Hits found outside the rules, such as semantic matches. Merged in; duplicates of rule hits are dropped. */
+  extraHits?: Hit[];
   onProgress?: (done: number, total: number) => void;
   /** Clock for createdAt, for tests. */
   now?: () => Date;
@@ -97,6 +99,16 @@ export function analyzeConversations(all: NormalizedConversation[], opts: Analyz
     for (const h of detectConversation(c, rules)) hits.push(h);
     if (opts.onProgress && (i % step === 0 || i === conversations.length - 1)) opts.onProgress(i + 1, conversations.length);
   });
+  if (opts.extraHits?.length) {
+    const inScope = new Set(conversations.map((c) => c.id));
+    const seenHit = new Set(hits.map((h) => `${h.type}\u0000${h.conversationId}\u0000${h.messageId ?? ''}`));
+    for (const h of opts.extraHits) {
+      const key = `${h.type}\u0000${h.conversationId}\u0000${h.messageId ?? ''}`;
+      if (!inScope.has(h.conversationId) || seenHit.has(key) || !rules.byId.has(h.type)) continue;
+      seenHit.add(key);
+      hits.push(h);
+    }
+  }
 
   const dated = conversations.filter((c) => c.createdAt);
   const from = dated[0]?.createdAt;

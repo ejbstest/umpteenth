@@ -42,6 +42,8 @@ export interface FrictionTypeDef {
   family?: string;
   rules: RuleDef[];
   detectors?: DetectorDef[];
+  /** Typical phrasings. The semantic pass matches messages that are close in meaning. */
+  examples?: string[];
   /** Present on types promoted from a semantic cluster. */
   semantic?: { modelId: string; centroid: string; threshold: number };
 }
