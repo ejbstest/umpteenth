@@ -25,7 +25,8 @@ Each milestone ends with its acceptance tests green, a commit, and (from M4) rev
 | M2 | Done 2026-11-21 | Seeded accuracy 100% recall and precision on all ten types over 3 seeds; held-out phrasings 8/40 with rules alone (see DECISIONS). Semantic pass finds the seeded hidden cluster with MiniLM. Claude Code and Codex out of beta after a schema check on real logs |
 | M3 | Done 2026-11-21 | Instructions fit each limit, every line links to its evidence, skills validate against the Agent Skills spec, and the send preview comes before any request (4 Playwright tests, mocked provider). 14 fixes and 14 LLM unit tests |
 | M4 | Done 2026-11-21 | Report and portrait card compared side by side with the reference (4.74% and 1.60% of pixels differ, deviations in DESIGN.md); axe clean on 14 screens and states at 1440 and 390 px; 56 baselines at 390, 768, 1024 and 1440 px; flows, send preview and share card tested end to end |
-| M5–M8 | Not started | |
+| M5 | Done 2026-11-21 | Share card PNG exactly 1080×1350 and 1200×630 in both themes, 0.000% of pixels different from the card on screen (whole card, headline and footer checked); Copy image tested, plus its download fallback; report as Markdown and as one HTML page that loads nothing; fixes zip with skill folders; two saved audits compared and removed by delete-all; comparison and export unit-tested |
+| M6–M8 | Not started | |
 
 ## Packages (versions checked on npm, 2026-11-21)
 
@@ -49,7 +50,7 @@ Exact versions get pinned in the lockfile. `pnpm-workspace.yaml` sets `minimumRe
 | @axe-core/playwright | 4.14.0 | Accessibility | MPL-2.0, dev only |
 | @huggingface/transformers | 4.3.2 | Embeddings (M2, opt-in) | |
 | @mlc-ai/web-llm | 0.2.89 | Local polish (M3, opt-in) | Lazy-loaded chunk |
-| @resvg/resvg-wasm | 2.6.2 | SVG to PNG with embedded fonts (M5) | MPL-2.0. Compared against canvas in M5 |
+| @resvg/resvg-wasm | 2.6.2 | Considered for SVG to PNG (M5) | Not used: canvas with inlined fonts was chosen (DECISIONS.md, M5) |
 | @fontsource/hedvig-letters-serif | 5.3.1 | Display type | OFL-1.1 |
 | @fontsource/atkinson-hyperlegible-next | 5.3.0 | Interface type | OFL-1.1 |
 | vite-plugin-pwa | 2.0.0 | Service worker (M7) | Or a hand-written worker if the plugin fights the offline-block rule |
@@ -101,6 +102,12 @@ Exact versions get pinned in the lockfile. `pnpm-workspace.yaml` sets `minimumRe
 - **Main bundle 963 kB (269 kB gzipped).** Wording polish (with the Anthropic SDK) and the Settings, Share and Compare screens load up front; lazy-load them before measuring first contentful paint.
 - **The ONNX runtime WASM (26 MB) is emitted twice** in `dist/`: by Transformers.js and by the app's `/ort/` copy. Only `/ort/` is used, and only after semantic analysis is turned on; drop the duplicate.
 - **Offline mode** stops the app's own requests (model downloads, provider calls). The service worker that blocks every request arrives in M7.
+
+### Known limits after M5
+
+- **The PNG is tested in Chromium only.** WebKit applies fonts embedded in an SVG image late, so the card is drawn twice a frame apart; check it in Safari before release.
+- **The HTML report's Signature** fits all conversations into 1,200 units, so past about 600 conversations the bars overlap. It still reads as density over time; the table under it has the numbers.
+- **M7's CSP** must allow `img-src data:` (the PNG is drawn from a data URL) and `connect-src 'self'` (the fonts are read back from the app's own files).
 
 ### Questions only you can answer
 

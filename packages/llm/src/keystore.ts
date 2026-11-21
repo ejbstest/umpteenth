@@ -82,9 +82,14 @@ export class MemoryKeyStorage implements KeyStorage {
 export class IdbKeyStorage implements KeyStorage {
   private constructor(private readonly db: IDBPDatabase) {}
   static async open(name = 'afterword-keys'): Promise<IdbKeyStorage> {
-    const db = await openDB(name, 1, {
+    const db: IDBPDatabase = await openDB(name, 1, {
       upgrade(d) {
         if (!d.objectStoreNames.contains('keys')) d.createObjectStore('keys', { keyPath: 'provider' });
+      },
+      // Let "Delete all data" (or a newer version in another tab) remove the database instead of
+      // waiting forever behind this open connection.
+      blocking() {
+        db.close();
       },
     });
     return new IdbKeyStorage(db);

@@ -173,7 +173,7 @@ function CodeBlock({ fixes, kind }: { fixes: Fixes; kind: 'claude' | 'agents' })
   );
 }
 
-function Memory({ fixes }: { fixes: Fixes }) {
+function Memory({ fixes, onFixes }: { fixes: Fixes; onFixes: (f: Fixes) => void }) {
   const toast = useToast((s) => s.show);
   const [kept, setKept] = useState(() => new Set(fixes.memory.filter((m) => m.keep).map((m) => m.id)));
   if (fixes.memory.length === 0) return <p className={intro}>Nothing you said came up often enough to suggest remembering it.</p>;
@@ -190,6 +190,8 @@ function Memory({ fixes }: { fixes: Fixes }) {
               if (e.target.checked) next.add(m.id);
               else next.delete(m.id);
               setKept(next);
+              // The report and zip exports read `keep`, so they export only what you kept here.
+              onFixes({ ...fixes, memory: fixes.memory.map((c) => ({ ...c, keep: next.has(c.id) })) });
             }}
             className="mt-0.5 h-5 w-5 accent-voice"
           />
@@ -326,7 +328,7 @@ export function FixesPanel({ fixes, report, onFixes, wide = false }: { fixes: Fi
       {current === 'instructions' && <Instructions fixes={fixes} report={report} onFixes={onFixes} showTargets={wide} />}
       {current === 'claude' && <CodeBlock fixes={fixes} kind="claude" />}
       {current === 'agents' && <CodeBlock fixes={fixes} kind="agents" />}
-      {current === 'memory' && <Memory fixes={fixes} />}
+      {current === 'memory' && <Memory fixes={fixes} onFixes={onFixes} />}
       {current === 'skills' && <Skills fixes={fixes} />}
       {current === 'voice' && <Voice fixes={fixes} />}
       {current === 'handoff' && <Handoff fixes={fixes} />}

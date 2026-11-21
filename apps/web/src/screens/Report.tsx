@@ -1,4 +1,5 @@
 import type { AuditReport } from '@afterword/analyze';
+import { fixesZip, type Fixes } from '@afterword/fixes';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { FixesPanel } from '../components/FixesPanel';
@@ -12,6 +13,12 @@ import { headline, lead, typeColor } from '../lib/types';
 import { btn, cx, sectionTitle } from '../lib/ui';
 import { useAudit } from '../store/audit';
 import { useToast } from '../store/toast';
+import { usageRows } from '../lib/usage';
+import { download } from '../lib/actions';
+import { embeddedFontCss } from '../lib/embedFonts';
+import { reportFileName, reportHtml, reportMarkdown } from '../lib/reportExport';
+import type { SigTick } from '../lib/signature';
+import { themeTokens } from '../lib/themeTokens';
 import { NoAudit } from './NoAudit';
 
 function SignatureTable({ report }: { report: AuditReport }) {
@@ -58,20 +65,7 @@ function SignatureTable({ report }: { report: AuditReport }) {
 }
 
 function UsageSection({ report }: { report: AuditReport }) {
-  const u = report.usage;
-  const peakHour = u.hourOfDay.indexOf(Math.max(...u.hourOfDay));
-  const days = ['Mondays', 'Tuesdays', 'Wednesdays', 'Thursdays', 'Fridays', 'Saturdays', 'Sundays'];
-  const peakDay = days[u.dayOfWeek.indexOf(Math.max(...u.dayOfWeek))];
-  const hour = (h: number) => new Intl.DateTimeFormat('en-US', { hour: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(2026, 0, 1, h)));
-  const rows: [string, string][] = [
-    ['Conversations', num(u.conversations)],
-    ['Messages you sent', num(u.userMessages)],
-    ...(u.busiestMonth ? ([['Busiest month', `${monthShort(u.busiestMonth.month)}, ${num(u.busiestMonth.conversations)} conversations`]] as [string, string][]) : []),
-    ...(u.longestThread ? ([['Longest thread', `${u.longestThread.title}, ${num(u.longestThread.messages)} messages`]] as [string, string][]) : []),
-    ['When you work', `Most often around ${hour(peakHour)}, and most on ${peakDay}`],
-    ['What you use it for', u.categories.slice(0, 3).map((c) => c.label.toLowerCase()).join(', ')],
-    ...(u.mostReasked ? ([['Your most re-asked request', `“${u.mostReasked.text}” ${num(u.mostReasked.count)} times`]] as [string, string][]) : []),
-  ];
+  const rows = usageRows(report);
   return (
     <section aria-labelledby="usage-title" className="mt-16 border-t border-line pt-7">
       <h2 id="usage-title" className="m-0 font-display font-normal text-subsection">
@@ -140,6 +134,71 @@ function MissedGroups() {
           ))}
         </ul>
       )}
+    </section>
+  );
+}
+
+/** The report and fixes as files: Markdown, one self-contained web page, and a zip of the fixes. */
+function KeepACopy({ report, fixes, ticks, sample }: { report: AuditReport; fixes: Fixes; ticks: SigTick[]; sample: boolean }) {
+  const toast = useToast((t) => t.show);
+  const [busy, setBusy] = useState(false);
+  const input = { report, fixes, ticks, sample };
+  return (
+    <section aria-labelledby="keep-title" className="mt-16 border-t border-line pt-7">
+      <h2 id="keep-title" className="m-0 font-display font-normal text-subsection">
+        Keep a copy
+      </h2>
+      <p className="m-0 mt-1.5 max-w-lead text-base text-slate">The files are made in this browser. The report includes the quotes of your own words shown above.</p>
+      <div className="mt-5 flex flex-wrap gap-2.5">
+        <button
+          type="button"
+          className={btn.secondary}
+          onClick={() => {
+            download(reportFileName(report, 'md'), reportMarkdown(input), 'text/markdown');
+            toast('Report downloaded as Markdown');
+          }}
+        >
+          Download report as Markdown
+        </button>
+        <button
+          type="button"
+          className={btn.secondary}
+          disabled={busy}
+          onClick={async () => {
+            setBusy(true);
+            try {
+              const r = reportMarkdown(input);
+              const fontCss = await embeddedFontCss(
+                [
+                  { family: 'Hedvig Letters Serif', weight: 400 },
+                  { family: 'Atkinson Hyperlegible Next', weight: 400 },
+                  { family: 'Atkinson Hyperlegible Next', weight: 400, style: 'italic' },
+                  { family: 'Atkinson Hyperlegible Next', weight: 600 },
+                ],
+                r,
+              );
+              download(reportFileName(report, 'html'), reportHtml({ ...input, fontCss, tokens: themeTokens() }), 'text/html');
+              toast('Report downloaded as a web page');
+            } catch (e) {
+              toast((e as Error).message);
+            } finally {
+              setBusy(false);
+            }
+          }}
+        >
+          Download report as a web page
+        </button>
+        <button
+          type="button"
+          className={btn.secondary}
+          onClick={() => {
+            download('afterword-fixes.zip', fixesZip(fixes), 'application/zip');
+            toast('Fixes downloaded as a zip');
+          }}
+        >
+          Download all fixes as a zip
+        </button>
+      </div>
     </section>
   );
 }
@@ -221,6 +280,8 @@ export function Report() {
       <MissedGroups />
 
       <UsageSection report={report} />
+
+      <KeepACopy report={report} fixes={fixes} ticks={ticks} sample={demo} />
 
       <section className="mt-16 flex flex-wrap items-center justify-between gap-5 border-t border-line pt-7">
         <div className="min-w-0">

@@ -31,9 +31,13 @@ export class IdbEmbeddingCache implements EmbeddingCache {
   private constructor(private readonly db: IDBPDatabase) {}
 
   static async open(name = 'afterword-embeddings'): Promise<IdbEmbeddingCache> {
-    const db = await openDB(name, 1, {
+    const db: IDBPDatabase = await openDB(name, 1, {
       upgrade(d) {
         if (!d.objectStoreNames.contains(STORE)) d.createObjectStore(STORE);
+      },
+      // Close when "Delete all data" asks, so the deletion is not blocked by this connection.
+      blocking() {
+        db.close();
       },
     });
     return new IdbEmbeddingCache(db);

@@ -141,3 +141,24 @@ Text rasterizes differently on macOS and Linux. Baselines are recorded on macOS 
 ## 2026-11-21: Atkinson Hyperlegible Next has no plain zero
 
 Checked in the shipped font file. Its GSUB features are `ccmp`, `frac`, `locl`, `pnum` and `tnum`; the default `0` has three contours (a marked zero) and `zero.tf` is a component of it. Counts and headlines use the serif, whose zero is plain; body text keeps the marked zero.
+
+## 2026-11-21: Share card PNG through canvas, not resvg
+
+Two ways to turn the card's SVG into a PNG were on the table. `@resvg/resvg-wasm` needs TTF or OTF fonts (Fontsource ships WOFF2), adds about 2.5 MB of WASM, and shapes text its own way, so its line breaks and kerning could drift from the screen. Canvas uses the browser's own engine: `cardImage.ts` copies the card's SVG, replaces its CSS variables with their computed values, inlines the fonts it uses as data URLs (only the faces whose `unicode-range` covers the card's characters, read from the page's own `@font-face` rules), draws it onto a canvas of exactly 1080×1350 or 1200×630, and saves a PNG. The test compares the PNG with the card on screen at 1:1: 0.000% of pixels differ in Chromium. The card is drawn twice a frame apart, because WebKit applies fonts embedded in an SVG image late.
+
+**Copy image** uses `navigator.clipboard.write` with a `ClipboardItem` whose PNG is a promise, so Safari keeps the click's user activation while the image renders. Where images can't be copied, the card is downloaded instead and the toast says so.
+
+## 2026-11-21: Report exports
+
+- **Markdown** carries the headline, every pattern (counts, trend, phrasings, up to five quotes, the fix and what it rests on), the month table, every fix, the usage numbers and a note that the counts are estimates.
+- **The HTML page** has the same content, the Signature as static SVG and the glyph legend. It has no scripts, inlines its fonts and colors, and sets `Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; font-src data:; img-src data:`, so opening it makes no request. A test opens it with every request blocked and checks that nothing was requested and the fonts loaded. All your words are HTML-escaped; color tokens are written only when the name is `--color-*` and the value is plain.
+- **The fixes zip** is `fixesZip` from M3: the instruction files, CLAUDE.md, AGENTS.md, memory, voice guide and handoff, with one `skills/<name>/SKILL.md` folder per skill.
+- Memory lines you untick on the Memory tab are left out of every export, so what you download matches what you reviewed.
+
+## 2026-11-21: Open IndexedDB connections close when asked
+
+The end-to-end test of "Delete all data" found the encrypted-key database still there afterwards: every `IdbKeyStorage.open()` left a connection open, and `deleteDatabase` waits behind open connections. The key store, the embedding cache and the saved-audit store now close their connection when a deletion or a newer version asks (`blocking`), which also stops another open tab from blocking the deletion.
+
+## 2026-11-21: One source for glyph shapes
+
+The HTML report needs the same glyphs as the app, so that color is never the only cue there either. The shapes moved to `glyphShapes.ts` as data, and both the React glyphs and the static SVG strings are drawn from it.

@@ -16,6 +16,11 @@ function db() {
     upgrade(d) {
       if (!d.objectStoreNames.contains('audits')) d.createObjectStore('audits', { keyPath: 'id' });
     },
+    // Another tab's "Delete all data" closes this connection instead of waiting behind it.
+    blocking() {
+      void dbp?.then((d) => d.close());
+      dbp = undefined;
+    },
   });
   return dbp;
 }

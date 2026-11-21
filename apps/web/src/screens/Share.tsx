@@ -1,10 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { CARD_SIZES, cardHeadline, ShareCard, type CardSize, type CardTheme, type HeadlineChoice } from '../components/ShareCard';
+import { download } from '../lib/actions';
+import { cardPng, copyPng } from '../lib/cardImage';
 import { DEMO_MAX_MESSAGES } from '../lib/demo';
 import { signatureTicks } from '../lib/signature';
-import { sectionTitle } from '../lib/ui';
+import { btn, sectionTitle } from '../lib/ui';
 import { useAudit } from '../store/audit';
 import { DEFAULTS, useSettings } from '../store/settings';
+import { useToast } from '../store/toast';
 import { NoAudit } from './NoAudit';
 
 function Choice<T extends string>({ legend, name, value, options, onChange }: { legend: string; name: string; value: T; options: { id: T; label: string }[]; onChange: (v: T) => void }) {
@@ -30,6 +33,8 @@ export function Share() {
   const [theme, setTheme] = useState<CardTheme>('ink');
   const [headline, setHeadline] = useState<HeadlineChoice>('count');
   const [fontsReady, setFontsReady] = useState(false);
+  const [busy, setBusy] = useState<'download' | 'copy'>();
+  const toast = useToast((t) => t.show);
   const svg = useRef<SVGSVGElement>(null);
   useEffect(() => {
     void document.fonts.ready.then(() => setFontsReady(true));
@@ -37,6 +42,38 @@ export function Share() {
   const ticks = useMemo(() => (report ? signatureTicks(report, demo ? { maxMessages: DEMO_MAX_MESSAGES } : {}) : []), [report, demo]);
   if (!report) return <NoAudit />;
   const url = shareUrl.trim() || DEFAULTS.shareUrl;
+  const { width, height } = CARD_SIZES[size];
+  const fileName = `afterword-card-${width}x${height}.png`;
+  const render = () => {
+    if (!svg.current) throw new Error('The card is not on the page yet.');
+    return cardPng(svg.current, width, height);
+  };
+  const save = async () => {
+    setBusy('download');
+    try {
+      download(fileName, await render());
+      toast(`Card downloaded, ${width} × ${height}`);
+    } catch (e) {
+      toast((e as Error).message);
+    } finally {
+      setBusy(undefined);
+    }
+  };
+  const copy = async () => {
+    setBusy('copy');
+    try {
+      const outcome = await copyPng(render);
+      if (outcome === 'copied') toast('Card copied as an image');
+      else {
+        download(fileName, await render());
+        toast(outcome === 'unsupported' ? 'This browser cannot copy images, so the card was downloaded instead' : 'The card could not be copied, so it was downloaded instead');
+      }
+    } catch (e) {
+      toast((e as Error).message);
+    } finally {
+      setBusy(undefined);
+    }
+  };
   return (
     <div className="pt-12 sm:pt-16">
       <h1 className="m-0 font-display font-normal text-section">Make a share card</h1>
@@ -70,7 +107,17 @@ export function Share() {
               className="mt-2 min-h-11 w-full rounded-code border border-line bg-white px-3 text-base"
             />
           </div>
-          <p className="m-0 text-ui text-slate">Downloading the card as an image comes in the next update.</p>
+          <div>
+            <div className="flex flex-wrap gap-2.5">
+                <button type="button" className={btn.primary} disabled={!!busy || !fontsReady} onClick={save}>
+                {busy === 'download' ? 'Saving…' : 'Download image'}
+              </button>
+              <button type="button" className={btn.secondary} disabled={!!busy || !fontsReady} onClick={copy}>
+                {busy === 'copy' ? 'Copying…' : 'Copy image'}
+              </button>
+            </div>
+            <p className="m-0 mt-3 text-small text-slate">A PNG of {width} × {height} pixels, made in this browser.</p>
+          </div>
         </form>
         <section aria-labelledby="preview-title" className="min-w-0 flex-2 basis-130">
           <h2 id="preview-title" className={`${sectionTitle} sr-only`}>

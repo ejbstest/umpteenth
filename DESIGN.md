@@ -91,6 +91,7 @@ From the screenshot reviews in M4 (each screen at 390, 768, 1024 and 1440 px; ba
 - "Save names" sat beside its textarea; it now sits below it.
 - axe flagged links inside running text as told apart by color only; inline links are now underlined.
 - Dialog states are captured at viewport size, because a full-page capture draws the top-layer dialog in the middle of the page.
+- M5: the exported HTML report first drew its legend with plain dots, so patterns there were told apart by color only. It now uses the same glyphs as the app, and its month labels were enlarged from about 10 px to about 14 px as displayed.
 - The reference renderer itself had a bug (the privacy pill's check icon was created in the HTML namespace and did not draw); fixed, so the comparison now shows the icon in both.
 
 ## Deviations from the reference
@@ -110,7 +111,9 @@ Compared side by side at the reference's own size (`docs/design/comparison/`, pr
 9. **Phones (under 640 px):** the display headline is 44 px; the month bars in pattern rows are hidden, so the name and count have room; the Signature scrolls with an edge fade and "Scroll to see all months"; tabs scroll sideways with an edge fade; the header's controls wrap under the wordmark.
 10. **The Signature at 300 conversations** fills each slot with a 1 px gap, as the reference does (3 px bars at 1,200 px). The "plain 1 px, friction 2 px" rule applies when there are more conversations than that.
 
+11. **"Keep a copy"** between "Your year in numbers" and "Share your signature": three secondary buttons, for the report as Markdown, the report as a web page, and all fixes as a zip.
+
 **Share card (portrait)**
 
-11. **Month labels by date**, as above.
-12. The layout reproduces the reference's flex behavior exactly, including how it handles overflow: with three rows of counts, the Signature box shrinks from 238 to 232 px and the footer follows the list (ending at 1,290.7 px, inside the card). With fewer rows, the footer sits at the bottom padding.
+12. **Month labels by date**, as above.
+13. The layout reproduces the reference's flex behavior exactly, including how it handles overflow: with three rows of counts, the Signature box shrinks from 238 to 232 px and the footer follows the list (ending at 1,290.7 px, inside the card). With fewer rows, the footer sits at the bottom padding.

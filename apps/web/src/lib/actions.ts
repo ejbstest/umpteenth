@@ -18,8 +18,8 @@ export async function copyText(text: string): Promise<boolean> {
 }
 
 /** Save a file to the user's computer. */
-export function download(name: string, data: string | Uint8Array, type = 'text/plain'): void {
-  const blob = new Blob([typeof data === 'string' ? data : (data as BlobPart)], { type });
+export function download(name: string, data: string | Uint8Array | Blob, type = 'text/plain'): void {
+  const blob = data instanceof Blob ? data : new Blob([typeof data === 'string' ? data : (data as BlobPart)], { type });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
