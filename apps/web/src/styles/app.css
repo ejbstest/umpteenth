@@ -46,7 +46,8 @@
  */
 @font-face {
   font-family: 'Atkinson Hyperlegible Next Fallback';
-  src: local('Arial');
+  /* Liberation Sans has Arial's metrics, so the same overrides fit it (Linux, where Arial is absent). */
+  src: local('Arial'), local('Liberation Sans');
   size-adjust: 98.6%;
   ascent-override: 99.4%;
   descent-override: 32.5%;
