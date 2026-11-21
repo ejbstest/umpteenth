@@ -29,3 +29,5 @@ jobs:
         run: pnpm exec playwright install --with-deps chromium --only-shell
       - name: Browser tests (300 MB worker parse; semantic pass with all-MiniLM-L6-v2, a 24 MB model download)
         run: pnpm test:browser
+      - name: End-to-end tests (send preview with a mocked provider)
+        run: pnpm test:e2e

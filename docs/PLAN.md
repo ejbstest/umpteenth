@@ -23,7 +23,8 @@ Each milestone ends with its acceptance tests green, a commit, and (from M4) rev
 |---|---|---|
 | M1 | Done 2026-11-21 | 68 Node tests and 2 browser tests. 300 MB parsed in a worker in 2.5 s, longest main-thread task 0 ms. Spec 01's `cep` CLI is not in this prompt's M1 and is deferred to when the package is published |
 | M2 | Done 2026-11-21 | Seeded accuracy 100% recall and precision on all ten types over 3 seeds; held-out phrasings 8/40 with rules alone (see DECISIONS). Semantic pass finds the seeded hidden cluster with MiniLM. Claude Code and Codex out of beta after a schema check on real logs |
-| M3–M8 | Not started | |
+| M3 | Done 2026-11-21 | Instructions fit each limit, every line links to its evidence, skills validate against the Agent Skills spec, and the send preview comes before any request (4 Playwright tests, mocked provider). 14 fixes and 14 LLM unit tests |
+| M4–M8 | Not started | |
 
 ## Packages (versions checked on npm, 2026-11-21)
 
@@ -77,13 +78,14 @@ Exact versions get pinned in the lockfile. `pnpm-workspace.yaml` sets `minimumRe
 | Codex rollout JSONL schema | **Resolved 2026-11-21** against real files (keys only). Subagent sessions are left out | Out of beta. The old flat `.json` layout isn't read |
 | Gemini Takeout | Official: My Activity → Gemini Apps, HTML by default, JSON optional. Documented fields are `header`, `title`, `time`, `products`. Where the prompt and response text live isn't documented | Beta adapter reads JSON `title` as the prompt, strips a leading "Prompted ", and leaves responses empty with a warning |
 | Perplexity bulk export | No self-serve official bulk export confirmed (Pro "Export my data" and GDPR requests are reported, format unknown) | Beta per-thread Markdown adapter |
-| Custom-instruction limits (ChatGPT, Claude) | M3 | The reference copy's 1,500 characters for ChatGPT, until checked |
-| Agent Skills `SKILL.md` format | M3 | `name` and `description` front matter |
+| Custom-instruction limits (ChatGPT, Claude) | **Resolved 2026-11-21.** ChatGPT 1,500 (Free/Go) or 5,000 (paid), from OpenAI's release note. Claude publishes no limit; 1,500 and 8,000 guidelines | — |
+| Agent Skills `SKILL.md` format | **Resolved 2026-11-21** from agentskills.io/specification | — |
 | EmbeddingGemma ONNX repo ID and license | **Resolved 2026-11-21:** `onnx-community/embeddinggemma-300m-ONNX`, not gated, Gemma Terms of Use (shown before download). `Xenova/all-MiniLM-L6-v2` is Apache-2.0. Sizes from the Hub listing | — |
 | EmbeddingGemma on WebGPU (`q4f16`) | **Open.** Headless Chromium here has no WebGPU, so only the WASM path was measured | Gemma is the default only where WebGPU works; otherwise MiniLM |
 | Hugging Face hosts Transformers.js fetches from (for CSP) | M7: record the hosts the model download actually hits (huggingface.co redirects to a CDN host) in a Playwright test | CSP closed until opt-in |
-| Anthropic browser CORS header | M3 | LLM path off by default |
-| WebLLM models that run well on WebGPU | M3 | Smallest listed instruct model, size shown first |
+| Anthropic browser CORS header | **Resolved 2026-11-21** from the installed SDK source (`dangerouslyAllowBrowser` sends `anthropic-dangerous-direct-browser-access: true`) | — |
+| Gemini API key header | Open: `x-goog-api-key` is from Google's examples, not the reference pages read | Request fails with an auth error if wrong; nothing leaks |
+| WebLLM models that run well on WebGPU | **Partly resolved:** IDs, memory needs and download sizes come from WebLLM's list and the model manifests. Speed and quality on real hardware are not measured yet (no WebGPU here) | Size shown before download |
 | Atkinson Hyperlegible Next non-slashed zero | M4 | Document if no alternate exists |
 | Redaction typeface license | Not swapping. Hedvig Letters Serif stays | — |
 

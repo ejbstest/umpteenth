@@ -97,3 +97,31 @@ Measured in headless Chromium (no WebGPU) on this Mac:
 - Speed on WASM, without the prompt: 649 messages in 333 s (about 0.5 s each). A real export with thousands of follow-ups would take most of an hour, so the app recommends EmbeddingGemma only where WebGPU works, and MiniLM otherwise.
 - Quality, without the prompt: all five semantic tests pass. It finds the hidden cluster (7 messages, 100% pure, no rule coverage).
 - Matching by meaning generalizes much better than MiniLM. At a 0.55 similarity threshold, Gemma matched 24 of 40 held-out phrasings (MiniLM: 6), but only 74% of its matches on seeded data were right. At 0.75: 9 of 40, 91% right. Matching stays off by default until it is calibrated on real exports; 0.75 is the starting point.
+
+## 2026-11-21: Instruction limits
+
+- **ChatGPT:** 1,500 characters on Free and Go; 5,000 on Plus, Pro, Business, Enterprise and Education. Source: OpenAI's release note "Increased custom instructions limit" (July 15, 2026). Afterword fits the 1,500 limit by default, so the text works on every plan, and shows a 5,000 option.
+- **Claude:** Anthropic's help center publishes no limit for profile preferences or project instructions (checked 2026-11-21; third-party figures disagree). Afterword uses guidelines of 1,500 characters for preferences and 8,000 for project instructions, and labels them as guidelines, not limits.
+- When rules don't fit, the weakest are dropped and listed, never cut mid-sentence.
+
+## 2026-11-21: Fixes are templates filled with evidence
+
+Every generated line (instructions, CLAUDE.md, AGENTS.md, memory, voice) carries a basis ("Based on 101 follow-ups in 73 conversations") and links to up to ten of the user's own messages. Generation is deterministic. Rule wording follows the reference design's copy and is parameterized by what the user actually asked for: the word counts they requested, the AI tells they removed, the formats they wanted. CLAUDE.md and AGENTS.md come only from coding conversations (Claude Code, Codex, and chats whose first request is coding). Memory candidates come from statements the user repeats about themselves, standing rules ("Never send drafts until I say so") and corrected facts ("the client is Northwind, not Northstar"). Questions are not treated as repeatable workflows, so they don't become skills.
+
+## 2026-11-21: Skill format
+
+From the Agent Skills specification (agentskills.io, read 2026-11-21): a folder named like the skill, containing `SKILL.md` with YAML front matter. `name` is 1–64 characters of a–z, 0–9 and single hyphens, with no leading or trailing hyphen, and must equal the folder name. `description` is 1–1,024 characters. Optional fields: `license`, `compatibility`, `metadata` (string to string), `allowed-tools`. `validateSkill` checks all of this.
+
+## 2026-11-21: LLM polish
+
+- **Off by default.** `sendPreview` throws before any network activity unless polish is on, the provider matches the preview, and the confirmation came from `confirmSend` for that exact preview. Each confirmation works once. The only way to create one is the preview's Send button.
+- **What is sent:** rule wording and at most three short examples of the user's words (240 characters or fewer), all redacted, plus Afterword's fixed instruction. The preview shows the exact message.
+- **Only wording changes.** `applyPolish` copies the evidence, and rejects rewrites that drop a number or quoted word, run over 300 characters, or add rules.
+- **Anthropic:** the official SDK (1.8.0, 7-day age gate) with `dangerouslyAllowBrowser: true`. Its source confirms this sends `anthropic-dangerous-direct-browser-access: true`, and that SDK 1.x sends API keys as `Authorization: Bearer`. The default model is `claude-opus-5-5`, with structured output via `betaZodOutputFormat`, effort `low` (a short rewording task), and server-side refusal fallbacks (`fallbacks: "default"`, beta `server-side-fallback-2026-07-01`). The model list comes from the key's account.
+- **OpenAI and Gemini:** plain `fetch`, which keeps two more SDKs out of the bundle. Request shapes were checked against each API reference. No default model ID is guessed; the user picks from their account's model list. TODO(VERIFY): Gemini's `x-goog-api-key` header, which comes from Google's examples; the reference pages read didn't state it.
+- **WebLLM:** four models from WebLLM's own prebuilt list (Qwen 2.5 3B as the default, Llama 3.2 3B, Gemma 4 E2B, and Qwen 2.5 1.5B for less memory). Download sizes were measured from each model's file manifest: 0.9–2.8 GB. Model files come from `huggingface.co` and the model library from `raw.githubusercontent.com`, which the CSP needs only after the user picks a local model.
+- **Keys:** PBKDF2-SHA-256 with 600,000 iterations and a random 16-byte salt derives an AES-GCM-256 key; each save gets a fresh 12-byte IV. Keys are stored in IndexedDB with the last four characters as a hint. The passphrase (8 characters minimum) is never stored.
+
+## 2026-11-21: A harness page for the M3 end-to-end test
+
+The app UI is M4, but M3's acceptance needs a Playwright test of the send preview. `e2e/harness` is a minimal, accessible page that drives the real `@afterword/llm` flow. M4's Settings and What to change screens replace it, and its test moves with them.
