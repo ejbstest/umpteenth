@@ -12,3 +12,9 @@ minimumReleaseAge: 10080
 overrides:
   onnxruntime-node: '-'
   sharp: '-'
+
+# Dependency build scripts pnpm may run (see docs/DECISIONS.md). esbuild's postinstall checks its
+# platform binary, which tsx uses; protobufjs's postinstall is for Node use and not needed here.
+allowBuilds:
+  esbuild: true
+  protobufjs: false

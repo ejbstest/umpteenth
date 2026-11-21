@@ -211,3 +211,7 @@ The product was called Afterword until this date. Several other AI products alre
 - **Local data moves once.** `apps/web/src/storage/migrate.ts` copies settings and the saved-key list (localStorage), and saved audits, encrypted keys and cached embeddings (IndexedDB), from the old names to the new ones, then deletes the old ones; old service-worker caches are deleted. Data already under a new name is never overwritten. In production, `/boot.js` moves the localStorage keys before it builds the page's security policy, so a migrated key works without a reload. A saved share address equal to the old placeholder becomes `umpteenth.app`. Tested in Node (`apps/web/test/migrate.test.ts`) and end to end in both builds (`e2e/storage-migration.ts`), including that a migrated key still decrypts.
 - **Not migrated:** team summaries made before the rename carry the old format name and are refused on import; none were shared before the rename. The Baton handoff format keeps its own name.
 - **No web app manifest exists,** so there was no manifest name to change.
+
+## 2026-11-21: Dependency build scripts
+
+pnpm 12 refuses unapproved build scripts in CI, so `pnpm-workspace.yaml` records the decision in `allowBuilds`: esbuild's runs (its postinstall checks the platform binary that tsx relies on), and protobufjs's does not (a Node-only postinstall that the in-browser model runtime doesn't need).
