@@ -33,3 +33,18 @@ export async function anthropicModels(apiKey: string, opts: { baseURL?: string }
   for await (const m of client(apiKey, opts.baseURL).models.list()) ids.push(m.id);
   return ids;
 }
+
+/**
+ * One plain reply, for the before-and-after comparison: the same request you would make in a chat,
+ * once without and once with your instructions as the system prompt.
+ */
+export async function anthropicChat(model: string, system: string | undefined, user: string, apiKey: string, opts: { baseURL?: string } = {}): Promise<string> {
+  const response = await client(apiKey, opts.baseURL).messages.create({
+    model,
+    max_tokens: 4096,
+    ...(system ? { system } : {}),
+    messages: [{ role: 'user', content: user }],
+  });
+  if (response.stop_reason === 'refusal') return 'Claude declined to answer this prompt.';
+  return response.content.flatMap((b) => (b.type === 'text' ? [b.text] : [])).join('');
+}

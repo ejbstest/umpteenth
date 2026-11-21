@@ -4,6 +4,7 @@ import { createBrowserRouter, RouterProvider } from 'react-router';
 import { Shell } from './components/Shell';
 import { CardOnly } from './screens/CardOnly';
 import { Compare } from './screens/Compare';
+import { Team } from './screens/Team';
 import { Fixes } from './screens/Fixes';
 import { Import } from './screens/Import';
 import { Landing } from './screens/Landing';
@@ -31,6 +32,7 @@ const router = createBrowserRouter([
       { path: '/fixes', element: <Fixes /> },
       { path: '/share', element: <Share /> },
       { path: '/compare', element: <Compare /> },
+      { path: '/team', element: <Team /> },
       { path: '/settings', element: <Settings /> },
       { path: '/privacy', element: <Privacy /> },
       { path: '*', element: <NotFound /> },

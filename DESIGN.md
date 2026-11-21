@@ -92,11 +92,12 @@ From the screenshot reviews in M4 (each screen at 390, 768, 1024 and 1440 px; ba
 - axe flagged links inside running text as told apart by color only; inline links are now underlined.
 - Dialog states are captured at viewport size, because a full-page capture draws the top-layer dialog in the middle of the page.
 - M5: the exported HTML report first drew its legend with plain dots, so patterns there were told apart by color only. It now uses the same glyphs as the app, and its month labels were enlarged from about 10 px to about 14 px as displayed.
+- M6: the merged team report's format rule had no text (the format builder needed matched wording); it now falls back to editing in place, and the rule list skips any empty rule. "Paste into A project, then Set project instructions" now reads "the project’s instructions (open the project, then Set project instructions)". On phones the team table uses the short pattern names, which wrapped mid-word before. A sample-data rounding slip ("8 to 31 of 30 follow-ups") was fixed.
 - The reference renderer itself had a bug (the privacy pill's check icon was created in the HTML namespace and did not draw); fixed, so the comparison now shows the icon in both.
 
 ## Deviations from the reference
 
-Compared side by side at the reference's own size (`docs/design/comparison/`, produced by `e2e/reference.spec.ts`). Pixels that differ: **1.60%** for the portrait share card and **4.74%** for the report, almost all from the additions below shifting content down.
+Compared side by side at the reference's own size (`docs/design/comparison/`, produced by `e2e/reference.spec.ts`). Pixels that differ: **1.60%** for the portrait share card and **4.73%** for the report, almost all from the additions below shifting content down.
 
 **Report**
 
@@ -113,7 +114,10 @@ Compared side by side at the reference's own size (`docs/design/comparison/`, pr
 
 11. **"Keep a copy"** between "Your year in numbers" and "Share your signature": three secondary buttons, for the report as Markdown, the report as a web page, and all fixes as a zip.
 
+12. **A footer** on every screen, with Compare audits, Team audit, Settings and Privacy, divided from the page by a hairline.
+13. **The Instructions tab** adds "Try before and after" next to "Polish wording" (both only when sending to a provider is on) and a collapsed "Replay check" disclosure under the buttons.
+
 **Share card (portrait)**
 
-12. **Month labels by date**, as above.
-13. The layout reproduces the reference's flex behavior exactly, including how it handles overflow: with three rows of counts, the Signature box shrinks from 238 to 232 px and the footer follows the list (ending at 1,290.7 px, inside the card). With fewer rows, the footer sits at the bottom padding.
+14. **Month labels by date**, as above.
+15. The layout reproduces the reference's flex behavior exactly, including how it handles overflow: with three rows of counts, the Signature box shrinks from 238 to 232 px and the footer follows the list (ending at 1,290.7 px, inside the card). With fewer rows, the footer sits at the bottom padding.

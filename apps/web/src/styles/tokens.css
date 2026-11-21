@@ -90,6 +90,7 @@
   --container-card-headline: 16ch;
   --container-prose: 68ch;
   --container-drawer: 520px;
+  --container-dialog-wide: 1040px; /* before and after, two replies side by side */
   --spacing-control: 44px; /* minimum height of buttons, tabs and pills */
 
   /* Motion: the one moment */

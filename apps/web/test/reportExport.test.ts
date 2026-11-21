@@ -29,6 +29,7 @@ describe('report export, Markdown', () => {
     expect(md).toContain('### CLAUDE.md');
     expect(md).toContain('## Your year in numbers');
     expect(md).toContain('Treat them as estimates.');
+    expect(md).toContain('Replay check, a heuristic estimate: Might have prevented');
   });
   it('keeps table cells and code fences intact around awkward text', () => {
     const out = reportMarkdown({ report: hostile(), fixes, ticks });

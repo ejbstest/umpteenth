@@ -26,7 +26,8 @@ Each milestone ends with its acceptance tests green, a commit, and (from M4) rev
 | M3 | Done 2026-11-21 | Instructions fit each limit, every line links to its evidence, skills validate against the Agent Skills spec, and the send preview comes before any request (4 Playwright tests, mocked provider). 14 fixes and 14 LLM unit tests |
 | M4 | Done 2026-11-21 | Report and portrait card compared side by side with the reference (4.74% and 1.60% of pixels differ, deviations in DESIGN.md); axe clean on 14 screens and states at 1440 and 390 px; 56 baselines at 390, 768, 1024 and 1440 px; flows, send preview and share card tested end to end |
 | M5 | Done 2026-11-21 | Share card PNG exactly 1080×1350 and 1200×630 in both themes, 0.000% of pixels different from the card on screen (whole card, headline and footer checked); Copy image tested, plus its download fallback; report as Markdown and as one HTML page that loads nothing; fixes zip with skill folders; two saved audits compared and removed by delete-all; comparison and export unit-tested |
-| M6–M8 | Not started | |
+| M6 | Done 2026-11-21 | Three team summaries made by the app from synthetic exports contain no message text (no title, no message, no run of four words from any message) and merge into a team report with the Signature, a pattern table and team instructions; tampered or foreign files are refused; replay check unit-tested and labeled as a heuristic in the app and the exports; before and after sends exactly the two previewed requests, only after Send |
+| M7–M8 | Not started | |
 
 ## Packages (versions checked on npm, 2026-11-21)
 
@@ -108,6 +109,13 @@ Exact versions get pinned in the lockfile. `pnpm-workspace.yaml` sets `minimumRe
 - **The PNG is tested in Chromium only.** WebKit applies fonts embedded in an SVG image late, so the card is drawn twice a frame apart; check it in Safari before release.
 - **The HTML report's Signature** fits all conversations into 1,200 units, so past about 600 conversations the bars overlap. It still reads as density over time; the table under it has the numbers.
 - **M7's CSP** must allow `img-src data:` (the PNG is drawn from a data URL) and `connect-src 'self'` (the fonts are read back from the app's own files).
+
+### Known limits after M6
+
+- **The replay check can't be shown working on the synthetic data.** The fixture's assistant replies are short and plain, so its checkable rules come out as "already followed". The logic is unit-tested on hand-built conversations; real exports are the real test.
+- **Team phrases need at least three messages each** to be shared, so small exports share few or none. That is the privacy trade-off, on purpose.
+- **Before and after asks Claude without extended thinking** and with a 4,096-token cap, like a quick chat. Long answers may be cut.
+- **The page bundle is now 1,023 kB (288 kB gzipped).** M7 lazy-loads the screens that aren't needed on first load.
 
 ### Questions only you can answer
 

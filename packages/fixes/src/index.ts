@@ -6,6 +6,7 @@ import { batonTemplate, handoffPrompt, renderBaton, type Baton } from './baton';
 import { buildInstructions, type InstructionsResult } from './instructions';
 import { exportMemory, memoryCandidates, type MemoryCandidate } from './memory';
 import { frictionRules } from './rules';
+import { replayCheck, type ReplayEstimate } from './replay';
 import { draftSkills, type SkillDraft } from './skills';
 import type { FixLine } from './types';
 import { measureVoice, voiceGuide, type VoiceProfile } from './voice';
@@ -14,6 +15,9 @@ export * from './types';
 export * from './limits';
 export { buildInstructions, countChars, type InstructionsResult } from './instructions';
 export { frictionRules, evidenceFor, type RuleContext } from './rules';
+export { teamFixes, type TeamFixes } from './team';
+export { pastPrompts, type PastPrompt } from './prompts';
+export { checksFor, describeReplay, fullyCheckable, orList, replayCheck, type ReplayEstimate } from './replay';
 export { agentRules, isCoding, renderAgentsMd, renderClaudeMd, type AgentRules, type RenderOptions } from './agents';
 export { exportMemory, memoryCandidates, type MemoryCandidate } from './memory';
 export { draftSkills, skillName, skillZip, validateSkill, type SkillDraft } from './skills';
@@ -39,6 +43,8 @@ export interface Fixes {
   voice: FixLine[];
   baton: Baton;
   handoffPrompt: string;
+  /** The replay check: a heuristic estimate of what each rule might have prevented. */
+  replay: ReplayEstimate[];
 }
 
 /** Every fix, generated from the audit by templates. Deterministic: the same audit gives the same text. */
@@ -64,6 +70,7 @@ export function generateFixes(report: AuditReport, conversations: NormalizedConv
     voice,
     baton,
     handoffPrompt: handoffPrompt(baton),
+    replay: replayCheck(rules, report.hits, conversations),
   };
 }
 

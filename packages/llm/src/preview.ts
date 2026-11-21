@@ -13,8 +13,25 @@ export const POLISH_INSTRUCTIONS = [
   'Return JSON: {"rules": [{"id": "...", "text": "..."}]} with the same ids, in the same order.',
 ].join('\n');
 
+/** Redacts text and counts what was removed, by type, for the preview. */
+export function redactCounting(redact?: RedactOptions): { clean: (s: string) => string; redacted: Record<string, number> } {
+  const redacted: Record<string, number> = {};
+  const clean = (s: string) => {
+    let out = s;
+    // Count what each redaction removes, per type, by redacting one type at a time.
+    for (const type of ['api_key', 'email', 'card', 'phone', 'name'] as const) {
+      const once = redactText(out, { ...redact, types: [type] });
+      const n = (once.match(/\[[A-Z]+_\d+\]/g)?.length ?? 0) - (out.match(/\[[A-Z]+_\d+\]/g)?.length ?? 0);
+      if (n > 0) redacted[type] = (redacted[type] ?? 0) + n;
+      out = once;
+    }
+    return out;
+  };
+  return { clean, redacted };
+}
+
 let counter = 0;
-function newId(): string {
+export function newId(): string {
   const rand = typeof crypto !== 'undefined' && 'randomUUID' in crypto ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`;
   return `preview-${++counter}-${rand}`;
 }
@@ -30,18 +47,7 @@ export function buildPreview(
   examples: string[],
   opts: { redact?: RedactOptions; maxSnippets?: number } = {},
 ): SendPreview {
-  const redacted: Record<string, number> = {};
-  const clean = (s: string) => {
-    let out = s;
-    // Count what each redaction removes, per type, by redacting one type at a time.
-    for (const type of ['api_key', 'email', 'card', 'phone', 'name'] as const) {
-      const once = redactText(out, { ...opts.redact, types: [type] });
-      const n = (once.match(/\[[A-Z]+_\d+\]/g)?.length ?? 0) - (out.match(/\[[A-Z]+_\d+\]/g)?.length ?? 0);
-      if (n > 0) redacted[type] = (redacted[type] ?? 0) + n;
-      out = once;
-    }
-    return out;
-  };
+  const { clean, redacted } = redactCounting(opts.redact);
   const polishLines: PolishLine[] = lines.map((l) => ({ id: l.id, text: clean(l.text) }));
   const snippets = examples
     .filter((e) => e.length <= 240)
@@ -67,14 +73,14 @@ const confirmed = new WeakSet<Confirmation>();
 const used = new Set<string>();
 
 /** Call only from the Send button on the preview. Returns the proof `send` requires. */
-export function confirmSend(preview: SendPreview): Confirmation {
+export function confirmSend(preview: { id: string }): Confirmation {
   const c: Confirmation = Object.freeze({ previewId: preview.id, at: new Date().toISOString() });
   confirmed.add(c);
   return c;
 }
 
 /** Throws unless `confirmation` came from `confirmSend` for this exact preview and has not been used. */
-export function assertConfirmed(preview: SendPreview, confirmation: Confirmation | undefined): void {
+export function assertConfirmed(preview: { id: string }, confirmation: Confirmation | undefined): void {
   if (!confirmation || !confirmed.has(confirmation) || confirmation.previewId !== preview.id) {
     throw new Error('Nothing was sent. Review what will be sent, then press Send.');
   }

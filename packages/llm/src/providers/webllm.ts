@@ -54,3 +54,13 @@ export async function webllmPolish(preview: SendPreview, onProgress?: (p: { prog
   });
   return parsePolish(reply.choices[0]?.message?.content, 'The local model');
 }
+
+/** One plain chat reply on this device, for the before-and-after comparison. */
+export async function webllmChat(model: string, system: string | undefined, user: string, onProgress?: (p: { progress: number; text: string }) => void): Promise<string> {
+  const engine = await loadLocalModel(model, onProgress);
+  const reply = await engine.chat.completions.create({
+    messages: [...(system ? [{ role: 'system' as const, content: system }] : []), { role: 'user' as const, content: user }],
+    temperature: 0.7,
+  });
+  return reply.choices[0]?.message?.content ?? '';
+}

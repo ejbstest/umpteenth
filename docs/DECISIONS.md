@@ -162,3 +162,19 @@ The end-to-end test of "Delete all data" found the encrypted-key database still 
 ## 2026-11-21: One source for glyph shapes
 
 The HTML report needs the same glyphs as the app, so that color is never the only cue there either. The shapes moved to `glyphShapes.ts` as data, and both the React glyphs and the static SVG strings are drawn from it.
+
+## 2026-11-21: The replay check
+
+For each proposed rule, Afterword looks again at every follow-up of the rule's types (friction after the assistant had replied) and at the reply just before it. The rule's own wording says what can be checked: a word limit ("120 words or fewer"), em dashes, emoji, exclamation marks, closing summaries, hype words, Markdown, long answers without a list. A reply that breaks one of those means the follow-up was **likely** prevented. A follow-up the rule can't be checked against (voice, corrections, invented facts, handoffs), or whose reply passed the checks of a rule that has more to it (voice, filler), was **possibly** prevented. Only when the checks cover the whole rule (a word limit, a listed set of tells, plain text) does a reply that passes count as **unlikely**. The result is a range ("36 to 113 of 113 follow-ups"), labeled as a heuristic estimate wherever it appears: the Instructions tab, the pattern drawer and the report exports. It runs in the worker beside the conversations and adds nothing measurable to the audit time.
+
+## 2026-11-21: Before and after
+
+One of your opening requests, from a conversation where you had to follow up, sent twice with the same provider and model you set for wording polish: once alone, once with your instructions (the text you would paste, for the target you chose) as the system prompt. It goes through the same consent gate as polish: a preview shows both requests exactly, after redaction; `sendCompare` refuses without a confirmation from `confirmSend` for that preview, and a confirmation works once. The two requests run in parallel (one after the other on a local model). Claude is asked with `messages.create`, no extended thinking and `max_tokens` 4,096, to resemble a quick chat; a refusal is shown as such. The result says it is one run each and can vary.
+
+## 2026-11-21: Team summaries hold counts only
+
+A team summary (`afterword-team-aggregate`, version 1) carries counts by pattern and month, the day, length and pattern counts of each conversation (for the Signature), usage counts, and phrases. A phrase is one to three plain words (letters, digits, apostrophes, hyphens) that at least three of the person's messages shared, with names on their redaction list left out and no run of five digits. There are no message texts, titles, projects or conversation ids. `validateAggregate` rebuilds a received file from the fields it knows and refuses anything else (long or odd phrases, malformed dates, unknown glyphs), so a merged report can only contain what the format allows; the test checks that no run of four words from any message, user or assistant, appears in a summary. The merge sums counts, merges phrases, concatenates timelines, and produces a report in the same shape as one person's, so the same Signature draws it. Team instructions reuse the rule builders; voice is left out because it is personal. The team code has its own entry (`@afterword/analyze/team`) so the page never pulls in the semantic runtime.
+
+## 2026-11-21: A footer with the secondary screens
+
+Settings was reachable only from the Import screen, and Compare only from Settings. A hairline footer on every screen now links Compare audits, Team audit, Settings and Privacy. All visual baselines were re-recorded for it.

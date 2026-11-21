@@ -187,3 +187,15 @@ describe('handoff and export', () => {
     expect(strFromU8(files['memory.md']!)).toBe('# Memory\n\n\n');
   });
 });
+
+describe('replay check on the seeded export', () => {
+  it('gives each rule an estimate no larger than its follow-ups', () => {
+    expect(fixes.replay.map((r) => r.ruleId)).toEqual(fixes.rules.map((r) => r.id));
+    for (const r of fixes.replay) {
+      expect(r.likely + r.possible + r.unlikely).toBe(r.followUps);
+      expect(r.text.length).toBeGreaterThan(10);
+    }
+    const length = fixes.replay.find((r) => r.ruleId === 'rule.length');
+    expect(length?.checked).toEqual([expect.stringMatching(/^more than \d+ words$/)]);
+  });
+});

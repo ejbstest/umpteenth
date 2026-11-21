@@ -2,6 +2,7 @@ import type { FixLine } from '@afterword/fixes';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   applyPolish,
+  buildComparePreview,
   buildPreview,
   confirmSend,
   DEFAULT_SETTINGS,
@@ -9,6 +10,7 @@ import {
   encryptKey,
   MemoryKeyStorage,
   saveKey,
+  sendCompare,
   sendPreview,
   unlockKey,
   type LlmSettings,
@@ -186,5 +188,55 @@ describe('encrypted key storage', () => {
     expect(a.iv).not.toBe(b.iv);
     expect(await decryptKey(b, 'passphrase1')).toBe('k');
     await expect(encryptKey('openai', 'k', 'short')).rejects.toThrow('Use a passphrase of at least 8 characters.');
+  });
+});
+
+describe('before and after', () => {
+  const instructions = 'Default to 100 words or fewer. Ask Priya Natarajan before changing numbers.';
+  const prompt = 'Draft the launch note for the team. Send questions to priya@example.com.';
+  const okAnthropic = (text: string) =>
+    new Response(JSON.stringify({ id: 'msg', type: 'message', role: 'assistant', model: 'claude-opus-5-5', content: [{ type: 'text', text }], stop_reason: 'end_turn', stop_sequence: null, usage: { input_tokens: 1, output_tokens: 1 } }), { status: 200, headers: { 'content-type': 'application/json' } });
+
+  it('previews exactly two requests, after redaction', () => {
+    const p = buildComparePreview('anthropic', 'claude-opus-5-5', prompt, instructions, { redact: { names: ['Priya Natarajan'] } });
+    expect(p.requests.map((r) => r.label)).toEqual(['Without your instructions', 'With your instructions']);
+    expect(p.requests[0].system).toBeUndefined();
+    expect(p.requests[1].system).toBe(p.instructions);
+    expect(p.prompt).not.toContain('priya@example.com');
+    expect(p.instructions).not.toContain('Priya Natarajan');
+    expect(p.redacted).toMatchObject({ email: 1, name: 1 });
+    expect(() => buildComparePreview('anthropic', 'm', 'x'.repeat(4001), instructions)).toThrow(/longer than 4,000/);
+  });
+
+  it('sends nothing without a confirmation, and only what was previewed with one', async () => {
+    const p = buildComparePreview('anthropic', 'claude-opus-5-5', prompt, instructions);
+    await expect(sendCompare(on('anthropic'), p, undefined, { apiKey: 'sk' })).rejects.toThrow(/Nothing was sent/);
+    await expect(sendCompare({ ...on('anthropic'), enabled: false }, p, confirmSend(p), { apiKey: 'sk' })).rejects.toThrow(/off/);
+    expect(calls).toHaveLength(0);
+    let n = 0;
+    reply = () => okAnthropic(n++ === 0 ? 'A' : 'B');
+    const res = await sendCompare(on('anthropic'), p, confirmSend(p), { apiKey: 'sk' });
+    expect(calls).toHaveLength(2);
+    const bodies = calls.map((c) => JSON.parse(String(c.init!.body)));
+    const without = bodies.find((b) => !b.system)!;
+    const withRules = bodies.find((b) => b.system)!;
+    expect(without.messages).toEqual([{ role: 'user', content: p.prompt }]);
+    expect(withRules).toMatchObject({ model: 'claude-opus-5-5', system: p.instructions, messages: [{ role: 'user', content: p.prompt }] });
+    expect([res.without, res.with].sort()).toEqual(['A', 'B']);
+  });
+
+  it('OpenAI and Gemini send the instructions as the system prompt only on the second request', async () => {
+    const o = buildComparePreview('openai', 'm', prompt, instructions);
+    reply = () => new Response(JSON.stringify({ choices: [{ message: { content: 'ok' } }] }), { status: 200 });
+    await sendCompare(on('openai'), o, confirmSend(o), { apiKey: 'k' });
+    const msgs = calls.map((c) => JSON.parse(String(c.init!.body)).messages);
+    expect(msgs).toContainEqual([{ role: 'user', content: o.prompt }]);
+    expect(msgs).toContainEqual([{ role: 'developer', content: o.instructions }, { role: 'user', content: o.prompt }]);
+    calls = [];
+    const g = buildComparePreview('gemini', 'models/m', prompt, instructions);
+    reply = () => new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: 'ok' }] } }] }), { status: 200 });
+    const r = await sendCompare(on('gemini'), g, confirmSend(g), { apiKey: 'k' });
+    expect(r).toEqual({ without: 'ok', with: 'ok' });
+    expect(calls.map((c) => JSON.parse(String(c.init!.body)).systemInstruction?.parts[0].text)).toEqual(expect.arrayContaining([undefined, g.instructions]));
   });
 });

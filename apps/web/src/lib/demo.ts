@@ -5,7 +5,7 @@
  */
 import type { AuditReport, FrictionSummary, TimelineTick } from '@afterword/analyze';
 import { corePack, type Glyph } from '@afterword/detect';
-import { batonTemplate, buildInstructions, handoffPrompt, renderAgentsMd, renderClaudeMd, type FixLine, type Fixes, type MemoryCandidate, type SkillDraft } from '@afterword/fixes';
+import { batonTemplate, buildInstructions, describeReplay, handoffPrompt, renderAgentsMd, renderClaudeMd, type FixLine, type Fixes, type MemoryCandidate, type PastPrompt, type SkillDraft } from '@afterword/fixes';
 
 const MONTHS = ['2026-02', '2026-03', '2026-04', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09', '2026-10', '2026-11'];
 const ev = (types: string[], requests: number, followUps: number, conversations: number) => ({ types, requests, followUps, conversations, refs: [] });
@@ -277,6 +277,17 @@ export function demoFixes(): Fixes {
     voice,
     baton,
     handoffPrompt: handoffPrompt(baton),
+    replay: BASE.map((b) => {
+      // Sample shares: checkable rules (length, tells, format) split into likely and already
+      // followed; the rest are possible only, as the real check would report them.
+      const split: Record<string, [number, number, number]> = { voice: [0.32, 0.68, 0], length: [0.58, 0, 0.42], handoff: [0, 1, 0], tells: [0.71, 0, 0.29], format: [0.25, 0.75, 0] };
+      const [l, , u] = split[b.id] ?? [0, 1, 0];
+      const likely = Math.round(b.followUps * l);
+      const unlikely = Math.round(b.followUps * u);
+      const possible = b.followUps - likely - unlikely;
+      const checked = { voice: ['em dashes', 'hype words'], length: ['more than 120 words'], tells: ['em dashes', 'closing summaries'], format: ['long answers without a list'] }[b.id as 'voice'] ?? [];
+      return { ruleId: `rule.${b.id}`, followUps: b.followUps, likely, possible, unlikely, conversations: b.conversations, checked, text: describeReplay(likely, possible, unlikely, checked) };
+    }),
   };
 }
 
@@ -296,4 +307,13 @@ export function demoEarlierReport(): AuditReport {
     }),
     timeline: r.timeline.map((t, i) => ({ ...t, id: `earlier-${i}`, at: `${months[Math.min(5, Math.floor(i / 50))]}-${String(1 + (i % 28)).padStart(2, '0')}T12:00:00.000Z` })),
   };
+}
+
+/** Sample opening requests for the before-and-after check on the sample report. */
+export function demoPrompts(): PastPrompt[] {
+  return [
+    { conversationId: 'demo-p1', text: 'Write a short update for the team about the pricing page launch moving to next Thursday.', title: 'Pricing page launch', at: '2026-10-14T09:12:00Z', types: ['length', 'voice'], followUps: 4 },
+    { conversationId: 'demo-p2', text: 'Draft a reply to the vendor asking for the revised quote by Friday.', title: 'Vendor quote', at: '2026-09-30T15:40:00Z', types: ['voice', 'tells'], followUps: 3 },
+    { conversationId: 'demo-p3', text: 'Summarize these meeting notes into the three decisions we need to make.', title: 'Meeting notes', at: '2026-08-21T11:05:00Z', types: ['format'], followUps: 2 },
+  ];
 }

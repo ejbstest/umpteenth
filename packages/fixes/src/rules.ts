@@ -102,6 +102,8 @@ const BUILDERS: Record<string, Builder> = {
     const counts = new Map<string, number>();
     for (const k of kinds) counts.set(k, (counts.get(k) ?? 0) + 1);
     const ranked = [...counts].sort((a, b) => b[1] - a[1]).map(([k]) => k);
+    // With no matched wording to go on (a team report, or only structural hits), editing in place is the safest default.
+    if (!ranked.length) ranked.push('in-place');
     const sentences: Record<string, string> = {
       'in-place': 'When I share an existing file, edit it in place and keep its format. Ask before changing the structure.',
       table: 'Use a table when comparing options or listing items with details.',
@@ -144,7 +146,7 @@ export function frictionRules(ctx: RuleContext): FixLine[] {
       const quotes = s.examples.slice(0, 2).map((e) => `“${e.text.replace(/[.!]+$/, '')}”`);
       built = { text: `${s.label}: follow what I keep asking for, such as ${quotes.join(' and ')}.` };
     }
-    if (!built) continue;
+    if (!built || !built.text.trim()) continue;
     lines.push({
       id: `rule.${s.id}`,
       text: built.text,

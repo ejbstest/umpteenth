@@ -8,6 +8,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./semantic": "./src/semantic/index.ts",
+    "./team": "./src/team.ts",
     "./worker": "./src/worker.ts"
   },
   "scripts": {

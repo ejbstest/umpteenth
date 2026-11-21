@@ -40,6 +40,31 @@ export function Header() {
   );
 }
 
+const FOOTER_LINKS: [string, string][] = [
+  ['/compare', 'Compare audits'],
+  ['/team', 'Team audit'],
+  ['/settings', 'Settings'],
+  ['/privacy', 'Privacy'],
+];
+
+function Footer() {
+  return (
+    <footer className="mt-24 border-t border-line pb-10 pt-4">
+      <nav aria-label="More">
+        <ul className="m-0 flex list-none flex-wrap gap-x-6 p-0">
+          {FOOTER_LINKS.map(([to, label]) => (
+            <li key={to}>
+              <Link to={to} className="inline-flex min-h-11 items-center text-ui text-slate no-underline hover:text-ink hover:underline">
+                {label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </footer>
+  );
+}
+
 function Toast() {
   const { message, clear } = useToast();
   useEffect(() => {
@@ -69,6 +94,7 @@ export function Shell() {
         <main id="main" tabIndex={-1} className="outline-none">
           <Outlet />
         </main>
+        <Footer />
       </div>
       <Toast />
     </>

@@ -1,5 +1,5 @@
 import type { AuditReport, FrictionSummary } from '@afterword/analyze';
-import type { FixLine } from '@afterword/fixes';
+import type { FixLine, ReplayEstimate } from '@afterword/fixes';
 import { useEffect, useRef } from 'react';
 import { copyText } from '../lib/actions';
 import { monthShort, num } from '../lib/format';
@@ -13,7 +13,7 @@ import { MonthBars, Quote } from './PatternList';
  * Everything behind one pattern. A modal dialog: a drawer on the right on wide screens, a full
  * sheet on narrow ones. Escape closes it; focus returns to the button that opened it.
  */
-export function PatternDrawer({ t, report, rule, onClose }: { t: FrictionSummary; report: AuditReport; rule?: FixLine; onClose: () => void }) {
+export function PatternDrawer({ t, report, rule, replay, onClose }: { t: FrictionSummary; report: AuditReport; rule?: FixLine; replay?: ReplayEstimate; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
   const toast = useToast((s) => s.show);
   useEffect(() => {
@@ -122,6 +122,11 @@ export function PatternDrawer({ t, report, rule, onClose }: { t: FrictionSummary
             </h3>
             <p className="m-0 text-body">{rule.text}</p>
             <p className="m-0 mt-1.5 text-small text-slate">{rule.basis}</p>
+            {replay && (
+              <p className="m-0 mt-3 border-t border-line-light pt-3 text-small">
+                <span className="font-semibold">Replay check, a heuristic estimate:</span> {replay.text}
+              </p>
+            )}
             <button
               type="button"
               className={`${btn.accent} mt-4`}

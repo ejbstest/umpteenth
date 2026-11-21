@@ -199,6 +199,9 @@ function KeepACopy({ report, fixes, ticks, sample }: { report: AuditReport; fixe
           Download all fixes as a zip
         </button>
       </div>
+      <p className="m-0 mt-4 text-ui text-slate">
+        Auditing with a team? <Link to="/team">Share a summary with counts only</Link>.
+      </p>
     </section>
   );
 }
@@ -272,7 +275,7 @@ export function Report() {
             What keeps happening
           </h2>
           <p className="m-0 mb-5 text-base text-slate">Open a pattern to see the requests behind it.</p>
-          <PatternList report={report} rules={fixes.rules} />
+          <PatternList report={report} rules={fixes.rules} replay={fixes.replay} />
         </section>
         <FixesPanel fixes={fixes} report={report} onFixes={(f) => useAudit.setState({ fixes: f })} />
       </div>

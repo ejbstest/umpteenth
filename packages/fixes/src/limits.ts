@@ -44,7 +44,7 @@ export function targetInfo(target: InstructionTarget, opts: { chatgptPlan?: 'fre
     case 'claude-project':
       return {
         label: 'Claude project instructions',
-        where: 'A project, then Set project instructions',
+        where: 'the project’s instructions (open the project, then Set project instructions)',
         limit: 8000,
         hard: false,
         note: 'Anthropic publishes no limit for project instructions. Afterword keeps them under 8,000 characters.',

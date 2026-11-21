@@ -79,6 +79,8 @@ export function reportMarkdown({ report: r, fixes, sample, keptMemoryIds }: Expo
     }
     const rule = ruleFor(fixes, t);
     if (rule) out.push(`**The fix:** ${mdLine(rule.text)}  `, `_${rule.basis}_`, '');
+    const replay = fixes.replay.find((x) => x.ruleId === `rule.${t.id}`);
+    if (rule && replay) out.push(`Replay check, a heuristic estimate: ${replay.text}`, '');
   }
 
   const pm = perMonth(r);
@@ -183,6 +185,7 @@ export function reportHtml(input: ExportInput & { fontCss: string; tokens: Recor
     .map(([k, v]) => `${k}:${v.trim()}`)
     .join(';');
 
+  const replayOf = (id: string) => fixes.replay.find((x) => x.ruleId === `rule.${id}`);
   const patterns = types
     .map((t) => {
       const rule = ruleFor(fixes, t);
@@ -195,6 +198,7 @@ ${t.examples
   .map((e) => `<blockquote>“${h(e.text)}”${quoteMeta(e) ? `<small>${h(quoteMeta(e))}</small>` : ''}</blockquote>`)
   .join('\n')}
 ${rule ? `<p class="fix"><strong>The fix:</strong> ${h(rule.text)}<br><span class="muted">${h(rule.basis)}</span></p>` : ''}
+${rule && replayOf(t.id) ? `<p class="muted">Replay check, a heuristic estimate: ${h(replayOf(t.id)!.text)}</p>` : ''}
 </section>`;
     })
     .join('\n');

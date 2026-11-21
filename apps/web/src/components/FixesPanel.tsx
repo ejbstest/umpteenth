@@ -1,5 +1,5 @@
 import type { AuditReport } from '@afterword/analyze';
-import { buildInstructions, skillZip, type FixLine, type Fixes, type InstructionTarget } from '@afterword/fixes';
+import { buildInstructions, orList, skillZip, type FixLine, type Fixes, type InstructionTarget } from '@afterword/fixes';
 import { useMemo, useState } from 'react';
 import { copyText, download } from '../lib/actions';
 import { countWord, num } from '../lib/format';
@@ -8,6 +8,7 @@ import { typeColor } from '../lib/types';
 import { btn, cx, sectionTitle, tab } from '../lib/ui';
 import { useSettings } from '../store/settings';
 import { useToast } from '../store/toast';
+import { CompareDialog } from './CompareDialog';
 import { PolishDialog } from './PolishDialog';
 
 type Tab = 'instructions' | 'claude' | 'agents' | 'memory' | 'skills' | 'voice' | 'handoff';
@@ -45,6 +46,7 @@ function Instructions({ fixes, report, onFixes, showTargets }: { fixes: Fixes; r
   const llm = useSettings((s) => s.llm);
   const [target, setTarget] = useState(0);
   const [polishing, setPolishing] = useState(false);
+  const [comparing, setComparing] = useState(false);
   const t = TARGETS[target]!;
   const result = useMemo(() => buildInstructions(fixes.rules, t.id, t.plan ? { chatgptPlan: t.plan } : {}), [fixes.rules, t.id, t.plan]);
   const typeOf = (line: FixLine) => report.types.find((x) => line.evidence.types.includes(x.id));
@@ -105,11 +107,18 @@ function Instructions({ fixes, report, onFixes, showTargets }: { fixes: Fixes; r
           Download as text
         </button>
         {llm.enabled && (
-          <button type="button" className={btn.secondary} onClick={() => setPolishing(true)}>
-            Polish wording
-          </button>
+          <>
+            <button type="button" className={btn.secondary} onClick={() => setPolishing(true)}>
+              Polish wording
+            </button>
+            <button type="button" className={btn.secondary} onClick={() => setComparing(true)}>
+              Try before and after
+            </button>
+          </>
         )}
       </div>
+      <Replay fixes={fixes} report={report} shown={result.lines} />
+      {comparing && <CompareDialog instructions={result.text} onClose={() => setComparing(false)} />}
       {polishing && (
         <PolishDialog
           lines={fixes.rules}
@@ -119,6 +128,37 @@ function Instructions({ fixes, report, onFixes, showTargets }: { fixes: Fixes; r
         />
       )}
     </div>
+  );
+}
+
+/** The replay check, labeled as the heuristic estimate it is. */
+function Replay({ fixes, report, shown }: { fixes: Fixes; report: AuditReport; shown: FixLine[] }) {
+  const rows = shown.flatMap((line) => {
+    const r = fixes.replay.find((x) => x.ruleId === line.id);
+    const ty = report.types.find((x) => line.evidence.types.includes(x.id));
+    return r && ty ? [{ r, ty }] : [];
+  });
+  if (!rows.length) return null;
+  return (
+    <details className="mt-4 text-ui">
+      <summary className="flex min-h-11 cursor-pointer items-center font-semibold">Replay check: what these rules might have prevented</summary>
+      <p className="m-0 mb-3 text-small text-slate">
+        A heuristic estimate, not a measurement. For each follow-up a rule is meant to stop, Afterword looked at the reply just before it. A reply that broke a checkable part of the rule (a word limit, em dashes, Markdown) counts as likely prevented; where the rule can’t be checked against text, the follow-up counts as possibly prevented. Assistants don’t always follow instructions.
+      </p>
+      <ul className="m-0 flex list-none flex-col p-0">
+        {rows.map(({ r, ty }) => (
+          <li key={r.ruleId} className={cx('grid grid-rule gap-3.5 py-3', rowRule)}>
+            <Glyph name={ty.glyph} color={typeColor(ty)} size={12} className="mt-1.5" />
+            <div>
+              <p className="m-0 text-ui">
+                <span className="font-semibold">{ty.short}.</span> {r.text}
+              </p>
+              {r.checked.length > 0 && <p className="m-0 mt-1 text-small text-slate">Looked for {orList(r.checked)} in the replies.</p>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </details>
   );
 }
 

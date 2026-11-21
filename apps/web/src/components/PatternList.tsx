@@ -5,7 +5,7 @@ import { Glyph } from '../lib/glyphs';
 import { typeColor } from '../lib/types';
 import { btn, cx } from '../lib/ui';
 import { PatternDrawer } from './PatternDrawer';
-import type { FixLine } from '@afterword/fixes';
+import type { FixLine, ReplayEstimate } from '@afterword/fixes';
 
 export function MonthBars({ t, months, height = 32, gap = 'gap-0.75' }: { t: FrictionSummary; months: string[]; height?: number; gap?: string }) {
   const values = months.map((m) => t.perMonth[m] ?? 0);
@@ -28,7 +28,7 @@ export function Quote({ t, text, at, project }: { t: FrictionSummary; text: stri
   );
 }
 
-function Row({ t, report, open, onToggle, rule }: { t: FrictionSummary; report: AuditReport; open: boolean; onToggle: () => void; rule?: FixLine }) {
+function Row({ t, report, open, onToggle, rule, replay }: { t: FrictionSummary; report: AuditReport; open: boolean; onToggle: () => void; rule?: FixLine; replay?: ReplayEstimate }) {
   const panelId = useId();
   const [drawer, setDrawer] = useState(false);
   const opener = useRef<HTMLButtonElement>(null);
@@ -74,6 +74,7 @@ function Row({ t, report, open, onToggle, rule }: { t: FrictionSummary; report: 
               t={t}
               report={report}
               rule={rule}
+              {...(replay ? { replay } : {})}
               onClose={() => {
                 setDrawer(false);
                 requestAnimationFrame(() => opener.current?.focus());
@@ -87,7 +88,7 @@ function Row({ t, report, open, onToggle, rule }: { t: FrictionSummary; report: 
 }
 
 /** "What keeps happening": one row per friction type that came up, strongest first. */
-export function PatternList({ report, rules }: { report: AuditReport; rules: FixLine[] }) {
+export function PatternList({ report, rules, replay = [] }: { report: AuditReport; rules: FixLine[]; replay?: ReplayEstimate[] }) {
   const types = report.types.filter((t) => t.count > 0);
   const [open, setOpen] = useState<string | undefined>(types[0]?.id);
   if (types.length === 0) {
@@ -96,7 +97,7 @@ export function PatternList({ report, rules }: { report: AuditReport; rules: Fix
   return (
     <ul className="m-0 list-none border-t border-line p-0">
       {types.map((t) => (
-        <Row key={t.id} t={t} report={report} open={open === t.id} onToggle={() => setOpen(open === t.id ? undefined : t.id)} rule={rules.find((r) => r.id === `rule.${t.id}`)} />
+        <Row key={t.id} t={t} report={report} open={open === t.id} onToggle={() => setOpen(open === t.id ? undefined : t.id)} rule={rules.find((r) => r.id === `rule.${t.id}`)} replay={replay.find((r) => r.ruleId === `rule.${t.id}`)} />
       ))}
     </ul>
   );

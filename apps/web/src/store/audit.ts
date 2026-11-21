@@ -1,10 +1,10 @@
 import type { AuditReport, SemanticProgress } from '@afterword/analyze';
 import type { SemanticCluster } from '@afterword/analyze/semantic';
-import type { Fixes } from '@afterword/fixes';
+import type { Fixes, PastPrompt } from '@afterword/fixes';
 import type { FileProgress, ParseSummary } from '@afterword/parsers';
 import { proxy } from 'comlink';
 import { create } from 'zustand';
-import { demoFixes, demoReport } from '../lib/demo';
+import { demoFixes, demoPrompts, demoReport } from '../lib/demo';
 import { auditWorker, ORT_PATHS, stopWorker } from '../lib/worker';
 import { saveAudit } from './audits';
 import { useSettings } from './settings';
@@ -41,6 +41,8 @@ interface AuditStore {
   setFilters(f: Partial<Filters>): void;
   analyze(): Promise<void>;
   refreshFixes(): Promise<void>;
+  /** Your opening requests from conversations with follow-ups, for before and after. */
+  prompts(): Promise<PastPrompt[]>;
   setReport(report: AuditReport): Promise<void>;
   loadDemo(quiet?: boolean): void;
   signatureDrawn(): void;
@@ -153,6 +155,11 @@ export const useAudit = create<AuditStore>((set, get) => ({
     if (get().demo) return;
     const fixes = await auditWorker().fixes({ chatgptPlan: useSettings.getState().chatgptPlan });
     set({ fixes });
+  },
+
+  async prompts() {
+    if (get().demo) return demoPrompts();
+    return auditWorker().prompts(6);
   },
 
   async setReport(report) {
