@@ -99,4 +99,5 @@ export interface ParseOptions {
 
 export type ParseInput = Uint8Array | ArrayBuffer | string | Blob | ReadableStream<Uint8Array>;
 
-export const BETA_PROVIDERS: ReadonlySet<string> = new Set(['claude-code', 'codex', 'gemini', 'perplexity']);
+/** Formats not yet checked against a real file. Claude Code and Codex were checked on 2026-11-21. */
+export const BETA_PROVIDERS: ReadonlySet<string> = new Set(['gemini', 'perplexity']);

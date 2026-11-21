@@ -72,8 +72,8 @@ Exact versions get pinned in the lockfile. `pnpm-workspace.yaml` sets `minimumRe
 |---|---|---|
 | ChatGPT export field shapes (`mapping`, `current_node`, `content_type` values, `metadata.model_slug`) | Built from known public structure. Needs your real file | Unknown content types become counted warnings, never dropped silently |
 | Claude export: how conversations join `projects.json` | **Unresolved.** No documented key on conversations | Join only if a conversation carries `project_uuid` or `project.uuid`. Otherwise warn that projects couldn't be attached |
-| Claude Code session JSONL schema | Community-documented only: `type`, `uuid`, `parentUuid`, `sessionId`, `timestamp`, `cwd`, `message.content[]` | Beta adapter. Ignores unknown line types |
-| Codex CLI rollout JSONL schema | Community-documented only: `{timestamp, type, payload}`, with types `session_meta`, `response_item`, `event_msg`, `turn_context` | Beta adapter. JSONL layout only (v0.8+). The old flat `.json` layout isn't read |
+| Claude Code session JSONL schema | **Resolved 2026-11-21** against real files (keys only). See docs/formats/claude-code.md | Out of beta |
+| Codex rollout JSONL schema | **Resolved 2026-11-21** against real files (keys only). Subagent sessions are left out | Out of beta. The old flat `.json` layout isn't read |
 | Gemini Takeout | Official: My Activity → Gemini Apps, HTML by default, JSON optional. Documented fields are `header`, `title`, `time`, `products`. Where the prompt and response text live isn't documented | Beta adapter reads JSON `title` as the prompt, strips a leading "Prompted ", and leaves responses empty with a warning |
 | Perplexity bulk export | No self-serve official bulk export confirmed (Pro "Export my data" and GDPR requests are reported, format unknown) | Beta per-thread Markdown adapter |
 | Custom-instruction limits (ChatGPT, Claude) | M3 | The reference copy's 1,500 characters for ChatGPT, until checked |
@@ -87,5 +87,4 @@ Exact versions get pinned in the lockfile. `pnpm-workspace.yaml` sets `minimumRe
 
 ### Questions only you can answer
 
-- May I run a key-only schema dump (field names and types, no values) on your own `~/.claude/projects` and `~/.codex/sessions` files, or will you provide samples? Either one lets the beta adapters graduate.
 - The final domain for the share card footer. It stays `[afterword URL]` until you set one.

@@ -52,3 +52,12 @@ ChatGPT's hidden messages (custom instructions), Codex's `<environment_context>`
 ## 2026-11-21: users.json is never read
 
 Claude and ChatGPT zips carry account files (`users.json`, `user.json`) with email and phone. The zip reader skips them by name before decompressing, and a test asserts their contents never reach the parse result.
+
+## 2026-11-21: Claude Code and Codex leave beta
+
+With your approval, `scripts/schema-dump.mjs` read the session logs on this machine and printed only field names, value types and short labels. Two findings changed the adapters:
+
+- Claude Code: there's no `summary` line in current versions (titles come from `custom-title`), there are about 15 housekeeping line types, and `isCompactSummary` marks text that Claude Code wrote.
+- Codex: most sessions were `guardian` subagents (`session_meta.payload.source.subagent`) whose user turns Codex wrote. These are now left out. Tool output can be an array, and user messages can mix injected context with typed text, so they're split.
+
+`scripts/verify-local.ts` then parsed the real logs and printed counts only, with 0% of messages skipped. Both formats are undocumented and can change, so the format pages note the date they were checked.

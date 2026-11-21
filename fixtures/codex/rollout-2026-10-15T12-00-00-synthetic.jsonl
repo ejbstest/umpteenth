@@ -7,3 +7,10 @@
 {"timestamp":"2026-10-15T12:00:04.000Z","type":"response_item","payload":{"type":"function_call","name":"shell","arguments":"{\"command\":[\"sed\",\"-n\",\"1,20p\",\"out.md\"]}","call_id":"call_a"}}
 {"timestamp":"2026-10-15T12:00:05.000Z","type":"response_item","payload":{"type":"function_call_output","call_id":"call_a","output":"{\"output\":\"a,b\\n1,2\",\"metadata\":{\"exit_code\":0}}"}}
 {"timestamp":"2026-10-15T12:00:06.000Z","type":"response_item","payload":{"type":"message","role":"assistant","content":[{"type":"output_text","text":"| a | b |\n|---|---|\n| 1 | 2 |"}]}}
+{"timestamp":"2026-10-15T12:00:07.000Z","type":"token_usage_record","payload":{"total":1200}}
+{"timestamp":"2026-10-15T12:01:00.000Z","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"# AGENTS.md instructions for /Users/sam/code/sheet-tool\n\nUse pnpm."},{"type":"input_image","image_url":"data:image/png;base64,AAAA"},{"type":"input_text","text":"Same format as this screenshot, please."}]}}
+{"timestamp":"2026-10-15T12:01:02.000Z","type":"response_item","payload":{"type":"custom_tool_call","name":"apply_patch","input":"*** Begin Patch","call_id":"call_b","status":"completed"}}
+{"timestamp":"2026-10-15T12:01:03.000Z","type":"response_item","payload":{"type":"custom_tool_call_output","call_id":"call_b","output":[{"type":"input_text","text":"Patched out.md"}]}}
+{"timestamp":"2026-10-15T12:01:04.000Z","type":"response_item","payload":{"type":"compaction","encrypted_content":"x"}}
+{"timestamp":"2026-10-15T13:00:00.000Z","type":"session_meta","payload":{"id":"codex-guardian-0002","timestamp":"2026-10-15T13:00:00.000Z","cwd":"/Users/sam/code/sheet-tool","source":{"subagent":{"other":"guardian"}}}}
+{"timestamp":"2026-10-15T13:00:01.000Z","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"Review this transcript. That is wrong, try again."}]}}

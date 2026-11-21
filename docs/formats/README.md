@@ -7,7 +7,7 @@ One page per provider: the fields the parser reads, known quirks, and when each 
 | ChatGPT | [chatgpt.md](chatgpt.md) | Assumed from the known public structure. Needs a real file | No |
 | Claude | [claude.md](claude.md) | Assumed. The project join key is unverified | No |
 | Generic JSONL and `messages[]` | [generic.md](generic.md) | Defined by this project | No |
-| Claude Code | [claude-code.md](claude-code.md) | Community-documented | Yes |
-| Codex CLI | [codex.md](codex.md) | Community-documented | Yes |
+| Claude Code | [claude-code.md](claude-code.md) | Verified against real session files, 2026-11-21 | No |
+| Codex | [codex.md](codex.md) | Verified against real rollouts, 2026-11-21 | No |
 | Gemini (Takeout) | [gemini.md](gemini.md) | Partly official (field names only) | Yes |
 | Perplexity and Markdown threads | [perplexity.md](perplexity.md) | Assumed | Yes |

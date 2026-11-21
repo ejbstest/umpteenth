@@ -16,15 +16,21 @@ export type RecordKind =
   | 'generic-message'
   | 'unknown';
 
-const CODEX_TYPES = new Set(['session_meta', 'response_item', 'event_msg', 'turn_context', 'compacted']);
-const CLAUDE_CODE_TYPES = new Set(['user', 'assistant', 'summary', 'system']);
+const CODEX_TYPES = new Set(['session_meta', 'response_item', 'event_msg', 'turn_context', 'compacted', 'token_usage_record', 'world_state']);
+// Claude Code writes many housekeeping line types next to user and assistant turns.
+const CLAUDE_CODE_TYPE = /^[a-z]+(-[a-z]+)*$/;
+const CLAUDE_CODE_STANDALONE = new Set(['summary', 'file-history-snapshot', 'file-history-delta', 'queue-operation']);
 
 export function recordKind(v: unknown): RecordKind {
   if (!isObject(v)) return 'unknown';
   if (isObject(v.mapping) && ('current_node' in v || 'create_time' in v || 'title' in v)) return 'chatgpt-conversation';
   if (Array.isArray(v.chat_messages)) return 'claude-conversation';
-  if (typeof v.type === 'string' && CODEX_TYPES.has(v.type) && isObject(v.payload)) return 'codex-line';
-  if (typeof v.type === 'string' && CLAUDE_CODE_TYPES.has(v.type) && (typeof v.sessionId === 'string' || 'leafUuid' in v || ('parentUuid' in v && isObject(v.message)))) {
+  if (typeof v.type === 'string' && isObject(v.payload) && (CODEX_TYPES.has(v.type) || typeof v.timestamp === 'string')) return 'codex-line';
+  if (
+    typeof v.type === 'string' &&
+    CLAUDE_CODE_TYPE.test(v.type) &&
+    (typeof v.sessionId === 'string' || typeof v.leafUuid === 'string' || CLAUDE_CODE_STANDALONE.has(v.type) || ('parentUuid' in v && isObject(v.message)))
+  ) {
     return 'claude-code-line';
   }
   if (isGeminiActivity(v)) return 'gemini-activity';

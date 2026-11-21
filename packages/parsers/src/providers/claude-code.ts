@@ -1,12 +1,12 @@
 /**
- * BETA. Claude Code session logs (`~/.claude/projects/<encoded-path>/<session>.jsonl`).
+ * Claude Code session logs (`~/.claude/projects/<encoded-path>/<session>.jsonl`).
  *
- * The schema is not officially documented. Fields used come from community documentation
- * (see docs/formats/claude-code.md):
- *   line: type (user | assistant | summary | …), uuid, parentUuid, sessionId, timestamp, cwd,
- *         isSidechain, isMeta, message {role, content (string | blocks[]), model, id}
- *   summary line: summary
- * TODO(VERIFY): against a real session file before leaving beta.
+ * Not officially documented. Checked on 2026-11-21 against real session files (field names
+ * and types only; see docs/formats/claude-code.md):
+ *   line: type (user | assistant | custom-title | summary | many housekeeping types), uuid,
+ *         parentUuid, sessionId, timestamp, cwd, isSidechain, isMeta, isCompactSummary,
+ *         message {role, content (string | blocks[]), model, id}
+ *   custom-title line: customTitle. summary line (older versions): summary
  */
 import type { Block, NormalizedMessage } from '../types';
 import { basename, finishConversation, isObject, makeMessage, splitFenced, str, titleFrom, toIso, type JsonObject } from '../util';
@@ -63,13 +63,14 @@ interface Session {
 }
 
 // Text Claude Code injects into the user turn that the person did not type.
-const INJECTED = /^\s*<(local-command-stdout|local-command-stderr|command-name|command-message|command-args|system-reminder|bash-stdout|bash-stderr)>/;
+const INJECTED = /^\s*<(local-command-stdout|local-command-stderr|local-command-caveat|command-name|command-message|command-args|system-reminder|bash-input|bash-stdout|bash-stderr)>/;
 
 export class ClaudeCodeCollector implements Collector {
   provider = 'claude-code';
   private sessions = new Map<string, Session>();
   private summaries: string[] = [];
   private sidechain = 0;
+  private titles = new Map<string, string>();
   /** uuid of a line that produced no message of its own → the message id it folds into. */
   private alias = new Map<string, string>();
 
@@ -95,6 +96,12 @@ export class ClaudeCodeCollector implements Collector {
     if (type === 'summary') {
       const s = str(record.summary);
       if (s) this.summaries.push(s);
+      return;
+    }
+    if (type === 'custom-title') {
+      const id = str(record.sessionId);
+      const t = str(record.customTitle);
+      if (id && t) this.titles.set(id, t);
       return;
     }
     if (type !== 'user' && type !== 'assistant') return; // other line types carry no conversation turns
@@ -129,7 +136,8 @@ export class ClaudeCodeCollector implements Collector {
     let role: NormalizedMessage['role'] = type;
     if (type === 'user') {
       if (blocks.every((b) => b.type === 'tool_result')) role = 'tool';
-      else if (blocks.every((b) => b.type === 'text' && INJECTED.test(b.text))) role = 'system';
+      // Compaction summaries are written by Claude Code, not typed.
+      else if (record.isCompactSummary === true || blocks.every((b) => b.type === 'text' && INJECTED.test(b.text))) role = 'system';
     }
     if (continues) {
       // One assistant reply is logged as several lines that share message.id.
@@ -164,7 +172,7 @@ export class ClaudeCodeCollector implements Collector {
         finishConversation({
           provider: 'claude-code',
           id: s.id,
-          title: (single ? this.summaries[this.summaries.length - 1] : undefined) ?? titleFrom(firstUser?.text),
+          title: this.titles.get(s.id) ?? (single ? this.summaries[this.summaries.length - 1] : undefined) ?? titleFrom(firstUser?.text),
           project: basename(s.cwd),
           createdAt: times[0],
           updatedAt: times[times.length - 1],

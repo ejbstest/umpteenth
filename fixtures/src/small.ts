@@ -221,7 +221,8 @@ export function openaiMessages() {
 export function claudeCodeJsonl(): string {
   const base = { sessionId: 'cc-session-0001', cwd: '/Users/sam/code/afterword-demo', version: '2.0.0', gitBranch: 'main', userType: 'external', isSidechain: false };
   const lines = [
-    { type: 'summary', summary: 'Add CSV export to the report', leafUuid: 'cc-6' },
+    { type: 'custom-title', customTitle: 'Add CSV export to the report', sessionId: 'cc-session-0001' },
+    { type: 'atis-latch', sessionId: 'cc-session-0001', timestamp: '2026-11-03T09:59:59.000Z' },
     { ...base, type: 'user', uuid: 'cc-1', parentUuid: null, timestamp: '2026-11-03T10:00:00.000Z', message: { role: 'user', content: 'Add a CSV export to the report page. Edit the existing file in place.' } },
     { ...base, type: 'assistant', uuid: 'cc-2', parentUuid: 'cc-1', timestamp: '2026-11-03T10:00:05.000Z', message: { id: 'msg_1', role: 'assistant', model: 'claude-sonnet-4-5', content: [{ type: 'thinking', thinking: 'Find the report file first.', signature: 'x' }] } },
     { ...base, type: 'assistant', uuid: 'cc-3', parentUuid: 'cc-2', timestamp: '2026-11-03T10:00:06.000Z', message: { id: 'msg_1', role: 'assistant', model: 'claude-sonnet-4-5', content: [{ type: 'tool_use', id: 'toolu_1', name: 'Read', input: { file_path: 'src/report.ts' } }] } },
@@ -230,6 +231,8 @@ export function claudeCodeJsonl(): string {
     { ...base, type: 'assistant', uuid: 'cc-5', parentUuid: 'cc-4', timestamp: '2026-11-03T10:00:09.000Z', message: { id: 'msg_2', role: 'assistant', model: 'claude-sonnet-4-5', content: [{ type: 'text', text: 'Should I add a header row?' }] } },
     { ...base, type: 'user', uuid: 'cc-6', parentUuid: 'cc-5', timestamp: '2026-11-03T10:01:00.000Z', message: { role: 'user', content: 'You decide.' } },
     { ...base, type: 'user', uuid: 'cc-7', parentUuid: 'cc-6', isSidechain: true, timestamp: '2026-11-03T10:01:01.000Z', message: { role: 'user', content: 'Subagent prompt' } },
+    { ...base, type: 'user', uuid: 'cc-8', parentUuid: 'cc-6', isCompactSummary: true, isVisibleInTranscriptOnly: true, timestamp: '2026-11-03T11:00:00.000Z', message: { role: 'user', content: 'This session is being continued from a previous conversation. Summary: shorter, in my voice.' } },
+    { ...base, type: 'user', uuid: 'cc-9', parentUuid: 'cc-8', timestamp: '2026-11-03T11:00:05.000Z', message: { role: 'user', content: '<command-name>/clear</command-name>' } },
     { type: 'file-history-snapshot', messageId: 'cc-6', snapshot: {} },
   ];
   return lines.map((l) => JSON.stringify(l)).join('\n') + '\n';
@@ -246,6 +249,18 @@ export function codexJsonl(): string {
     { timestamp: '2026-10-15T12:00:04.000Z', type: 'response_item', payload: { type: 'function_call', name: 'shell', arguments: '{"command":["sed","-n","1,20p","out.md"]}', call_id: 'call_a' } },
     { timestamp: '2026-10-15T12:00:05.000Z', type: 'response_item', payload: { type: 'function_call_output', call_id: 'call_a', output: '{"output":"a,b\\n1,2","metadata":{"exit_code":0}}' } },
     { timestamp: '2026-10-15T12:00:06.000Z', type: 'response_item', payload: { type: 'message', role: 'assistant', content: [{ type: 'output_text', text: '| a | b |\n|---|---|\n| 1 | 2 |' }] } },
+    { timestamp: '2026-10-15T12:00:07.000Z', type: 'token_usage_record', payload: { total: 1200 } },
+    {
+      timestamp: '2026-10-15T12:01:00.000Z',
+      type: 'response_item',
+      payload: { type: 'message', role: 'user', content: [{ type: 'input_text', text: '# AGENTS.md instructions for /Users/sam/code/sheet-tool\n\nUse pnpm.' }, { type: 'input_image', image_url: 'data:image/png;base64,AAAA' }, { type: 'input_text', text: 'Same format as this screenshot, please.' }] },
+    },
+    { timestamp: '2026-10-15T12:01:02.000Z', type: 'response_item', payload: { type: 'custom_tool_call', name: 'apply_patch', input: '*** Begin Patch', call_id: 'call_b', status: 'completed' } },
+    { timestamp: '2026-10-15T12:01:03.000Z', type: 'response_item', payload: { type: 'custom_tool_call_output', call_id: 'call_b', output: [{ type: 'input_text', text: 'Patched out.md' }] } },
+    { timestamp: '2026-10-15T12:01:04.000Z', type: 'response_item', payload: { type: 'compaction', encrypted_content: 'x' } },
+    // A reviewer subagent session in the same file: its prompts are written by Codex, so it is left out.
+    { timestamp: '2026-10-15T13:00:00.000Z', type: 'session_meta', payload: { id: 'codex-guardian-0002', timestamp: '2026-10-15T13:00:00.000Z', cwd: '/Users/sam/code/sheet-tool', source: { subagent: { other: 'guardian' } } } },
+    { timestamp: '2026-10-15T13:00:01.000Z', type: 'response_item', payload: { type: 'message', role: 'user', content: [{ type: 'input_text', text: 'Review this transcript. That is wrong, try again.' }] } },
   ];
   return lines.map((l) => JSON.stringify(l)).join('\n') + '\n';
 }

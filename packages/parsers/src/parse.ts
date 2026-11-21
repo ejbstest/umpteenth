@@ -44,6 +44,8 @@ class Session {
   private perFile: Collector[] = [];
   betaBlocked = new Map<string, number>();
   recognized = 0;
+  /** Providers whose records were recognized, even if they produced no conversations. */
+  seenProviders = new Map<string, number>();
   /** Set when a heuristic reader (Markdown) produced conversations. */
   usedHeuristic = false;
 
@@ -94,6 +96,7 @@ class Session {
     const provider = providerOfKind(kind);
     if (provider === 'unknown' || !this.allow(provider)) return true;
     this.recognized++;
+    this.seenProviders.set(provider, (this.seenProviders.get(provider) ?? 0) + 1);
     const ctx = this.ctx(index);
     switch (kind) {
       case 'chatgpt-conversation':
@@ -381,7 +384,8 @@ function emptyResult(warnings: string[]): ParseResult {
 function buildResult(session: Session): ParseResult {
   const counts = new Map<string, number>();
   for (const c of session.conversations) counts.set(c.provider, (counts.get(c.provider) ?? 0) + 1);
-  let provider: Provider | 'unknown' = [...counts].sort((a, b) => b[1] - a[1])[0]?.[0] ?? 'unknown';
+  let provider: Provider | 'unknown' =
+    [...counts].sort((a, b) => b[1] - a[1])[0]?.[0] ?? [...session.seenProviders].sort((a, b) => b[1] - a[1])[0]?.[0] ?? 'unknown';
   const warnings = session.warnings.list();
   for (const [p, n] of session.betaBlocked) {
     if (provider === 'unknown') provider = p;

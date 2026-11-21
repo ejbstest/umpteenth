@@ -1,8 +1,7 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`Beta adapters > Claude Code: merges split replies, drops meta and subagent lines, marks tool results 1`] = `
+exports[`Agent logs and beta adapters > Claude Code: merges split replies, drops meta and subagent lines, marks tool results 1`] = `
 {
-  "beta": true,
   "conversations": [
     {
       "createdAt": "2026-11-03T10:00:00.000Z",
@@ -89,11 +88,39 @@ exports[`Beta adapters > Claude Code: merges split replies, drops meta and subag
           "role": "user",
           "text": "You decide.",
         },
+        {
+          "blocks": [
+            {
+              "text": "This session is being continued from a previous conversation. Summary: shorter, in my voice.",
+              "type": "text",
+            },
+          ],
+          "createdAt": "2026-11-03T11:00:00.000Z",
+          "id": "cc-8",
+          "index": 5,
+          "parentId": "cc-6",
+          "role": "system",
+          "text": "This session is being continued from a previous conversation. Summary: shorter, in my voice.",
+        },
+        {
+          "blocks": [
+            {
+              "text": "<command-name>/clear</command-name>",
+              "type": "text",
+            },
+          ],
+          "createdAt": "2026-11-03T11:00:05.000Z",
+          "id": "cc-9",
+          "index": 6,
+          "parentId": "cc-8",
+          "role": "system",
+          "text": "<command-name>/clear</command-name>",
+        },
       ],
       "project": "afterword-demo",
       "provider": "claude-code",
       "title": "Add CSV export to the report",
-      "updatedAt": "2026-11-03T10:01:00.000Z",
+      "updatedAt": "2026-11-03T11:00:05.000Z",
       "warnings": [],
     },
   ],
@@ -103,19 +130,17 @@ exports[`Beta adapters > Claude Code: merges split replies, drops meta and subag
       "2026-11": 1,
     },
     "conversations": 1,
-    "messages": 5,
+    "messages": 7,
     "skipped": 0,
   },
   "warnings": [
-    "file: skipped records in an unrecognized shape",
     "Claude Code: left out 1 subagent lines",
   ],
 }
 `;
 
-exports[`Beta adapters > Codex: reads response items, marks injected context as system, ignores UI events 1`] = `
+exports[`Agent logs and beta adapters > Codex: reads response items, marks injected context as system, ignores UI events 1`] = `
 {
-  "beta": true,
   "conversations": [
     {
       "createdAt": "2026-10-15T12:00:00.000Z",
@@ -202,11 +227,73 @@ exports[`Beta adapters > Codex: reads response items, marks injected context as 
 |---|---|
 | 1 | 2 |",
         },
+        {
+          "blocks": [
+            {
+              "text": "# AGENTS.md instructions for /Users/sam/code/sheet-tool
+
+Use pnpm.",
+              "type": "text",
+            },
+          ],
+          "createdAt": "2026-10-15T12:01:00.000Z",
+          "id": "codex-session-0001-5",
+          "index": 5,
+          "role": "system",
+          "text": "# AGENTS.md instructions for /Users/sam/code/sheet-tool
+
+Use pnpm.",
+        },
+        {
+          "blocks": [
+            {
+              "type": "image_ref",
+            },
+            {
+              "text": "Same format as this screenshot, please.",
+              "type": "text",
+            },
+          ],
+          "createdAt": "2026-10-15T12:01:00.000Z",
+          "id": "codex-session-0001-6",
+          "index": 6,
+          "role": "user",
+          "text": "Same format as this screenshot, please.",
+        },
+        {
+          "blocks": [
+            {
+              "id": "call_b",
+              "input": "*** Begin Patch",
+              "name": "apply_patch",
+              "type": "tool_call",
+            },
+          ],
+          "createdAt": "2026-10-15T12:01:02.000Z",
+          "id": "codex-session-0001-7",
+          "index": 7,
+          "role": "assistant",
+          "text": "",
+        },
+        {
+          "blocks": [
+            {
+              "forId": "call_b",
+              "output": "Patched out.md",
+              "type": "tool_result",
+            },
+          ],
+          "createdAt": "2026-10-15T12:01:03.000Z",
+          "id": "codex-session-0001-8",
+          "index": 8,
+          "role": "tool",
+          "text": "",
+        },
       ],
       "project": "sheet-tool",
       "provider": "codex",
       "title": "That should have been a table. Fix the output format.",
-      "updatedAt": "2026-10-15T12:00:06.000Z",
+      "updatedAt": "2026-10-15T12:01:03.000Z",
       "warnings": [],
     },
   ],
@@ -216,14 +303,16 @@ exports[`Beta adapters > Codex: reads response items, marks injected context as 
       "2026-10": 1,
     },
     "conversations": 1,
-    "messages": 5,
+    "messages": 9,
     "skipped": 0,
   },
-  "warnings": [],
+  "warnings": [
+    "Codex: left out 1 subagent sessions, because Codex wrote their prompts",
+  ],
 }
 `;
 
-exports[`Beta adapters > Gemini: groups prompts by time and leaves out other products 1`] = `
+exports[`Agent logs and beta adapters > Gemini: groups prompts by time and leaves out other products 1`] = `
 {
   "beta": true,
   "conversations": [
@@ -313,7 +402,7 @@ exports[`Beta adapters > Gemini: groups prompts by time and leaves out other pro
 }
 `;
 
-exports[`Beta adapters > Perplexity Markdown: headings are questions, links become citations 1`] = `
+exports[`Agent logs and beta adapters > Perplexity Markdown: headings are questions, links become citations 1`] = `
 {
   "beta": true,
   "conversations": [

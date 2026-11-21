@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { parseExport } from '../src';
-import { fixtureBytes } from './helpers';
+import { fixtureBytes, fixtureText } from './helpers';
 
 const beta = { enableBeta: true };
 
@@ -85,21 +85,30 @@ describe('Generic', () => {
   });
 });
 
-describe('Beta adapters', () => {
+describe('Agent logs and beta adapters', () => {
   it('Claude Code: merges split replies, drops meta and subagent lines, marks tool results', async () => {
     const r = await parseExport(fixtureBytes('claude-code/session.jsonl'), beta);
     expect(r).toMatchSnapshot();
     const c = r.conversations[0]!;
     expect(c.title).toBe('Add CSV export to the report');
     expect(c.project).toBe('afterword-demo');
-    expect(c.messages.map((m) => m.role)).toEqual(['user', 'assistant', 'tool', 'assistant', 'user']);
-    expect(r.beta).toBe(true);
+    // The compaction summary and the slash command are not typed prose, so they are system.
+    expect(c.messages.map((m) => m.role)).toEqual(['user', 'assistant', 'tool', 'assistant', 'user', 'system', 'system']);
+    expect(r.beta).toBeUndefined();
   });
 
   it('Codex: reads response items, marks injected context as system, ignores UI events', async () => {
     const r = await parseExport(fixtureBytes('codex/rollout-2026-10-15T12-00-00-synthetic.jsonl'), beta);
     expect(r).toMatchSnapshot();
-    expect(r.conversations[0]!.messages.map((m) => m.role)).toEqual(['system', 'user', 'assistant', 'tool', 'assistant']);
+    expect(r.conversations).toHaveLength(1);
+    const c = r.conversations[0]!;
+    expect(c.messages.map((m) => m.role)).toEqual(['system', 'user', 'assistant', 'tool', 'assistant', 'system', 'user', 'assistant', 'tool']);
+    // Injected AGENTS.md text is split from what the person typed in the same message.
+    expect(c.messages[6]!.blocks.map((b) => b.type)).toEqual(['image_ref', 'text']);
+    expect(c.messages[6]!.text).toBe('Same format as this screenshot, please.');
+    expect(c.messages[8]!.blocks[0]).toEqual({ type: 'tool_result', forId: 'call_b', output: 'Patched out.md' });
+    expect(r.warnings).toContain('Codex: left out 1 subagent sessions, because Codex wrote their prompts');
+    expect(JSON.stringify(r)).not.toContain('Review this transcript');
   });
 
   it('Gemini: groups prompts by time and leaves out other products', async () => {
@@ -117,9 +126,25 @@ describe('Beta adapters', () => {
   });
 
   it('does not read beta formats unless enabled, and says how to turn them on', async () => {
-    const r = await parseExport(fixtureBytes('claude-code/session.jsonl'));
-    expect(r.provider).toBe('claude-code');
+    const r = await parseExport(fixtureBytes('gemini/MyActivity.json'));
+    expect(r.provider).toBe('gemini');
     expect(r.conversations).toHaveLength(0);
-    expect(r.warnings.join(' ')).toMatch(/Claude Code is in beta.*Turn on beta formats in Settings/);
+    expect(r.warnings.join(' ')).toMatch(/Gemini is in beta.*Turn on beta formats in Settings/);
+    const md = await parseExport(fixtureBytes('perplexity/eu-ai-act-thread.md'));
+    expect(md.conversations).toHaveLength(0);
+  });
+
+  it('reads Claude Code and Codex without the beta flag (checked against real files)', async () => {
+    expect((await parseExport(fixtureBytes('claude-code/session.jsonl'))).conversations).toHaveLength(1);
+    expect((await parseExport(fixtureBytes('codex/rollout-2026-10-15T12-00-00-synthetic.jsonl'))).conversations).toHaveLength(1);
+  });
+
+  it('names the provider of a file that only holds subagent sessions, without calling it unrecognized', async () => {
+    const lines = fixtureText('codex/rollout-2026-10-15T12-00-00-synthetic.jsonl').trim().split('\n');
+    const guardianOnly = lines.slice(lines.findIndex((l) => l.includes('codex-guardian-0002'))).join('\n');
+    const r = await parseExport(guardianOnly);
+    expect(r.provider).toBe('codex');
+    expect(r.conversations).toHaveLength(0);
+    expect(r.warnings.join(' ')).not.toMatch(/could not recognize/);
   });
 });
