@@ -107,6 +107,11 @@ export function createAuditApi() {
       return lastReport;
     },
 
+    /** All parsed conversations. For use inside the worker only: over Comlink this would copy them all. */
+    conversations(): Promise<import('@afterword/parsers').NormalizedConversation[]> {
+      return all();
+    },
+
     async clear(): Promise<void> {
       await parser.clear();
       await cache?.clear();

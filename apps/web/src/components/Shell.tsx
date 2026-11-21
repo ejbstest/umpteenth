@@ -1,0 +1,76 @@
+import { useEffect } from 'react';
+import { Link, Outlet, useLocation, useNavigate } from 'react-router';
+import { useAudit } from '../store/audit';
+import { useToast } from '../store/toast';
+import { btn, page } from '../lib/ui';
+
+export function PrivacyPill() {
+  return (
+    <Link to="/privacy" className="flex min-h-11 items-center gap-2 rounded-pill border border-line px-3.5 text-ui text-ink no-underline hover:text-ink">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M3 8.5l3 3 7-7" fill="none" stroke="var(--color-length)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+      Your files stay in this browser
+    </Link>
+  );
+}
+
+export function Header() {
+  const navigate = useNavigate();
+  const reset = useAudit((s) => s.reset);
+  return (
+    <header className="flex flex-wrap items-center justify-between gap-4 pt-7">
+      <Link to="/" className="font-display text-logo text-ink no-underline hover:text-ink">
+        Afterword
+      </Link>
+      <div className="flex flex-wrap items-center gap-3">
+        <PrivacyPill />
+        <button
+          type="button"
+          className={btn.primary}
+          onClick={() => {
+            reset();
+            navigate('/import');
+          }}
+        >
+          Start a new audit
+        </button>
+      </div>
+    </header>
+  );
+}
+
+function Toast() {
+  const { message, clear } = useToast();
+  useEffect(() => {
+    if (!message) return;
+    const t = setTimeout(clear, 4000);
+    return () => clearTimeout(t);
+  }, [message, clear]);
+  return (
+    <div role="status" aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-6 z-50 flex justify-center px-4">
+      {message && <p className="m-0 rounded-pill bg-ink px-5 py-3 text-ui font-semibold text-mist">{message}</p>}
+    </div>
+  );
+}
+
+export function Shell() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return (
+    <>
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-pill focus:bg-ink focus:px-4 focus:py-3 focus:text-mist">
+        Skip to content
+      </a>
+      <div className={page}>
+        <Header />
+        <main id="main" tabIndex={-1} className="outline-none">
+          <Outlet />
+        </main>
+      </div>
+      <Toast />
+    </>
+  );
+}

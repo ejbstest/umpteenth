@@ -29,5 +29,7 @@ jobs:
         run: pnpm exec playwright install --with-deps chromium --only-shell
       - name: Browser tests (300 MB worker parse; semantic pass with all-MiniLM-L6-v2, a 24 MB model download)
         run: pnpm test:browser
-      - name: End-to-end tests (send preview with a mocked provider)
-        run: pnpm test:e2e
+      - name: End-to-end tests (flows, axe on every screen, send preview, share card)
+        # Screenshot baselines are recorded on macOS (e2e/__baselines__/*-darwin.png). Linux renders
+        # text differently, so CI checks layout (no horizontal scroll) but not pixels.
+        run: pnpm test:e2e --ignore-snapshots

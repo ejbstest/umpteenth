@@ -125,3 +125,19 @@ From the Agent Skills specification (agentskills.io, read 2026-11-21): a folder 
 ## 2026-11-21: A harness page for the M3 end-to-end test
 
 The app UI is M4, but M3's acceptance needs a Playwright test of the send preview. `e2e/harness` is a minimal, accessible page that drives the real `@afterword/llm` flow. M4's Settings and What to change screens replace it, and its test moves with them.
+
+## 2026-11-21: Matching the reference design
+
+The reference artboards need a design-canvas runtime that isn't available. `e2e/harness/reference.ts` is a minimal stand-in: it runs each artboard's own `renderVals()` and expands its `sc-for`, `sc-if` and `{{…}}` template into static HTML, with the same self-hosted fonts the app uses. `e2e/reference.spec.ts` screenshots the reference and the app at the reference's size, writes side-by-side and diff images to `docs/design/comparison/`, and prints the share of pixels that differ. Differences were reviewed by eye; intentional ones are listed in DESIGN.md. The sample report reproduces the reference's data, including its tick generator (same seed, same arithmetic).
+
+## 2026-11-21: The share card is one SVG
+
+The card on screen and the PNG (M5) must match, so the card is an SVG at its exact pixel size rather than HTML. SVG has no text wrapping, so `textlayout.ts` breaks lines with canvas measurement of the loaded fonts and places baselines the way CSS line boxes do. Its layout reproduces the reference's flex column, including the overflow case. The card never receives message text or titles: only counts, type names, months, the range and the URL.
+
+## 2026-11-21: Visual baselines are per platform
+
+Text rasterizes differently on macOS and Linux. Baselines are recorded on macOS (`*-darwin.png`); CI on Linux runs the same specs with `--ignore-snapshots`, so layout checks (no horizontal scroll, axe, flows) still run there. Record Linux baselines in a Linux container if pixel checks are wanted in CI.
+
+## 2026-11-21: Atkinson Hyperlegible Next has no plain zero
+
+Checked in the shipped font file. Its GSUB features are `ccmp`, `frac`, `locl`, `pnum` and `tnum`; the default `0` has three contours (a marked zero) and `zero.tf` is a component of it. Counts and headlines use the serif, whose zero is plain; body text keeps the marked zero.

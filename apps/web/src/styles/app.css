@@ -1,0 +1,95 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+@import '@fontsource/hedvig-letters-serif/400.css';
+@import '@fontsource/atkinson-hyperlegible-next/400.css';
+@import '@fontsource/atkinson-hyperlegible-next/400-italic.css';
+@import '@fontsource/atkinson-hyperlegible-next/600.css';
+@import '@fontsource/atkinson-hyperlegible-next/700.css';
+
+@layer base {
+  html {
+    background: var(--color-mist);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    background: var(--color-mist);
+    min-height: 100vh;
+  }
+  /* Links in running text are underlined, so they are not told apart by color alone. */
+  a {
+    color: var(--color-voice);
+    text-decoration-line: underline;
+    text-underline-offset: 3px;
+  }
+  a:hover {
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-voice);
+    outline-offset: 2px;
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* Size-adjusted fallbacks, so text does not shift when the web fonts arrive. */
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next Fallback';
+  src: local('Arial');
+  size-adjust: 104%;
+  ascent-override: 92%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    transition-duration: 0s !important;
+  }
+}
+
+/* An edge fade for horizontally scrolling strips (tabs, the Signature on small screens). */
+@utility fade-right {
+  mask-image: linear-gradient(to right, black calc(100% - 40px), transparent);
+}
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Grid templates from the reference design. */
+@utility grid-pattern-row {
+  grid-template-columns: 22px minmax(0, 1fr) 64px 132px;
+}
+@utility grid-pattern-row-sm {
+  grid-template-columns: 18px minmax(0, 1fr) auto;
+}
+@utility grid-rule {
+  grid-template-columns: 16px minmax(0, 1fr);
+}
+@utility grid-check {
+  grid-template-columns: 24px minmax(0, 1fr);
+}
+@utility no-fade {
+  mask-image: none;
+}
+/* Dialog sizing: inset from the screen edge, scrolling inside. */
+@utility dialog-sheet {
+  width: calc(100% - 2rem);
+  max-height: 90dvh;
+}
+@utility tooltip-width {
+  max-width: 80vw;
+}

@@ -1,0 +1,106 @@
+/*
+ * Afterword design tokens. The single source of truth; components never hard-code values.
+ * Contrast for every pairing is measured in DESIGN.md.
+ */
+@theme {
+  /* Palette */
+  --color-mist: #eef1f5; /* page background */
+  --color-ink: #16203a; /* text, primary buttons, dark surfaces */
+  --color-slate: #4a5571; /* secondary text */
+  --color-line: #a9b2c4; /* rules, control borders */
+  --color-line-light: #dce1ea; /* rules inside the white panel */
+  --color-white: #ffffff; /* the one raised panel per screen */
+  --color-tick: #b7becc; /* Signature: conversations without friction */
+
+  /* Friction types: light surfaces */
+  --color-voice: #2f5bd3;
+  --color-length: #0b6f69;
+  --color-handoff: #9a5208;
+  --color-tells: #8a4fc7;
+  --color-format: #5c6b2e;
+  --color-correction: #c2364b;
+  --color-regeneration: #4a5571;
+  --color-invented: #7a4a2e;
+  --color-over-asking: #2e6b7a;
+  --color-abandonment: #5b5e66;
+
+  /* Friction types: dark surfaces (share card in Ink) */
+  --color-voice-dark: #8fa8f5;
+  --color-length-dark: #4fc2b8;
+  --color-handoff-dark: #e0a35a;
+  --color-tells-dark: #c39bef;
+  --color-format-dark: #b5c27a;
+  --color-correction-dark: #f08a9a;
+  --color-regeneration-dark: #b9c2d6;
+  --color-invented-dark: #d9a27f;
+  --color-over-asking-dark: #7cc7d6;
+  --color-abandonment-dark: #a8acb6;
+
+  /* Share card (Ink theme) */
+  --color-card-secondary: #b9c2d6;
+  --color-card-label: #dce2ee;
+  --color-card-rule: #3a4766;
+  --color-tick-dark: #3a4766;
+
+  /* Type */
+  --font-display: 'Hedvig Letters Serif', Georgia, serif;
+  --font-sans: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible Next Fallback', system-ui, sans-serif;
+
+  --text-display: 76px;
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.025em;
+  --text-section: 36px;
+  --text-section--line-height: 1.15;
+  --text-section--letter-spacing: -0.015em;
+  --text-subsection: 28px;
+  --text-subsection--line-height: 1.2;
+  --text-count: 30px;
+  --text-count--line-height: 1;
+  --text-logo: 26px;
+  --text-logo--line-height: 1.2;
+  --text-logo--letter-spacing: -0.01em;
+  --text-lead: 20px;
+  --text-lead--line-height: 1.55;
+  --text-title: 18px;
+  --text-title--line-height: 1.35;
+  --text-body: 17px;
+  --text-body--line-height: 1.5;
+  --text-base: 16px;
+  --text-base--line-height: 1.5;
+  --text-ui: 15px;
+  --text-ui--line-height: 1.4;
+  --text-small: 14px;
+  --text-small--line-height: 1.45;
+
+  /* Mobile display size */
+  --text-display-sm: 44px;
+  --text-display-sm--line-height: 1.05;
+  --text-display-sm--letter-spacing: -0.02em;
+
+  /* Shape */
+  --radius-panel: 6px;
+  --radius-code: 4px;
+  --radius-pill: 22px;
+  --radius-tick: 1px;
+
+  /* Layout */
+  --container-page: 1280px;
+  --container-headline: 15ch;
+  --container-lead: 58ch;
+  --container-card-headline: 16ch;
+  --container-prose: 68ch;
+  --container-drawer: 520px;
+  --spacing-control: 44px; /* minimum height of buttons, tabs and pills */
+
+  /* Motion: the one moment */
+  --animate-signature: signature-draw 1.2s cubic-bezier(0.33, 0, 0.2, 1) both;
+
+  @keyframes signature-draw {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+}

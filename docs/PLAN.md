@@ -24,7 +24,8 @@ Each milestone ends with its acceptance tests green, a commit, and (from M4) rev
 | M1 | Done 2026-11-21 | 68 Node tests and 2 browser tests. 300 MB parsed in a worker in 2.5 s, longest main-thread task 0 ms. Spec 01's `cep` CLI is not in this prompt's M1 and is deferred to when the package is published |
 | M2 | Done 2026-11-21 | Seeded accuracy 100% recall and precision on all ten types over 3 seeds; held-out phrasings 8/40 with rules alone (see DECISIONS). Semantic pass finds the seeded hidden cluster with MiniLM. Claude Code and Codex out of beta after a schema check on real logs |
 | M3 | Done 2026-11-21 | Instructions fit each limit, every line links to its evidence, skills validate against the Agent Skills spec, and the send preview comes before any request (4 Playwright tests, mocked provider). 14 fixes and 14 LLM unit tests |
-| M4–M8 | Not started | |
+| M4 | Done 2026-11-21 | Report and portrait card compared side by side with the reference (4.74% and 1.60% of pixels differ, deviations in DESIGN.md); axe clean on 14 screens and states at 1440 and 390 px; 56 baselines at 390, 768, 1024 and 1440 px; flows, send preview and share card tested end to end |
+| M5–M8 | Not started | |
 
 ## Packages (versions checked on npm, 2026-11-21)
 
@@ -86,7 +87,7 @@ Exact versions get pinned in the lockfile. `pnpm-workspace.yaml` sets `minimumRe
 | Anthropic browser CORS header | **Resolved 2026-11-21** from the installed SDK source (`dangerouslyAllowBrowser` sends `anthropic-dangerous-direct-browser-access: true`) | — |
 | Gemini API key header | Open: `x-goog-api-key` is from Google's examples, not the reference pages read | Request fails with an auth error if wrong; nothing leaks |
 | WebLLM models that run well on WebGPU | **Partly resolved:** IDs, memory needs and download sizes come from WebLLM's list and the model manifests. Speed and quality on real hardware are not measured yet (no WebGPU here) | Size shown before download |
-| Atkinson Hyperlegible Next non-slashed zero | M4 | Document if no alternate exists |
+| Atkinson Hyperlegible Next non-slashed zero | **Resolved 2026-11-21: none exists** (checked in the font file). Big numbers use the serif | — |
 | Redaction typeface license | Not swapping. Hedvig Letters Serif stays | — |
 
 ### Known limits after M2
@@ -94,6 +95,12 @@ Exact versions get pinned in the lockfile. `pnpm-workspace.yaml` sets `minimumRe
 - **Rules miss new phrasing.** 20% recall on held-out phrasings. Real exports in `private/` are the real test: run `pnpm exec tsx scripts/verify-local.ts private/` for parser coverage, then look at the report.
 - **Matching by meaning is off by default.** With MiniLM it raised held-out recall only from 20% to 23%. EmbeddingGemma matched 24/40 held-out phrasings at a loose threshold (74% right) and 9/40 at 0.75 (91% right). Calibrate on real exports before turning it on.
 - **Cluster ranking.** "New" clusters are ordered by size, so frequent neutral requests can outrank real friction. Revisit with real data.
+
+### Known limits after M4 (for M7's budgets)
+
+- **Main bundle 963 kB (269 kB gzipped).** Wording polish (with the Anthropic SDK) and the Settings, Share and Compare screens load up front; lazy-load them before measuring first contentful paint.
+- **The ONNX runtime WASM (26 MB) is emitted twice** in `dist/`: by Transformers.js and by the app's `/ort/` copy. Only `/ort/` is used, and only after semantic analysis is turned on; drop the duplicate.
+- **Offline mode** stops the app's own requests (model downloads, provider calls). The service worker that blocks every request arrives in M7.
 
 ### Questions only you can answer
 
