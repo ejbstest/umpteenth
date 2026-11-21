@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { unzipSync, strFromU8 } from 'fflate';
-import { fixesZip } from '@afterword/fixes';
+import { fixesZip } from '@umpteenth/fixes';
 import { demoFixes, demoReport, DEMO_MAX_MESSAGES } from '../src/lib/demo';
 import { escapeHtml, reportHtml, reportMarkdown, signatureSvg } from '../src/lib/reportExport';
 import { signatureTicks } from '../src/lib/signature';

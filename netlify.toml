@@ -3,7 +3,7 @@
 # apps/web/test/security.test.ts checks that they do.
 
 [build]
-  command = "corepack enable && pnpm install --frozen-lockfile && pnpm --filter @afterword/web build"
+  command = "corepack enable && pnpm install --frozen-lockfile && pnpm --filter @umpteenth/web build"
   publish = "apps/web/dist"
 
 [build.environment]

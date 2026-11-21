@@ -1,5 +1,5 @@
-import { contentWords, countWords, scannable, type FrictionTypeDef, type Hit, type RulePack } from '@afterword/detect';
-import type { NormalizedConversation } from '@afterword/parsers';
+import { contentWords, countWords, scannable, type FrictionTypeDef, type Hit, type RulePack } from '@umpteenth/detect';
+import type { NormalizedConversation } from '@umpteenth/parsers';
 import { snippet, topPhrases } from '../text';
 import { embedWithCache, type EmbeddingCache } from './cache';
 import type { Embedder } from './embedder';

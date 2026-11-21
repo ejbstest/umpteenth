@@ -1,5 +1,5 @@
-import type { Glyph, Hit } from '@afterword/detect';
-import type { Provider } from '@afterword/parsers';
+import type { Glyph, Hit } from '@umpteenth/detect';
+import type { Provider } from '@umpteenth/parsers';
 
 /** A quote of the user's own words, with where it came from. Never assistant text. */
 export interface Example {

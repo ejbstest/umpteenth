@@ -1,4 +1,4 @@
-import type { FrictionSummary } from '@afterword/analyze';
+import type { FrictionSummary } from '@umpteenth/analyze';
 import { countWord, listWords, num } from './format';
 
 /** The color of a friction type, from tokens for built-in types and from the data for types you named. */

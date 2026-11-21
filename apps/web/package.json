@@ -1,5 +1,5 @@
 {
-  "name": "@afterword/web",
+  "name": "@umpteenth/web",
   "version": "0.1.0",
   "private": true,
   "license": "MIT",
@@ -12,11 +12,11 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@afterword/analyze": "workspace:*",
-    "@afterword/detect": "workspace:*",
-    "@afterword/fixes": "workspace:*",
-    "@afterword/llm": "workspace:*",
-    "@afterword/parsers": "workspace:*",
+    "@umpteenth/analyze": "workspace:*",
+    "@umpteenth/detect": "workspace:*",
+    "@umpteenth/fixes": "workspace:*",
+    "@umpteenth/llm": "workspace:*",
+    "@umpteenth/parsers": "workspace:*",
     "@fontsource/atkinson-hyperlegible-next": "^5.3.0",
     "@fontsource/hedvig-letters-serif": "^5.3.1",
     "comlink": "^4.4.2",
@@ -28,7 +28,7 @@
     "zustand": "^5.1.0"
   },
   "devDependencies": {
-    "@afterword/fixtures": "workspace:*",
+    "@umpteenth/fixtures": "workspace:*",
     "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",

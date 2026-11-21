@@ -19,7 +19,7 @@ test('the share card carries counts, never message text', async ({ page }) => {
       // No user message, assistant reply or title appears on the card.
       const userTexts = Object.keys(s.labels).length ? (s.chatgpt as { mapping: Record<string, { message: { content: { parts?: string[] } } | null }>; title: string }[]).flatMap((c) => [c.title, ...Object.values(c.mapping).flatMap((n) => n.message?.content.parts ?? [])]) : [];
       for (const t of userTexts.filter((t) => typeof t === 'string' && t.length > 12)) expect(text, t).not.toContain(t);
-      expect(text).toContain('[afterword URL]');
+      expect(text).toContain('umpteenth.app');
     }
   }
 });

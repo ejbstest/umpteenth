@@ -5,7 +5,7 @@
  * - A 50 MB export analyzed with the rules only in under 30 s, from choosing the file to the report.
  * - The page stays responsive throughout: no main-thread task over 200 ms.
  */
-import { LargeChatGptExport } from '@afterword/fixtures';
+import { LargeChatGptExport } from '@umpteenth/fixtures';
 import { expect, test } from '@playwright/test';
 import { createWriteStream } from 'node:fs';
 import { once } from 'node:events';

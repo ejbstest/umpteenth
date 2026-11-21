@@ -4,7 +4,7 @@ Technical choices made during the build, newest last. Each says what was chosen 
 
 ## 2026-11-21: Repo location
 
-The kickoff pack sat inside a home-directory git repository. Afterword gets its own repository at `~/Downloads/Afterword/afterword`, following step 1 of the pack. `docs/` was copied in unchanged.
+The kickoff pack sat inside a home-directory git repository. Umpteenth gets its own repository at `~/Downloads/Umpteenth/umpteenth`, following step 1 of the pack. `docs/` was copied in unchanged.
 
 ## 2026-11-21: TypeScript 6.0, not 7.0
 
@@ -86,22 +86,22 @@ Short acknowledgements ("Perfect, thanks", "Yes, continue") formed the largest c
 ## 2026-11-21: Transformers.js without its Node runtime, and with local WASM
 
 - `pnpm-workspace.yaml` removes `onnxruntime-node` (about 300 MB) and `sharp`, which the browser build never uses.
-- By default Transformers.js loads the ONNX runtime WASM from `cdn.jsdelivr.net`. Afterword passes `wasmPaths` so the runtime is served from its own origin, and the model download from the Hugging Face Hub is the only network request. Tests serve it from `node_modules`; the app will copy it into its build (M4/M7).
+- By default Transformers.js loads the ONNX runtime WASM from `cdn.jsdelivr.net`. Umpteenth passes `wasmPaths` so the runtime is served from its own origin, and the model download from the Hugging Face Hub is the only network request. Tests serve it from `node_modules`; the app will copy it into its build (M4/M7).
 
 ## 2026-11-21: EmbeddingGemma on WASM
 
 Measured in headless Chromium (no WebGPU) on this Mac:
 
 - The standard `q4` file fails on WASM ("Could not find an implementation for GatherBlockQuantized"). The repo's `model_no_gather_q4.onnx` runs, so it's used for WASM.
-- The model card's clustering prompt (`task: clustering | query: `) collapses short messages: unrelated one-line follow-ups scored 0.84–0.89 cosine similarity with it, and 0.23–0.56 without. Afterword embeds short follow-ups, so it uses no prompt.
+- The model card's clustering prompt (`task: clustering | query: `) collapses short messages: unrelated one-line follow-ups scored 0.84–0.89 cosine similarity with it, and 0.23–0.56 without. Umpteenth embeds short follow-ups, so it uses no prompt.
 - Speed on WASM, without the prompt: 649 messages in 333 s (about 0.5 s each). A real export with thousands of follow-ups would take most of an hour, so the app recommends EmbeddingGemma only where WebGPU works, and MiniLM otherwise.
 - Quality, without the prompt: all five semantic tests pass. It finds the hidden cluster (7 messages, 100% pure, no rule coverage).
 - Matching by meaning generalizes much better than MiniLM. At a 0.55 similarity threshold, Gemma matched 24 of 40 held-out phrasings (MiniLM: 6), but only 74% of its matches on seeded data were right. At 0.75: 9 of 40, 91% right. Matching stays off by default until it is calibrated on real exports; 0.75 is the starting point.
 
 ## 2026-11-21: Instruction limits
 
-- **ChatGPT:** 1,500 characters on Free and Go; 5,000 on Plus, Pro, Business, Enterprise and Education. Source: OpenAI's release note "Increased custom instructions limit" (July 15, 2026). Afterword fits the 1,500 limit by default, so the text works on every plan, and shows a 5,000 option.
-- **Claude:** Anthropic's help center publishes no limit for profile preferences or project instructions (checked 2026-11-21; third-party figures disagree). Afterword uses guidelines of 1,500 characters for preferences and 8,000 for project instructions, and labels them as guidelines, not limits.
+- **ChatGPT:** 1,500 characters on Free and Go; 5,000 on Plus, Pro, Business, Enterprise and Education. Source: OpenAI's release note "Increased custom instructions limit" (July 15, 2026). Umpteenth fits the 1,500 limit by default, so the text works on every plan, and shows a 5,000 option.
+- **Claude:** Anthropic's help center publishes no limit for profile preferences or project instructions (checked 2026-11-21; third-party figures disagree). Umpteenth uses guidelines of 1,500 characters for preferences and 8,000 for project instructions, and labels them as guidelines, not limits.
 - When rules don't fit, the weakest are dropped and listed, never cut mid-sentence.
 
 ## 2026-11-21: Fixes are templates filled with evidence
@@ -115,7 +115,7 @@ From the Agent Skills specification (agentskills.io, read 2026-11-21): a folder 
 ## 2026-11-21: LLM polish
 
 - **Off by default.** `sendPreview` throws before any network activity unless polish is on, the provider matches the preview, and the confirmation came from `confirmSend` for that exact preview. Each confirmation works once. The only way to create one is the preview's Send button.
-- **What is sent:** rule wording and at most three short examples of the user's words (240 characters or fewer), all redacted, plus Afterword's fixed instruction. The preview shows the exact message.
+- **What is sent:** rule wording and at most three short examples of the user's words (240 characters or fewer), all redacted, plus Umpteenth's fixed instruction. The preview shows the exact message.
 - **Only wording changes.** `applyPolish` copies the evidence, and rejects rewrites that drop a number or quoted word, run over 300 characters, or add rules.
 - **Anthropic:** the official SDK (1.8.0, 7-day age gate) with `dangerouslyAllowBrowser: true`. Its source confirms this sends `anthropic-dangerous-direct-browser-access: true`, and that SDK 1.x sends API keys as `Authorization: Bearer`. The default model is `claude-opus-5-5`, with structured output via `betaZodOutputFormat`, effort `low` (a short rewording task), and server-side refusal fallbacks (`fallbacks: "default"`, beta `server-side-fallback-2026-07-01`). The model list comes from the key's account.
 - **OpenAI and Gemini:** plain `fetch`, which keeps two more SDKs out of the bundle. Request shapes were checked against each API reference. No default model ID is guessed; the user picks from their account's model list. TODO(VERIFY): Gemini's `x-goog-api-key` header, which comes from Google's examples; the reference pages read didn't state it.
@@ -124,7 +124,7 @@ From the Agent Skills specification (agentskills.io, read 2026-11-21): a folder 
 
 ## 2026-11-21: A harness page for the M3 end-to-end test
 
-The app UI is M4, but M3's acceptance needs a Playwright test of the send preview. `e2e/harness` is a minimal, accessible page that drives the real `@afterword/llm` flow. M4's Settings and What to change screens replace it, and its test moves with them.
+The app UI is M4, but M3's acceptance needs a Playwright test of the send preview. `e2e/harness` is a minimal, accessible page that drives the real `@umpteenth/llm` flow. M4's Settings and What to change screens replace it, and its test moves with them.
 
 ## 2026-11-21: Matching the reference design
 
@@ -165,7 +165,7 @@ The HTML report needs the same glyphs as the app, so that color is never the onl
 
 ## 2026-11-21: The replay check
 
-For each proposed rule, Afterword looks again at every follow-up of the rule's types (friction after the assistant had replied) and at the reply just before it. The rule's own wording says what can be checked: a word limit ("120 words or fewer"), em dashes, emoji, exclamation marks, closing summaries, hype words, Markdown, long answers without a list. A reply that breaks one of those means the follow-up was **likely** prevented. A follow-up the rule can't be checked against (voice, corrections, invented facts, handoffs), or whose reply passed the checks of a rule that has more to it (voice, filler), was **possibly** prevented. Only when the checks cover the whole rule (a word limit, a listed set of tells, plain text) does a reply that passes count as **unlikely**. The result is a range ("36 to 113 of 113 follow-ups"), labeled as a heuristic estimate wherever it appears: the Instructions tab, the pattern drawer and the report exports. It runs in the worker beside the conversations and adds nothing measurable to the audit time.
+For each proposed rule, Umpteenth looks again at every follow-up of the rule's types (friction after the assistant had replied) and at the reply just before it. The rule's own wording says what can be checked: a word limit ("120 words or fewer"), em dashes, emoji, exclamation marks, closing summaries, hype words, Markdown, long answers without a list. A reply that breaks one of those means the follow-up was **likely** prevented. A follow-up the rule can't be checked against (voice, corrections, invented facts, handoffs), or whose reply passed the checks of a rule that has more to it (voice, filler), was **possibly** prevented. Only when the checks cover the whole rule (a word limit, a listed set of tells, plain text) does a reply that passes count as **unlikely**. The result is a range ("36 to 113 of 113 follow-ups"), labeled as a heuristic estimate wherever it appears: the Instructions tab, the pattern drawer and the report exports. It runs in the worker beside the conversations and adds nothing measurable to the audit time.
 
 ## 2026-11-21: Before and after
 
@@ -173,7 +173,7 @@ One of your opening requests, from a conversation where you had to follow up, se
 
 ## 2026-11-21: Team summaries hold counts only
 
-A team summary (`afterword-team-aggregate`, version 1) carries counts by pattern and month, the day, length and pattern counts of each conversation (for the Signature), usage counts, and phrases. A phrase is one to three plain words (letters, digits, apostrophes, hyphens) that at least three of the person's messages shared, with names on their redaction list left out and no run of five digits. There are no message texts, titles, projects or conversation ids. `validateAggregate` rebuilds a received file from the fields it knows and refuses anything else (long or odd phrases, malformed dates, unknown glyphs), so a merged report can only contain what the format allows; the test checks that no run of four words from any message, user or assistant, appears in a summary. The merge sums counts, merges phrases, concatenates timelines, and produces a report in the same shape as one person's, so the same Signature draws it. Team instructions reuse the rule builders; voice is left out because it is personal. The team code has its own entry (`@afterword/analyze/team`) so the page never pulls in the semantic runtime.
+A team summary (`umpteenth-team-aggregate`, version 1) carries counts by pattern and month, the day, length and pattern counts of each conversation (for the Signature), usage counts, and phrases. A phrase is one to three plain words (letters, digits, apostrophes, hyphens) that at least three of the person's messages shared, with names on their redaction list left out and no run of five digits. There are no message texts, titles, projects or conversation ids. `validateAggregate` rebuilds a received file from the fields it knows and refuses anything else (long or odd phrases, malformed dates, unknown glyphs), so a merged report can only contain what the format allows; the test checks that no run of four words from any message, user or assistant, appears in a summary. The merge sums counts, merges phrases, concatenates timelines, and produces a report in the same shape as one person's, so the same Signature draws it. Team instructions reuse the rule builders; voice is left out because it is personal. The team code has its own entry (`@umpteenth/analyze/team`) so the page never pulls in the semantic runtime.
 
 ## 2026-11-21: A footer with the secondary screens
 
@@ -202,3 +202,12 @@ The font fallbacks were measured, not estimated: Atkinson Hyperlegible Next is 9
 ## 2026-11-21: The demo GIF
 
 `e2e/record-demo.ts` drives the production build at 1280×800 and 2×, screenshots continuously, and encodes the GIF in JavaScript: gifenc picks each frame's colors and omggif writes the frame at an offset, so each frame holds only the part of the screen that changed (155 screenshots become 33 frames, 3.3 MB for 15 s). Playwright's own video needs ffmpeg to become a GIF, and ImageMagick isn't something every contributor has. A drag can't be scripted (a synthetic drag event hung the page under Playwright), so the file is handed to the drop zone's input.
+
+## 2026-11-21: Renamed from Afterword to Umpteenth
+
+The product was called Afterword until this date. Several other AI products already use that name, so it is now **Umpteenth**, at umpteenth.app, everywhere a person or a package manager sees it: the wordmark, titles, share card, exports, copy, documents, the `@umpteenth/*` packages (both `@umpteenth/parsers` and `umpteenth` returned 404 on npm on 2026-11-21) and file names. The design, behavior and tests are unchanged apart from names and expected strings.
+
+- **The share card footer** prints `umpteenth.app` by default, replacing the old `[afterword URL]` placeholder, and the page has a canonical link and `og:url`/`og:image` on https://umpteenth.app. The domain appears nowhere else.
+- **Local data moves once.** `apps/web/src/storage/migrate.ts` copies settings and the saved-key list (localStorage), and saved audits, encrypted keys and cached embeddings (IndexedDB), from the old names to the new ones, then deletes the old ones; old service-worker caches are deleted. Data already under a new name is never overwritten. In production, `/boot.js` moves the localStorage keys before it builds the page's security policy, so a migrated key works without a reload. A saved share address equal to the old placeholder becomes `umpteenth.app`. Tested in Node (`apps/web/test/migrate.test.ts`) and end to end in both builds (`e2e/storage-migration.ts`), including that a migrated key still decrypts.
+- **Not migrated:** team summaries made before the rename carry the old format name and are refused on import; none were shared before the rename. The Baton handoff format keeps its own name.
+- **No web app manifest exists,** so there was no manifest name to change.

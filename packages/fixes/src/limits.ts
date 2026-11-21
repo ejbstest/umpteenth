@@ -8,7 +8,7 @@ export interface TargetInfo {
   where: string;
   /** Characters the field accepts, or a guideline when no limit is published. */
   limit: number;
-  /** True when `limit` is a published hard limit; false when it is Afterword's guideline. */
+  /** True when `limit` is a published hard limit; false when it is Umpteenth's guideline. */
   hard: boolean;
   note: string;
 }
@@ -39,7 +39,7 @@ export function targetInfo(target: InstructionTarget, opts: { chatgptPlan?: 'fre
         limit: 1500,
         hard: false,
         // TODO(VERIFY): Anthropic's help center publishes no limit for this field (checked 2026-11-21).
-        note: 'Anthropic publishes no limit for this field. Afterword keeps it under 1,500 characters so it stays short and works anywhere.',
+        note: 'Anthropic publishes no limit for this field. Umpteenth keeps it under 1,500 characters so it stays short and works anywhere.',
       };
     case 'claude-project':
       return {
@@ -47,7 +47,7 @@ export function targetInfo(target: InstructionTarget, opts: { chatgptPlan?: 'fre
         where: 'the project’s instructions (open the project, then Set project instructions)',
         limit: 8000,
         hard: false,
-        note: 'Anthropic publishes no limit for project instructions. Afterword keeps them under 8,000 characters.',
+        note: 'Anthropic publishes no limit for project instructions. Umpteenth keeps them under 8,000 characters.',
       };
   }
 }

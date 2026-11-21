@@ -1,5 +1,5 @@
-import type { Hit } from '@afterword/detect';
-import type { NormalizedConversation, NormalizedMessage } from '@afterword/parsers';
+import type { Hit } from '@umpteenth/detect';
+import type { NormalizedConversation, NormalizedMessage } from '@umpteenth/parsers';
 import { fmt, type FixLine } from './types';
 
 /**

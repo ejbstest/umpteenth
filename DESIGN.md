@@ -1,8 +1,8 @@
-# Afterword design
+# Umpteenth design
 
 ## Direction
 
-An afterword is a book's reflective last section, written after the fact; here the book is a year of conversations with AI. The page is calm and editorial: Mist paper, Ink type, hairlines instead of cards, and one raised white panel per screen. The memorable element is the **Signature**: one thin line per conversation, in time order, colored where friction happened. It is the hero of the report and the share card. Evidence sits next to every answer, and your own words are always set apart: Atkinson italic, with a rule in the pattern's color.
+Umpteenth is named for the request you make for the umpteenth time: the voice you re-explain, the answer you ask to be shorter. The material is a year of conversations with AI, read for what keeps repeating. The page is calm and editorial: Mist paper, Ink type, hairlines instead of cards, and one raised white panel per screen. The memorable element is the **Signature**: one thin line per conversation, in time order, colored where friction happened. It is the hero of the report and the share card. Evidence sits next to every answer, and your own words are always set apart: Atkinson italic, with a rule in the pattern's color.
 
 The reference is `docs/design/Main.dc.html` and `docs/design/ShareCard.dc.html`. The app recreates them; deviations are listed at the end.
 

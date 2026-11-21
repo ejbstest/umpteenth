@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Afterword rule pack",
+  "title": "Umpteenth rule pack",
   "type": "object",
   "required": [
     "id",

@@ -16,13 +16,13 @@ export default defineConfig({
   webServer: [
     {
       // The app.
-      command: 'pnpm --filter @afterword/web exec vite --port 5180 --strictPort',
+      command: 'pnpm --filter @umpteenth/web exec vite --port 5180 --strictPort',
       url: 'http://localhost:5180',
       reuseExistingServer: !process.env.CI,
     },
     {
       // The production build, served with the headers from netlify.toml.
-      command: 'pnpm --filter @afterword/web build && pnpm --filter @afterword/web exec vite preview --port 5181 --strictPort',
+      command: 'pnpm --filter @umpteenth/web build && pnpm --filter @umpteenth/web exec vite preview --port 5181 --strictPort',
       url: 'http://localhost:5181',
       reuseExistingServer: !process.env.CI,
       timeout: 180_000,

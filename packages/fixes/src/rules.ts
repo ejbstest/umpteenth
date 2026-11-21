@@ -1,5 +1,5 @@
-import type { AuditReport, FrictionSummary } from '@afterword/analyze';
-import type { Hit } from '@afterword/detect';
+import type { AuditReport, FrictionSummary } from '@umpteenth/analyze';
+import type { Hit } from '@umpteenth/detect';
 import { confidenceOf, fmt, plural, type Evidence, type FixLine } from './types';
 import type { VoiceProfile } from './voice';
 

@@ -1,5 +1,5 @@
-import type { AuditReport } from '@afterword/analyze';
-import { buildInstructions, orList, skillZip, type FixLine, type Fixes, type InstructionTarget } from '@afterword/fixes';
+import type { AuditReport } from '@umpteenth/analyze';
+import { buildInstructions, orList, skillZip, type FixLine, type Fixes, type InstructionTarget } from '@umpteenth/fixes';
 import { lazy, Suspense, useMemo, useState } from 'react';
 
 // The dialogs that talk to AI providers (and their SDKs) load only when opened.
@@ -53,7 +53,7 @@ function Instructions({ fixes, report, onFixes, showTargets }: { fixes: Fixes; r
   const result = useMemo(() => buildInstructions(fixes.rules, t.id, t.plan ? { chatgptPlan: t.plan } : {}), [fixes.rules, t.id, t.plan]);
   const typeOf = (line: FixLine) => report.types.find((x) => line.evidence.types.includes(x.id));
   const n = result.lines.length;
-  if (n === 0) return <p className={intro}>No pattern came up often enough to write a rule. Afterword needs at least three similar requests.</p>;
+  if (n === 0) return <p className={intro}>No pattern came up often enough to write a rule. Umpteenth needs at least three similar requests.</p>;
   return (
     <div>
       {showTargets && (
@@ -102,7 +102,7 @@ function Instructions({ fixes, report, onFixes, showTargets }: { fixes: Fixes; r
           type="button"
           className={btn.secondary}
           onClick={() => {
-            download('afterword-instructions.txt', result.text);
+            download('umpteenth-instructions.txt', result.text);
             toast('Instructions downloaded');
           }}
         >
@@ -147,7 +147,7 @@ function Replay({ fixes, report, shown }: { fixes: Fixes; report: AuditReport; s
     <details className="mt-4 text-ui">
       <summary className="flex min-h-11 cursor-pointer items-center font-semibold">Replay check: what these rules might have prevented</summary>
       <p className="m-0 mb-3 text-small text-slate">
-        A heuristic estimate, not a measurement. For each follow-up a rule is meant to stop, Afterword looked at the reply just before it. A reply that broke a checkable part of the rule (a word limit, em dashes, Markdown) counts as likely prevented; where the rule can’t be checked against text, the follow-up counts as possibly prevented. Assistants don’t always follow instructions.
+        A heuristic estimate, not a measurement. For each follow-up a rule is meant to stop, Umpteenth looked at the reply just before it. A reply that broke a checkable part of the rule (a word limit, em dashes, Markdown) counts as likely prevented; where the rule can’t be checked against text, the follow-up counts as possibly prevented. Assistants don’t always follow instructions.
       </p>
       <ul className="m-0 flex list-none flex-col p-0">
         {rows.map(({ r, ty }) => (
@@ -293,7 +293,7 @@ function Skills({ fixes }: { fixes: Fixes }) {
 
 function Voice({ fixes }: { fixes: Fixes }) {
   const toast = useToast((s) => s.show);
-  if (fixes.voice.length === 0) return <p className={intro}>Afterword needs at least ten messages you wrote yourself to describe your style.</p>;
+  if (fixes.voice.length === 0) return <p className={intro}>Umpteenth needs at least ten messages you wrote yourself to describe your style.</p>;
   return (
     <div>
       <p className="m-0 mb-3 text-ui text-slate">A style guide drawn from the messages you wrote yourself.</p>

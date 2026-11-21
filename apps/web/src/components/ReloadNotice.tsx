@@ -24,7 +24,7 @@ export function ReloadNotice() {
   return (
     <div role="status" className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-panel border border-line px-4 py-3">
       <p className="m-0 max-w-prose text-ui">
-        To allow {listWords(names)}, Afterword reloads this page; until then it stays blocked.{hasAudit && ' The audit open in this tab is cleared, so run it again after.'}
+        To allow {listWords(names)}, Umpteenth reloads this page; until then it stays blocked.{hasAudit && ' The audit open in this tab is cleared, so run it again after.'}
       </p>
       <button type="button" className={cx(btn.secondary, 'shrink-0')} onClick={() => location.reload()}>
         Reload now

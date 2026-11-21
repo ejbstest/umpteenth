@@ -2,8 +2,8 @@
  * The semantic pipeline with a deterministic stand-in embedder, so the logic is tested in Node
  * without downloading a model. Real-model behavior is covered by semantic.browser.test.ts.
  */
-import { compileRules, corePack, detectConversation, validateRulePack } from '@afterword/detect';
-import type { NormalizedConversation, NormalizedMessage } from '@afterword/parsers';
+import { compileRules, corePack, detectConversation, validateRulePack } from '@umpteenth/detect';
+import type { NormalizedConversation, NormalizedMessage } from '@umpteenth/parsers';
 import { describe, expect, it } from 'vitest';
 import { customPack, decodeCentroid, encodeCentroid, MemoryEmbeddingCache, promoteCluster, semanticCandidates, semanticPass, type Embedder } from '../src/semantic';
 import { EMBEDDING_MODELS } from '../src/semantic/models';

@@ -4,7 +4,7 @@ The Claude canvas design (`Main.dc.html`, `ShareCard.dc.html`) is the reference.
 
 1. **Tabs and some buttons were 36 px tall.** The minimum is 44 px.
 2. **The parsing progress bar had no accessible name** (axe: `aria-progressbar-name`).
-3. **Share cards printed "afterword.app",** a domain the owner doesn't control. Use the configurable placeholder `[afterword URL]`.
+3. **Share cards printed a domain the owner didn't control.** The card prints the product's own domain, `umpteenth.app`, and the share screen lets you change it.
 4. **The Signature was too sparse,** with visible gaps between lines, so it lost its barcode-like density. Lines need gaps of at most 1px, with friction lines at 2px.
 5. **Month labels were spread evenly** rather than placed by date, which made the gap between Oct and Nov look wrong.
 6. **The mobile Signature was cut off at June with no scroll hint.** Add an edge fade and a "Scroll to see all months" hint.

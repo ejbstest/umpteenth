@@ -26,7 +26,7 @@ export function Landing() {
       <section className="pb-10 pt-12 sm:pt-18">
         <h1 className="m-0 max-w-headline font-display text-display-sm font-normal sm:text-display">See where you keep correcting your AI.</h1>
         <p className="m-0 mt-6 max-w-lead text-lead text-slate">
-          Drop in your ChatGPT, Claude or Claude Code history. Afterword finds the requests you repeat, then writes the instructions, memory and skills that stop them. Your files never leave this browser.
+          Drop in your ChatGPT, Claude or Claude Code history. Umpteenth finds the requests you repeat, then writes the instructions, memory and skills that stop them. Your files never leave this browser.
         </p>
       </section>
 
@@ -76,7 +76,7 @@ export function Landing() {
           <h2 id="private-title" className={cx(sectionTitle, 'mb-5')}>
             It stays on your computer
           </h2>
-          <p className="m-0 text-body">Afterword reads your export in this browser tab. There is no account and no server: nothing you import is uploaded.</p>
+          <p className="m-0 text-body">Umpteenth reads your export in this browser tab. There is no account and no server: nothing you import is uploaded.</p>
           <p className="m-0 mt-4 text-body">The only time text leaves is if you choose to have an AI provider polish the wording, with your own key. You see exactly what will be sent first.</p>
           <Link to="/privacy" className={cx(btn.secondary, 'mt-6')}>
             Check it yourself

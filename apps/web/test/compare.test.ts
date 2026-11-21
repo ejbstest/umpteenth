@@ -1,4 +1,4 @@
-import type { AuditReport, FrictionSummary } from '@afterword/analyze';
+import type { AuditReport, FrictionSummary } from '@umpteenth/analyze';
 import { describe, expect, it } from 'vitest';
 import { changeWords, compareAudits, per100 } from '../src/lib/compare';
 

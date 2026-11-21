@@ -3,9 +3,9 @@
  * detected with recall ≥ 90% and precision ≥ 85%. Three seeds. Prints the table, adds it to the
  * CI job summary, and reports held-out phrasings (never used to tune the rules) without gating.
  */
-import { DEV_SET, FRICTION_TYPES, HELD_OUT } from '@afterword/fixtures';
-import { compileRules, corePack, detectConversation } from '@afterword/detect';
-import type { NormalizedConversation } from '@afterword/parsers';
+import { DEV_SET, FRICTION_TYPES, HELD_OUT } from '@umpteenth/fixtures';
+import { compileRules, corePack, detectConversation } from '@umpteenth/detect';
+import type { NormalizedConversation } from '@umpteenth/parsers';
 import { appendFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { analyzeConversations } from '../src';

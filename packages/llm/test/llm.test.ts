@@ -1,4 +1,4 @@
-import type { FixLine } from '@afterword/fixes';
+import type { FixLine } from '@umpteenth/fixes';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   applyPolish,

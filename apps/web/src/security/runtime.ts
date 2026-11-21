@@ -30,7 +30,7 @@ export function policyInput(s: Pick<Settings, 'offline' | 'semantic' | 'llm'>, k
 
 /** What the page's policy allowed when it loaded. Undefined in development, where there is no boot script. */
 export function loadedPolicy(): PolicyInput | undefined {
-  return (window as unknown as { __afterwordPolicy?: PolicyInput }).__afterwordPolicy;
+  return (window as unknown as { __umpteenthPolicy?: PolicyInput }).__umpteenthPolicy;
 }
 
 function wanted(): PolicyInput {

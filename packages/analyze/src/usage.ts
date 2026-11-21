@@ -1,5 +1,5 @@
-import { contentWords, jaccard } from '@afterword/detect';
-import type { NormalizedConversation } from '@afterword/parsers';
+import { contentWords, jaccard } from '@umpteenth/detect';
+import type { NormalizedConversation } from '@umpteenth/parsers';
 import type { UsageProfile } from './types';
 
 const CATEGORIES: { id: string; label: string; words: RegExp }[] = [

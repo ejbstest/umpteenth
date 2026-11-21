@@ -91,7 +91,7 @@ describe('Agent logs and beta adapters', () => {
     expect(r).toMatchSnapshot();
     const c = r.conversations[0]!;
     expect(c.title).toBe('Add CSV export to the report');
-    expect(c.project).toBe('afterword-demo');
+    expect(c.project).toBe('umpteenth-demo');
     // The compaction summary and the slash command are not typed prose, so they are system.
     expect(c.messages.map((m) => m.role)).toEqual(['user', 'assistant', 'tool', 'assistant', 'user', 'system', 'system']);
     expect(r.beta).toBeUndefined();

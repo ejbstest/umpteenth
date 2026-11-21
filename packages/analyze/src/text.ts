@@ -1,4 +1,4 @@
-import { STOPWORDS } from '@afterword/detect';
+import { STOPWORDS } from '@umpteenth/detect';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 

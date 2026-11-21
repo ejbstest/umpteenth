@@ -7,7 +7,7 @@ let remote: Remote<WorkerApi> | undefined;
 /** The audit worker, started on first use. */
 export function auditWorker(): Remote<WorkerApi> {
   if (!remote) {
-    worker = new Worker(new URL('../worker/audit.worker.ts', import.meta.url), { type: 'module', name: 'afterword-audit' });
+    worker = new Worker(new URL('../worker/audit.worker.ts', import.meta.url), { type: 'module', name: 'umpteenth-audit' });
     remote = wrap<WorkerApi>(worker);
   }
   return remote;

@@ -1,4 +1,4 @@
-import type { AuditReport, FrictionSummary } from '@afterword/analyze';
+import type { AuditReport, FrictionSummary } from '@umpteenth/analyze';
 import { num } from './format';
 
 export interface TypeChange {

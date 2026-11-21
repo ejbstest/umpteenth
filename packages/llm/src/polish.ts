@@ -1,4 +1,4 @@
-import type { FixLine } from '@afterword/fixes';
+import type { FixLine } from '@umpteenth/fixes';
 import { assertConfirmed, MAX_RULE_CHARS } from './preview';
 import { anthropicModels, anthropicPolish } from './providers/anthropic';
 import { geminiModels, geminiPolish } from './providers/gemini';

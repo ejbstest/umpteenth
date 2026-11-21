@@ -1,6 +1,6 @@
 /**
  * Small synthetic exports, one per provider. Every name, address and number here is invented.
- * `pnpm --filter @afterword/fixtures build` rewrites the files in fixtures/<provider>/.
+ * `pnpm --filter @umpteenth/fixtures build` rewrites the files in fixtures/<provider>/.
  */
 
 const t = (iso: string) => Date.parse(iso) / 1000;
@@ -219,7 +219,7 @@ export function openaiMessages() {
 }
 
 export function claudeCodeJsonl(): string {
-  const base = { sessionId: 'cc-session-0001', cwd: '/Users/sam/code/afterword-demo', version: '2.0.0', gitBranch: 'main', userType: 'external', isSidechain: false };
+  const base = { sessionId: 'cc-session-0001', cwd: '/Users/sam/code/umpteenth-demo', version: '2.0.0', gitBranch: 'main', userType: 'external', isSidechain: false };
   const lines = [
     { type: 'custom-title', customTitle: 'Add CSV export to the report', sessionId: 'cc-session-0001' },
     { type: 'atis-latch', sessionId: 'cc-session-0001', timestamp: '2026-11-03T09:59:59.000Z' },

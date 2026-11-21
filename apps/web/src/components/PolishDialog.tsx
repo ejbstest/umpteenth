@@ -1,5 +1,5 @@
-import type { FixLine } from '@afterword/fixes';
-import { applyPolish, buildPreview, confirmSend, IdbKeyStorage, LOCAL_MODELS, PROVIDERS, sendPreview, unlockKey, type SendPreview } from '@afterword/llm';
+import type { FixLine } from '@umpteenth/fixes';
+import { applyPolish, buildPreview, confirmSend, IdbKeyStorage, LOCAL_MODELS, PROVIDERS, sendPreview, unlockKey, type SendPreview } from '@umpteenth/llm';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { bytes, num } from '../lib/format';
 import { btn, sectionTitle } from '../lib/ui';

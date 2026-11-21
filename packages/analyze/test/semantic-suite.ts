@@ -3,9 +3,9 @@
  * Runs in Chromium with the real all-MiniLM-L6-v2 model (about 24 MB, downloaded once from the
  * Hugging Face Hub). The ONNX runtime WASM is served locally. This is the only test that uses the network.
  */
-import { DEV_SET, HELD_OUT, HIDDEN_UNITS } from '@afterword/fixtures';
-import { compileRules, corePack, detectConversation } from '@afterword/detect';
-import type { NormalizedConversation } from '@afterword/parsers';
+import { DEV_SET, HELD_OUT, HIDDEN_UNITS } from '@umpteenth/fixtures';
+import { compileRules, corePack, detectConversation } from '@umpteenth/detect';
+import type { NormalizedConversation } from '@umpteenth/parsers';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { analyzeConversations } from '../src';
 import { createEmbedder, customPack, embedWithCache, IdbEmbeddingCache, promoteCluster, semanticPass, type Embedder, type SemanticResult } from '../src/semantic';
@@ -54,7 +54,7 @@ export function defineSemanticTests(MODEL: 'minilm-l6-v2' | 'embeddinggemma-300m
       labels = s.seed.labels;
       embedder = await createEmbedder(MODEL, { wasmPaths: { mjs: `${__ORT_DIST__}ort-wasm-simd-threaded.asyncify.mjs`, wasm: `${__ORT_DIST__}ort-wasm-simd-threaded.asyncify.wasm` } });
       counted = { ...embedder, embed: async (t) => ((calls += t.length), embedder.embed(t)) };
-      cache = await IdbEmbeddingCache.open(`afterword-test-embeddings-${MODEL}`);
+      cache = await IdbEmbeddingCache.open(`umpteenth-test-embeddings-${MODEL}`);
       await cache.clear();
       const rulesOnly = analyzeConversations(conversations, { timeZone: 'UTC' });
       const t = performance.now();

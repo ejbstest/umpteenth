@@ -15,7 +15,7 @@ export function Privacy() {
   return (
     <div className="pt-12 sm:pt-18">
       <h1 className="m-0 max-w-headline font-display text-display-sm font-normal sm:text-display">Your files stay in this browser</h1>
-      <p className="m-0 mt-6 max-w-lead text-lead text-slate">Afterword has no server and no account. Your export is read by code running in this tab, and nothing you import is uploaded.</p>
+      <p className="m-0 mt-6 max-w-lead text-lead text-slate">Umpteenth has no server and no account. Your export is read by code running in this tab, and nothing you import is uploaded.</p>
 
       <div className="mt-14 flex flex-wrap items-start gap-14">
         <section aria-labelledby="verify-title" className="min-w-0 flex-1 basis-130">
@@ -29,7 +29,7 @@ export function Privacy() {
             <li>Look at every request in the list. Each one goes to this site, for the app’s own files. None carries your conversations.</li>
             <li>For a stricter test, turn on airplane mode or disconnect, then run an audit: it works the same.</li>
           </ol>
-          <h2 className={cx(sectionTitle, 'mb-5 mt-14 text-subsection')}>What Afterword contacts, and when</h2>
+          <h2 className={cx(sectionTitle, 'mb-5 mt-14 text-subsection')}>What Umpteenth contacts, and when</h2>
           <ul className="m-0 list-none border-t border-line p-0">
             {HOSTS.map(([host, when]) => (
               <li key={host} className="border-b border-line py-3 text-body">

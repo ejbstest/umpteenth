@@ -1,7 +1,7 @@
-import type { AuditReport, SemanticProgress } from '@afterword/analyze';
-import type { SemanticCluster } from '@afterword/analyze/semantic';
-import type { Fixes, PastPrompt } from '@afterword/fixes';
-import type { FileProgress, ParseSummary } from '@afterword/parsers';
+import type { AuditReport, SemanticProgress } from '@umpteenth/analyze';
+import type { SemanticCluster } from '@umpteenth/analyze/semantic';
+import type { Fixes, PastPrompt } from '@umpteenth/fixes';
+import type { FileProgress, ParseSummary } from '@umpteenth/parsers';
 import { proxy } from 'comlink';
 import { create } from 'zustand';
 import { demoFixes, demoPrompts, demoReport } from '../lib/demo';
@@ -96,7 +96,7 @@ export const useAudit = create<AuditStore>((set, get) => ({
   async parse(files) {
     const usable = files.filter((f) => ACCEPT.test(f.name));
     if (usable.length === 0) {
-      set({ phase: 'error', error: `Afterword can't read ${files.length === 1 ? `“${files[0]!.name}”` : 'these files'}. Choose your ChatGPT or Claude export zip, a conversations.json, or a JSONL file.` });
+      set({ phase: 'error', error: `Umpteenth can't read ${files.length === 1 ? `“${files[0]!.name}”` : 'these files'}. Choose your ChatGPT or Claude export zip, a conversations.json, or a JSONL file.` });
       return;
     }
     set({ phase: 'parsing', fileNames: usable.map((f) => f.name), progress: undefined, error: undefined, summary: undefined, report: undefined, fixes: undefined, demo: false });
@@ -113,7 +113,7 @@ export const useAudit = create<AuditStore>((set, get) => ({
         set({
           phase: 'error',
           summary,
-          error: summary.provider === 'unknown' ? 'No conversations were found in this file. Check that it is an export from ChatGPT, Claude, Claude Code or Codex, or a JSONL file with role and content.' : 'This export holds no conversations Afterword can read yet. The notes below say why.',
+          error: summary.provider === 'unknown' ? 'No conversations were found in this file. Check that it is an export from ChatGPT, Claude, Claude Code or Codex, or a JSONL file with role and content.' : 'This export holds no conversations Umpteenth can read yet. The notes below say why.',
         });
         return;
       }

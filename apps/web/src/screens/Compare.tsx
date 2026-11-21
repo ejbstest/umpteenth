@@ -1,4 +1,4 @@
-import type { AuditReport } from '@afterword/analyze';
+import type { AuditReport } from '@umpteenth/analyze';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { Signature } from '../components/Signature';

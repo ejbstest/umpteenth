@@ -1,5 +1,5 @@
-import { HIDDEN_UNITS } from '@afterword/fixtures';
-import type { NormalizedConversation } from '@afterword/parsers';
+import { HIDDEN_UNITS } from '@umpteenth/fixtures';
+import type { NormalizedConversation } from '@umpteenth/parsers';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { analyzeConversations, describeTrend, snippet, topPhrases, type AuditReport } from '../src';
 import { seededConversations } from './seeded';

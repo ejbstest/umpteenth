@@ -1,5 +1,5 @@
-import type { AuditReport, FrictionSummary } from '@afterword/analyze';
-import type { FixLine, ReplayEstimate } from '@afterword/fixes';
+import type { AuditReport, FrictionSummary } from '@umpteenth/analyze';
+import type { FixLine, ReplayEstimate } from '@umpteenth/fixes';
 import { useEffect, useRef } from 'react';
 import { copyText } from '../lib/actions';
 import { monthShort, num } from '../lib/format';

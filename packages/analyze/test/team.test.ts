@@ -65,7 +65,7 @@ describe('team aggregate', () => {
       f(a);
       return () => validateAggregate(a);
     };
-    expect(tamper((a) => (a.format = 'other' as never))).toThrow(/not an Afterword team summary/);
+    expect(tamper((a) => (a.format = 'other' as never))).toThrow(/not an Umpteenth team summary/);
     expect(tamper((a) => (a.types[0]!.ngrams = [{ phrase: 'here is my whole private message', count: 3 }]))).toThrow(/longer than three words/);
     expect(tamper((a) => (a.timeline[0] = { ...a.timeline[0]!, day: 'Quarterly plan for Acme' }))).toThrow(/timeline date/);
     expect(tamper((a) => (a.types[0]!.label = 'x'.repeat(200)))).toThrow(/pattern name/);

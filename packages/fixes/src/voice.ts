@@ -1,5 +1,5 @@
-import { scannable } from '@afterword/detect';
-import type { NormalizedConversation } from '@afterword/parsers';
+import { scannable } from '@umpteenth/detect';
+import type { NormalizedConversation } from '@umpteenth/parsers';
 import { fmt, type FixLine } from './types';
 
 /** Words that mark AI-written text. The guide lists the ones the assistant used and you never did. */

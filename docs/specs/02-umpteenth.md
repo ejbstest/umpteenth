@@ -1,6 +1,6 @@
-# SPEC: Afterword
+# SPEC: Umpteenth
 
-**One line:** Drop in your AI chat history and Afterword finds where you keep correcting the AI, then writes the instructions, memory, skills and handoff files that stop it, entirely in your browser.
+**One line:** Drop in your AI chat history and Umpteenth finds where you keep correcting the AI, then writes the instructions, memory, skills and handoff files that stop it, entirely in your browser.
 
 **Product Hunt launch:** first two weeks of December 2026, while people are sharing their year-in-review cards.
 
@@ -69,7 +69,7 @@ Every fix shows the evidence behind it (counts and examples) and a confidence le
 - **[P0]** A share card (PNG) with counts only and no message text. It comes in three designs and two sizes (1080×1350 and 1200×630).
 - **[P0]** Export the full report as Markdown. Export the fixes as a zip of `.md` files.
 - **[P1]** Export the report as a single self-contained HTML file.
-- **[P1]** A public, anonymized "Afterword index": you can opt in to submit aggregate counts only, to compare yourself with others ("you re-explain your voice more than 80% of users").
+- **[P1]** A public, anonymized "Umpteenth index": you can opt in to submit aggregate counts only, to compare yourself with others ("you re-explain your voice more than 80% of users").
   - This needs a tiny backend (a Cloudflare Worker and D1, or Supabase).
   - It's off by default.
 
@@ -80,7 +80,7 @@ Every fix shows the evidence behind it (counts and examples) and a confidence le
 
 ### 7. Teams (paid)
 
-- **[P2]** Team audit: each member runs Afterword locally and exports an anonymized aggregate JSON. A lead merges the aggregates into a team report showing:
+- **[P2]** Team audit: each member runs Umpteenth locally and exports an anonymized aggregate JSON. A lead merges the aggregates into a team report showing:
   - where the assistant is misused
   - which shared instructions to add
   - which skills to build
@@ -100,7 +100,7 @@ Every fix shows the evidence behind it (counts and examples) and a confidence le
 | Tier | Price | What |
 |---|---|---|
 | Free web app | $0 | Everything P0 and P1 that runs in the browser |
-| Afterword Desktop | $29 one-time | A Tauri app with a local LLM, watch folder, saved audits, before-and-after, and unlimited history size |
+| Umpteenth Desktop | $29 one-time | A Tauri app with a local LLM, watch folder, saved audits, before-and-after, and unlimited history size |
 | Team audit | $199 per team, or consulting | Aggregate merge, team report and admin pack |
 | Workshop | Consulting | "Fix how your team uses AI" engagements using the team report |
 

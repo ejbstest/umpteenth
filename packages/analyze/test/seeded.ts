@@ -1,5 +1,5 @@
-import { buildSeededExport, type SeededExport } from '@afterword/fixtures';
-import { mergeResults, parseExport, type NormalizedConversation } from '@afterword/parsers';
+import { buildSeededExport, type SeededExport } from '@umpteenth/fixtures';
+import { mergeResults, parseExport, type NormalizedConversation } from '@umpteenth/parsers';
 
 /** The seeded export, parsed through the real ChatGPT and Claude adapters. */
 export async function seededConversations(opts: Parameters<typeof buildSeededExport>[0] = {}): Promise<{ seed: SeededExport; conversations: NormalizedConversation[] }> {

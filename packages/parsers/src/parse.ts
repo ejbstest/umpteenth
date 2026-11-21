@@ -224,7 +224,7 @@ class EntrySink {
       this.mode = 'text';
     } else {
       this.mode = 'skip';
-      this.session.warnings.add(`${this.name}: not a format Afterword reads`);
+      this.session.warnings.add(`${this.name}: not a format Umpteenth reads`);
       return;
     }
     this.feed(head);
@@ -394,7 +394,7 @@ function buildResult(session: Session): ParseResult {
     );
   }
   if (provider === 'unknown') {
-    warnings.push('Afterword could not recognize this file. It reads ChatGPT and Claude export zips, conversations.json, and JSONL with role and content fields');
+    warnings.push('Umpteenth could not recognize this file. It reads ChatGPT and Claude export zips, conversations.json, and JSONL with role and content fields');
   }
   const result: ParseResult = {
     provider,

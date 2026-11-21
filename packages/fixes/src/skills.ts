@@ -4,8 +4,8 @@
  *   name: 1–64 chars, a–z, 0–9 and single hyphens, not starting or ending with a hyphen, equal to the folder name
  *   description: 1–1024 chars, what the skill does and when to use it
  */
-import { contentWords, jaccard, scannable, STOPWORDS, type Hit } from '@afterword/detect';
-import type { NormalizedConversation } from '@afterword/parsers';
+import { contentWords, jaccard, scannable, STOPWORDS, type Hit } from '@umpteenth/detect';
+import type { NormalizedConversation } from '@umpteenth/parsers';
 import { zipSync, strToU8 } from 'fflate';
 import { parse as parseYaml, stringify as stringifyYaml } from 'yaml';
 import { confidenceOf, fmt, type Evidence } from './types';
@@ -193,7 +193,7 @@ export function draftSkills(conversations: NormalizedConversation[], hits: Hit[]
     if (dates[0]) evidence.first = dates[0];
     if (dates.length) evidence.last = dates.at(-1)!;
 
-    const frontMatter = stringifyYaml({ name, description, metadata: { 'generated-by': 'afterword', based_on: `${g.convs.length} conversations` } }, { lineWidth: 0 }).trim();
+    const frontMatter = stringifyYaml({ name, description, metadata: { 'generated-by': 'umpteenth', based_on: `${g.convs.length} conversations` } }, { lineWidth: 0 }).trim();
     const markdown = [
       '---',
       frontMatter,

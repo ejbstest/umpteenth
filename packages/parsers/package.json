@@ -1,5 +1,5 @@
 {
-  "name": "@afterword/parsers",
+  "name": "@umpteenth/parsers",
   "version": "0.1.0",
   "description": "Read AI assistant history exports into typed, normalized conversations. Runs in the browser and in Node, with no network access.",
   "license": "MIT",
@@ -19,6 +19,6 @@
     "fflate": "^0.8.3"
   },
   "devDependencies": {
-    "@afterword/fixtures": "workspace:*"
+    "@umpteenth/fixtures": "workspace:*"
   }
 }

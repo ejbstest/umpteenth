@@ -1,6 +1,6 @@
-import { analyzeConversations, type AuditReport } from '@afterword/analyze';
-import { buildSeededExport } from '@afterword/fixtures';
-import { mergeResults, parseExport, type NormalizedConversation, type NormalizedMessage } from '@afterword/parsers';
+import { analyzeConversations, type AuditReport } from '@umpteenth/analyze';
+import { buildSeededExport } from '@umpteenth/fixtures';
+import { mergeResults, parseExport, type NormalizedConversation, type NormalizedMessage } from '@umpteenth/parsers';
 import { strFromU8, unzipSync } from 'fflate';
 import { beforeAll, describe, expect, it } from 'vitest';
 import {

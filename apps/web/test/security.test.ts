@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { migrateLocalStorage, RENAMED_LOCAL_KEYS, SHARE_URL_RENAME } from '../src/storage/migrate';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { allowedConnect, boot, HOSTS, KEYS_KEY, metaPolicy, metaTemplate, needsReload, NO_INPUT, readInput, SECURITY_HEADERS, serviceWorker, SETTINGS_KEY, type PolicyInput } from '../src/security/policy';
 
@@ -38,23 +39,25 @@ describe('what the policy allows', () => {
 
 describe('the boot script', () => {
   afterEach(() => vi.unstubAllGlobals());
-  it('writes the meta policy from saved settings before the app loads', () => {
+  it('writes the meta policy from saved settings before the app loads, moving keys saved under the old name first', () => {
+    // Saved by the previous version, under the product's old name.
     const store = new Map([
-      [SETTINGS_KEY, settings({ semantic: { enabled: false }, llm: { enabled: true, provider: 'anthropic' } })],
-      [KEYS_KEY, '["anthropic"]'],
+      [RENAMED_LOCAL_KEYS[0]![0], settings({ semantic: { enabled: false }, llm: { enabled: true, provider: 'anthropic' } })],
+      [RENAMED_LOCAL_KEYS[1]![0], '["anthropic"]'],
     ]);
     const appended: { httpEquiv: string; content: string }[] = [];
-    vi.stubGlobal('localStorage', { getItem: (k: string) => store.get(k) ?? null });
+    vi.stubGlobal('localStorage', { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, v), removeItem: (k: string) => void store.delete(k) });
     vi.stubGlobal('document', { createElement: () => ({ httpEquiv: '', content: '' }), head: { appendChild: (m: { httpEquiv: string; content: string }) => appended.push(m) } });
     vi.stubGlobal('window', {});
     // Run it the way the build does: from its source text.
-    const run = new Function('cfg', 'allowed', 'read', `(${boot.toString()})(cfg, allowed, read)`);
-    run({ settingsKey: SETTINGS_KEY, keysKey: KEYS_KEY, hosts: HOSTS, template: metaTemplate() }, allowedConnect, readInput);
+    const run = new Function('cfg', 'allowed', 'read', 'migrate', `(${boot.toString()})(cfg, allowed, read, migrate)`);
+    run({ settingsKey: SETTINGS_KEY, keysKey: KEYS_KEY, hosts: HOSTS, template: metaTemplate(), renames: RENAMED_LOCAL_KEYS, shareUrl: SHARE_URL_RENAME }, allowedConnect, readInput, new Function(`return (${migrateLocalStorage.toString()})`)());
     expect(appended).toHaveLength(1);
     expect(appended[0]!.httpEquiv).toBe('Content-Security-Policy');
     expect(appended[0]!.content).toBe(metaPolicy({ ...NO_INPUT, keys: ['anthropic'] }));
     expect(appended[0]!.content).toContain("connect-src 'self' data: blob: https://api.anthropic.com;");
     expect(appended[0]!.content).not.toContain('frame-ancestors');
+    expect([...store.keys()].sort()).toEqual([KEYS_KEY, SETTINGS_KEY].sort());
   });
 });
 
@@ -65,7 +68,7 @@ describe('the service worker', () => {
     const handlers = new Map<string, (e: unknown) => void>();
     const store = new Map<string, Response>();
     const cache = { addAll: vi.fn(async () => undefined), put: async (k: string | Request, r: Response) => void store.set(typeof k === 'string' ? k : k.url, r), match: async (k: string) => store.get(k)?.clone() };
-    vi.stubGlobal('self', { addEventListener: (t: string, f: (e: unknown) => void) => handlers.set(t, f), skipWaiting: async () => undefined, clients: { claim: async () => undefined }, location: { origin: 'https://afterword.test' } });
+    vi.stubGlobal('self', { addEventListener: (t: string, f: (e: unknown) => void) => handlers.set(t, f), skipWaiting: async () => undefined, clients: { claim: async () => undefined }, location: { origin: 'https://umpteenth.test' } });
     vi.stubGlobal('caches', { open: async () => cache, keys: async () => [], match: async () => undefined, delete: async () => true });
     const network = vi.fn(async () => new Response('net'));
     vi.stubGlobal('fetch', network);

@@ -20,7 +20,7 @@ test('focus is visible and the tab order starts at the skip link', async ({ page
   await page.keyboard.press('Tab');
   await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused();
   await page.keyboard.press('Tab');
-  const logo = page.getByRole('link', { name: 'Afterword' });
+  const logo = page.getByRole('link', { name: 'Umpteenth' });
   await expect(logo).toBeFocused();
   const outline = await logo.evaluate((el) => getComputedStyle(el).outlineWidth);
   expect(outline).toBe('3px');
@@ -29,7 +29,7 @@ test('focus is visible and the tab order starts at the skip link', async ({ page
 test('the polish preview is a labeled dialog that returns focus', async ({ page }) => {
   await open(page, '/settings');
   await page.getByLabel('Polish wording with an AI provider').check();
-  await page.getByRole('link', { name: 'Afterword' }).click();
+  await page.getByRole('link', { name: 'Umpteenth' }).click();
   await open(page, '/report?demo');
   const polish = page.getByRole('button', { name: 'Polish wording' });
   await polish.click();

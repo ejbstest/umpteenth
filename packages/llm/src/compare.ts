@@ -1,4 +1,4 @@
-import type { RedactOptions } from '@afterword/parsers';
+import type { RedactOptions } from '@umpteenth/parsers';
 import type { SendOptions } from './polish';
 import { assertConfirmed, newId, redactCounting } from './preview';
 import { anthropicChat } from './providers/anthropic';

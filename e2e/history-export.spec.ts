@@ -27,7 +27,7 @@ test('the report downloads as Markdown, as a self-contained web page, and the fi
   const heading = (await page.getByRole('heading', { level: 1 }).textContent())!;
 
   const md = await downloadText(page, 'Download report as Markdown');
-  expect(md.file).toMatch(/^afterword-report-\d{4}-\d{2}-\d{2}\.md$/);
+  expect(md.file).toMatch(/^umpteenth-report-\d{4}-\d{2}-\d{2}\.md$/);
   expect(md.text.split('\n')[0]).toBe(`# ${heading}`);
   expect(md.text).toContain('## What keeps happening');
 
@@ -54,7 +54,7 @@ test('the report downloads as Markdown, as a self-contained web page, and the fi
   await offline.close();
 
   const zip = await downloadText(page, 'Download all fixes as a zip');
-  expect(zip.file).toBe('afterword-fixes.zip');
+  expect(zip.file).toBe('umpteenth-fixes.zip');
   const files = unzipSync(new Uint8Array(zip.bytes));
   expect(Object.keys(files)).toEqual(expect.arrayContaining(['instructions-chatgpt.md', 'CLAUDE.md', 'AGENTS.md', 'memory.md']));
   for (const [name, data] of Object.entries(files)) if (name.startsWith('skills/')) expect(name).toMatch(/^skills\/[a-z0-9-]+\/SKILL\.md$/), expect(strFromU8(data)).toMatch(/^---\nname: /);
@@ -84,7 +84,7 @@ test('two audits are saved, compared, and removed by delete-all', async ({ page 
   await page.getByRole('button', { name: 'Delete all data' }).click();
   await page.getByRole('button', { name: 'Delete everything' }).click();
   await expect(page).toHaveURL(/\/$/);
-  expect(await page.evaluate(async () => (await indexedDB.databases()).map((d) => d.name).filter((n) => n?.startsWith('afterword')))).toEqual([]);
+  expect(await page.evaluate(async () => (await indexedDB.databases()).map((d) => d.name).filter((n) => n?.startsWith('umpteenth')))).toEqual([]);
   await page.goto('/compare');
   await expect(page.getByRole('link', { name: 'Start an audit' })).toBeVisible();
 });

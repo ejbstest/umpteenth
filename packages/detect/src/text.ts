@@ -1,4 +1,4 @@
-import type { NormalizedMessage } from '@afterword/parsers';
+import type { NormalizedMessage } from '@umpteenth/parsers';
 
 /** Characters scanned at the start and end of long messages. Instructions sit there; the middle is usually pasted material. */
 const HEAD = 700;

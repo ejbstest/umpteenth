@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { buildSeededExport } from '@afterword/fixtures';
+import { buildSeededExport } from '@umpteenth/fixtures';
 import { expect, type Page } from '@playwright/test';
 import { strToU8, zipSync } from 'fflate';
 

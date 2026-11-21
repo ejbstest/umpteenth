@@ -1,5 +1,5 @@
-import { corePack, type FrictionTypeDef, type RulePack } from '@afterword/detect';
-import { createParserApi, type FileProgress, type ParseFile, type ParseSummary, type RedactOptions, type RedactionReport, type WorkerParseOptions } from '@afterword/parsers';
+import { corePack, type FrictionTypeDef, type RulePack } from '@umpteenth/detect';
+import { createParserApi, type FileProgress, type ParseFile, type ParseSummary, type RedactOptions, type RedactionReport, type WorkerParseOptions } from '@umpteenth/parsers';
 import { analyzeConversations, type AnalyzeOptions } from './report';
 import type { AuditReport } from './types';
 import type { EmbeddingCache } from './semantic/cache';
@@ -108,7 +108,7 @@ export function createAuditApi() {
     },
 
     /** All parsed conversations. For use inside the worker only: over Comlink this would copy them all. */
-    conversations(): Promise<import('@afterword/parsers').NormalizedConversation[]> {
+    conversations(): Promise<import('@umpteenth/parsers').NormalizedConversation[]> {
       return all();
     },
 

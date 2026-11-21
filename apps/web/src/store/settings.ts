@@ -1,5 +1,5 @@
-import type { EmbeddingModelId } from '@afterword/analyze/semantic';
-import type { ProviderId } from '@afterword/llm';
+import type { EmbeddingModelId } from '@umpteenth/analyze/semantic';
+import type { ProviderId } from '@umpteenth/llm';
 import { create } from 'zustand';
 
 export interface Settings {
@@ -23,10 +23,10 @@ export const DEFAULTS: Settings = {
   llm: { enabled: false, provider: 'anthropic', model: 'claude-opus-5-5', localModel: 'Qwen2.5-3B-Instruct-q4f16_1-MLC' },
   offline: false,
   chatgptPlan: 'free',
-  shareUrl: '[afterword URL]',
+  shareUrl: 'umpteenth.app',
 };
 
-const KEY = 'afterword.settings.v1';
+const KEY = 'umpteenth.settings.v1';
 
 function load(): Settings {
   try {

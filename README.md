@@ -1,18 +1,18 @@
-# Afterword
+# Umpteenth
 
 **Drop in your AI chat history, see where you keep correcting the AI, and get the instructions that stop it. Nothing leaves your browser.**
 
-![Dropping a ChatGPT export into Afterword: the Signature draws in, the voice pattern opens, and the rules are copied.](docs/demo.gif)
+![Dropping a ChatGPT export into Umpteenth: the Signature draws in, the voice pattern opens, and the rules are copied.](docs/demo.gif)
 
 ## Why it exists
 
 People who use AI every day repeat themselves. They re-explain their voice, ask for something shorter, rebuild project context in a new chat, and strip out the same tells, week after week. The chat apps don't notice, and the fix (a few lines of custom instructions) is easy to write once you can see the pattern.
 
-Afterword reads the export you can already download from ChatGPT, Claude and other tools, counts those corrections, and writes the fixes from your own evidence. The first audit it ran, of its author's year, found 195 voice re-explanations, 101 "make it shorter" follow-ups and 95 rebuilt contexts.
+Umpteenth reads the export you can already download from ChatGPT, Claude and other tools, counts those corrections, and writes the fixes from your own evidence. The first audit it ran, of its author's year, found 195 voice re-explanations, 101 "make it shorter" follow-ups and 95 rebuilt contexts.
 
 ## Privacy proof
 
-Afterword has no server and no account. Your export is read by code running in your tab.
+Umpteenth has no server and no account. Your export is read by code running in your tab.
 
 - **The audit runs with the network off.** An end-to-end test (`e2e/prod/airgap.spec.ts`) loads the app, cuts the network, reloads from the service worker and runs a full audit, from file to report, fixes, downloads and share card, failing if a single request leaves the machine.
 - **A Content-Security-Policy limits every request.** The site may contact only itself. Model hosts are allowed only after you turn on semantic analysis, and a provider's API only once you save your own key for it. Offline mode blocks every other site, at once. Details are in [`apps/web/src/security/policy.ts`](apps/web/src/security/policy.ts).
@@ -79,7 +79,7 @@ The stack: TypeScript, React 19, Vite, Tailwind CSS v4, Zustand, Comlink workers
 ```bash
 corepack enable
 pnpm install
-pnpm --filter @afterword/web dev   # http://localhost:5180, ?demo loads a sample report
+pnpm --filter @umpteenth/web dev   # http://localhost:5180, ?demo loads a sample report
 pnpm test                          # unit tests, network blocked
 pnpm test:browser                  # worker and model tests in Chromium
 pnpm test:e2e                      # Playwright: flows, accessibility, visuals, production build
@@ -98,7 +98,7 @@ Real exports go in `private/`, which git ignores. Every fixture is synthetic.
 
 ## Roadmap
 
-- An opt-in "Afterword index": compare your counts with other people's, from aggregate counts only.
+- An opt-in "Umpteenth index": compare your counts with other people's, from aggregate counts only.
 - A desktop app (Tauri) that watches a folder and re-audits when a new export lands.
 - A monthly "drop in your new export" check, comparing with your last audit.
 - More rule packs, including other languages.

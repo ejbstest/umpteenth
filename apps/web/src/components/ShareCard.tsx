@@ -1,4 +1,4 @@
-import type { AuditReport, FrictionSummary } from '@afterword/analyze';
+import type { AuditReport, FrictionSummary } from '@umpteenth/analyze';
 import { forwardRef, useMemo } from 'react';
 import { monthShort, num, range } from '../lib/format';
 import { GlyphAt } from '../lib/glyphs';
@@ -54,7 +54,7 @@ interface Props {
   size: CardSize;
   theme: CardTheme;
   headline: HeadlineChoice;
-  /** Printed in the footer. Defaults to the placeholder "[afterword URL]". */
+  /** Printed in the footer. Defaults to "umpteenth.app". */
   url: string;
   /** Re-layout once fonts have loaded. */
   fontsReady?: boolean;
@@ -105,7 +105,7 @@ export const ShareCard = forwardRef<SVGSVGElement, Props>(function ShareCard({ r
       const side = 88;
       const inner = W - side * 2;
       const footF: Font = { family: 'sans', size: 24 };
-      const foot = wrap('Made with Afterword. My chats never left my browser.', footF, 30 * ch(footF));
+      const foot = wrap('Made with Umpteenth. My chats never left my browser.', footF, 30 * ch(footF));
       const footerH = 2 + 40 + foot.length * 24 * 1.4;
       const place = (sigBox: number) => {
         const tx: Txt[] = [];
@@ -119,7 +119,7 @@ export const ShareCard = forwardRef<SVGSVGElement, Props>(function ShareCard({ r
         const asc = Math.max(lm.ascent, rm.ascent);
         const headerBase = 88 + asc;
         const headerBottom = 88 + asc + Math.max(lm.descent, rm.descent);
-        tx.push({ x: side, y: headerBase, text: 'Afterword', f: logoF, fill: th.text }, { x: W - side, y: headerBase, text: rangeText, f: rangeF, fill: th.secondary, anchor: 'end' });
+        tx.push({ x: side, y: headerBase, text: 'Umpteenth', f: logoF, fill: th.text }, { x: W - side, y: headerBase, text: rangeText, f: rangeF, fill: th.secondary, anchor: 'end' });
         const h1F: Font = { family: 'display', size: 92, tracking: -0.025 };
         const lines = wrap(title, h1F, 16 * ch(h1F));
         const h1 = lineBoxes(lines.length, headerBottom + 96, h1F, 1.02);
@@ -174,7 +174,7 @@ export const ShareCard = forwardRef<SVGSVGElement, Props>(function ShareCard({ r
       const rangeF: Font = { family: 'sans', size: 20 };
       const asc = Math.max(metrics(logoF).ascent, metrics(rangeF).ascent);
       const headerBase = 56 + asc;
-      texts.push({ x: side, y: headerBase, text: 'Afterword', f: logoF, fill: th.text }, { x: W - side, y: headerBase, text: rangeText, f: rangeF, fill: th.secondary, anchor: 'end' });
+      texts.push({ x: side, y: headerBase, text: 'Umpteenth', f: logoF, fill: th.text }, { x: W - side, y: headerBase, text: rangeText, f: rangeF, fill: th.secondary, anchor: 'end' });
       const h1F: Font = { family: 'display', size: 54, tracking: -0.02 };
       const lines = wrap(title, h1F, 500).slice(0, 4);
       const h1 = lineBoxes(lines.length, 128, h1F, 1.04);
@@ -199,7 +199,7 @@ export const ShareCard = forwardRef<SVGSVGElement, Props>(function ShareCard({ r
       rules.push({ x1: side, x2: W - side, y: 538 });
       const footF: Font = { family: 'sans', size: 18 };
       const fb = lineBoxes(1, 556, footF, 1.4);
-      texts.push({ x: side, y: fb.baselines[0]!, text: 'Made with Afterword. My chats never left my browser.', f: footF, fill: th.label }, { x: W - side, y: fb.baselines[0]!, text: url, f: footF, fill: th.secondary, anchor: 'end' });
+      texts.push({ x: side, y: fb.baselines[0]!, text: 'Made with Umpteenth. My chats never left my browser.', f: footF, fill: th.label }, { x: W - side, y: fb.baselines[0]!, text: url, f: footF, fill: th.secondary, anchor: 'end' });
     }
     return { texts, rules, glyphs, sig, months };
     // fontsReady re-runs the layout after the web fonts load.
@@ -209,7 +209,7 @@ export const ShareCard = forwardRef<SVGSVGElement, Props>(function ShareCard({ r
   const desc = `${title} ${types.map((t) => `${num(t.count)} ${t.shareLabel ?? t.label}`).join('; ')}. ${rangeText}.`;
   return (
     <svg ref={ref} xmlns="http://www.w3.org/2000/svg" width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="card-title card-desc" className="block h-auto w-full">
-      <title id="card-title">Afterword share card</title>
+      <title id="card-title">Umpteenth share card</title>
       <desc id="card-desc">{desc}</desc>
       <rect width={W} height={H} fill={th.bg} />
       {layout.texts.map((t, i) => (

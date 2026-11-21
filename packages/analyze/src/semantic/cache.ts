@@ -30,7 +30,7 @@ const STORE = 'vectors';
 export class IdbEmbeddingCache implements EmbeddingCache {
   private constructor(private readonly db: IDBPDatabase) {}
 
-  static async open(name = 'afterword-embeddings'): Promise<IdbEmbeddingCache> {
+  static async open(name = 'umpteenth-embeddings'): Promise<IdbEmbeddingCache> {
     const db: IDBPDatabase = await openDB(name, 1, {
       upgrade(d) {
         if (!d.objectStoreNames.contains(STORE)) d.createObjectStore(STORE);

@@ -1,5 +1,5 @@
 /**
- * What Afterword may contact, in one place. Three layers use it:
+ * What Umpteenth may contact, in one place. Three layers use it:
  *
  * 1. The HTTP Content-Security-Policy (netlify.toml, and the preview server): the outer limit,
  *    every host any part of the app could ever need. It also governs the audit worker.
@@ -41,9 +41,9 @@ export const HOSTS: HostConfig = {
   },
 };
 
-export const SETTINGS_KEY = 'afterword.settings.v1';
+export const SETTINGS_KEY = 'umpteenth.settings.v1';
 /** Providers with a saved key (names only; the keys themselves are encrypted in IndexedDB). */
-export const KEYS_KEY = 'afterword.keys.v1';
+export const KEYS_KEY = 'umpteenth.keys.v1';
 
 export const NO_INPUT: PolicyInput = { offline: false, semantic: false, localModel: false, keys: [] };
 
@@ -136,11 +136,21 @@ export interface BootConfig {
   keysKey: string;
   hosts: HostConfig;
   template: string;
+  /** Local keys renamed with the product, moved before the settings are read. */
+  renames: [string, string][];
+  shareUrl: [string, string];
 }
 
+type Migrate = (store: Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>, renames: [string, string][], shareUrl: [string, string]) => number;
+
 /** Writes the meta policy before the app loads, and records what it allowed. */
-export function boot(cfg: BootConfig, allowed: typeof allowedConnect, read: typeof readInput): void {
+export function boot(cfg: BootConfig, allowed: typeof allowedConnect, read: typeof readInput, migrate?: Migrate): void {
   let input: PolicyInput;
+  try {
+    migrate?.(localStorage, cfg.renames, cfg.shareUrl);
+  } catch {
+    /* storage blocked */
+  }
   try {
     input = read(localStorage.getItem(cfg.settingsKey), localStorage.getItem(cfg.keysKey));
   } catch {
@@ -150,7 +160,7 @@ export function boot(cfg: BootConfig, allowed: typeof allowedConnect, read: type
   meta.httpEquiv = 'Content-Security-Policy';
   meta.content = cfg.template.replace('__HOSTS__', allowed(input, cfg.hosts).join(' ')).replace(/ +;/g, ';');
   document.head.appendChild(meta);
-  (window as unknown as { __afterwordPolicy: PolicyInput }).__afterwordPolicy = input;
+  (window as unknown as { __umpteenthPolicy: PolicyInput }).__umpteenthPolicy = input;
 }
 
 // ---------------------------------------------------------------- runs as /sw.js
@@ -176,8 +186,8 @@ interface SwScope {
 
 export function serviceWorker(cfg: ServiceWorkerConfig, allowed: typeof allowedConnect): void {
   const sw = self as unknown as SwScope;
-  const CACHE = `afterword-app-${cfg.version}`;
-  const POLICY = 'afterword-policy';
+  const CACHE = `umpteenth-app-${cfg.version}`;
+  const POLICY = 'umpteenth-policy';
   let input: PolicyInput | undefined;
   const off: PolicyInput = { offline: false, semantic: false, localModel: false, keys: [] };
 
@@ -209,7 +219,7 @@ export function serviceWorker(cfg: ServiceWorkerConfig, allowed: typeof allowedC
   sw.addEventListener('activate', (e) => {
     e.waitUntil(
       (async () => {
-        for (const k of await caches.keys()) if (k.startsWith('afterword-app-') && k !== CACHE) await caches.delete(k);
+        for (const k of await caches.keys()) if (k.startsWith('umpteenth-app-') && k !== CACHE) await caches.delete(k);
         await sw.clients.claim();
       })(),
     );

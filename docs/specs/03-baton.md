@@ -86,7 +86,7 @@
 
 - **[P1]** A GitHub Action: run `baton check` on PRs, and comment when the handoff is stale or the next action wasn't updated.
 - **[P2]** Mastra adapter: load and save a baton as agent working memory. Claude Code hook: write the baton on session end.
-- **[P2]** Afterword exports a pre-filled baton. Prep Pack reads `people[]`.
+- **[P2]** Umpteenth exports a pre-filled baton. Prep Pack reads `people[]`.
 
 ### 7. Teams (paid)
 

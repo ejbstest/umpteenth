@@ -1,5 +1,5 @@
-import type { FixLine } from '@afterword/fixes';
-import { redactText, type RedactOptions } from '@afterword/parsers';
+import type { FixLine } from '@umpteenth/fixes';
+import { redactText, type RedactOptions } from '@umpteenth/parsers';
 import { PROVIDERS, type Confirmation, type PolishLine, type ProviderId, type SendPreview } from './types';
 
 export const MAX_RULE_CHARS = 300;

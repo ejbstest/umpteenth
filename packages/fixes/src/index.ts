@@ -1,5 +1,5 @@
-import type { AuditReport } from '@afterword/analyze';
-import type { NormalizedConversation } from '@afterword/parsers';
+import type { AuditReport } from '@umpteenth/analyze';
+import type { NormalizedConversation } from '@umpteenth/parsers';
 import { strToU8, zipSync } from 'fflate';
 import { agentRules, renderAgentsMd, renderClaudeMd, type AgentRules } from './agents';
 import { batonTemplate, handoffPrompt, renderBaton, type Baton } from './baton';

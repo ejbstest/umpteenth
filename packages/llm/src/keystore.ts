@@ -81,7 +81,7 @@ export class MemoryKeyStorage implements KeyStorage {
 
 export class IdbKeyStorage implements KeyStorage {
   private constructor(private readonly db: IDBPDatabase) {}
-  static async open(name = 'afterword-keys'): Promise<IdbKeyStorage> {
+  static async open(name = 'umpteenth-keys'): Promise<IdbKeyStorage> {
     const db: IDBPDatabase = await openDB(name, 1, {
       upgrade(d) {
         if (!d.objectStoreNames.contains('keys')) d.createObjectStore('keys', { keyPath: 'provider' });

@@ -1,3 +1,4 @@
+import './storage/early';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createBrowserRouter, RouterProvider } from 'react-router';
@@ -9,6 +10,7 @@ import { NotFound } from './screens/NotFound';
 import { Report } from './screens/Report';
 import { useAudit } from './store/audit';
 import { startSecurity } from './security/runtime';
+import { migrateStorage } from './storage/migrate';
 import './styles/app.css';
 
 // ?demo loads the sample report (synthetic data). ?demo=reference hides the sample notice, for the
@@ -42,6 +44,9 @@ const router = createBrowserRouter([
     ],
   },
 ]);
+
+// Saved audits, keys and cached embeddings move to their new database names before anything opens them.
+await migrateStorage();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

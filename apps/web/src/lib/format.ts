@@ -1,4 +1,4 @@
-import { providerLabel } from '@afterword/parsers';
+import { providerLabel } from '@umpteenth/parsers';
 
 const NUMBER = new Intl.NumberFormat('en-US');
 export const num = (n: number) => NUMBER.format(n);

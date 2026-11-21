@@ -1,4 +1,4 @@
-import type { AuditReport } from '@afterword/analyze';
+import type { AuditReport } from '@umpteenth/analyze';
 import { monthShort, num } from './format';
 
 const DAYS = ['Mondays', 'Tuesdays', 'Wednesdays', 'Thursdays', 'Fridays', 'Saturdays', 'Sundays'];

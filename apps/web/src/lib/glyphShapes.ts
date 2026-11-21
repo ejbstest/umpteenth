@@ -1,4 +1,4 @@
-import type { Glyph as GlyphName } from '@afterword/detect';
+import type { Glyph as GlyphName } from '@umpteenth/detect';
 
 /**
  * Each friction type has a glyph as well as a color, so color is never the only cue. Shapes follow

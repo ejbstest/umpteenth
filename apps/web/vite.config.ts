@@ -5,6 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, type Plugin } from 'vite';
+import { migrateLocalStorage, RENAMED_LOCAL_KEYS, SHARE_URL_RENAME } from './src/storage/migrate';
 import { allowedConnect, boot, HOSTS, KEYS_KEY, metaTemplate, readInput, SECURITY_HEADERS, serviceWorker, SETTINGS_KEY } from './src/security/policy';
 
 /**
@@ -18,7 +19,7 @@ function ortFiles(): Plugin {
   const files = ['ort-wasm-simd-threaded.asyncify.mjs', 'ort-wasm-simd-threaded.asyncify.wasm'];
   const type = (f: string) => (f.endsWith('.wasm') ? 'application/wasm' : 'text/javascript');
   return {
-    name: 'afterword-ort-files',
+    name: 'umpteenth-ort-files',
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
         const f = files.find((x) => req.url === `/ort/${x}`);
@@ -43,7 +44,7 @@ function ortFiles(): Plugin {
 function security(): Plugin {
   let outDir = 'dist';
   return {
-    name: 'afterword-security',
+    name: 'umpteenth-security',
     apply: 'build',
     configResolved(c) {
       outDir = c.build.outDir.startsWith('/') ? c.build.outDir : join(c.root, c.build.outDir);
@@ -55,8 +56,8 @@ function security(): Plugin {
       for (const name of Object.keys(bundle)) if (/^assets\/ort-wasm.*\.wasm$/.test(name)) delete bundle[name];
     },
     writeBundle(_o, bundle) {
-      const bootCfg = { settingsKey: SETTINGS_KEY, keysKey: KEYS_KEY, hosts: HOSTS, template: metaTemplate() };
-      writeFileSync(join(outDir, 'boot.js'), `(${boot.toString()})(${JSON.stringify(bootCfg)}, ${allowedConnect.toString()}, ${readInput.toString()});\n`);
+      const bootCfg = { settingsKey: SETTINGS_KEY, keysKey: KEYS_KEY, hosts: HOSTS, template: metaTemplate(), renames: RENAMED_LOCAL_KEYS, shareUrl: SHARE_URL_RENAME };
+      writeFileSync(join(outDir, 'boot.js'), `(${boot.toString()})(${JSON.stringify(bootCfg)}, ${allowedConnect.toString()}, ${readInput.toString()}, ${migrateLocalStorage.toString()});\n`);
       // Everything an audit needs offline. The local-model library and the model runtime are large
       // and only used once you turn them on; they are kept when first used instead.
       const precache = ['/', '/index.html', '/favicon.svg', ...Object.keys(bundle).filter((f) => !f.endsWith('.map') && !f.endsWith('.html') && f.startsWith('assets/') && (bundle[f]!.type === 'asset' ? (bundle[f] as { source: string | Uint8Array }).source.length : (bundle[f] as { code: string }).code.length) < 2_000_000).map((f) => `/${f}`)].sort();

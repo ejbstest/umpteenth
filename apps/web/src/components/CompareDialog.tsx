@@ -1,5 +1,5 @@
-import type { PastPrompt } from '@afterword/fixes';
-import { buildComparePreview, confirmSend, IdbKeyStorage, LOCAL_MODELS, PROVIDERS, sendCompare, unlockKey, type CompareResult } from '@afterword/llm';
+import type { PastPrompt } from '@umpteenth/fixes';
+import { buildComparePreview, confirmSend, IdbKeyStorage, LOCAL_MODELS, PROVIDERS, sendCompare, unlockKey, type CompareResult } from '@umpteenth/llm';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { bytes, num, when } from '../lib/format';
 import { btn, cx, sectionTitle } from '../lib/ui';

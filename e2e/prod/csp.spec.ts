@@ -63,7 +63,7 @@ test('a provider is allowed only once its key is saved, and offline mode blocks 
   await page.getByRole('button', { name: 'Save key' }).click();
   await expect(page.getByText('A key ending in 1234 is saved.')).toBeVisible();
   // Saving the key can't loosen the policy this page loaded with, so the app offers a reload.
-  await expect(page.getByText(/To allow api\.anthropic\.com, Afterword reloads this page/)).toBeVisible();
+  await expect(page.getByText(/To allow api\.anthropic\.com, Umpteenth reloads this page/)).toBeVisible();
   expect(await tryFetch(page, 'https://api.anthropic.com/v1/messages')).toBe('blocked');
   await page.getByRole('button', { name: 'Reload now' }).click();
   await page.locator('main').waitFor();

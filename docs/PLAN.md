@@ -1,4 +1,4 @@
-# Afterword build plan
+# Umpteenth build plan
 
 Written 2026-11-21. The build prompt wins over the specs where they conflict. Decisions and their reasons are in [DECISIONS.md](DECISIONS.md).
 
@@ -15,7 +15,7 @@ Each milestone ends with its acceptance tests green, a commit, and (from M4) rev
 | **M5. Share, history, comparison** | SVG to PNG export with embedded fonts, copy image, Markdown and single-file HTML report, fixes zip, saved audits, compare, delete all. | PNGs exactly 1080×1350 and 1200×630. PNG text matches the screen within a pixel-diff tolerance. Comparison math unit-tested. |
 | **M6. P2 client features** | Replay check (labeled heuristic), before and after with your own key, team aggregate export and merge. | The aggregate JSON contains no message text. A merge of three synthetic aggregates renders. |
 | **M7. Privacy, performance, release** | CSP that widens only on opt-in, service worker with offline mode, air-gapped Playwright run, performance budgets, README with demo GIF, social preview, DESIGN.md, Netlify config (no deploy). | Air-gapped audit passes end to end. FCP < 1.5 s, 50 MB rules-only analysis < 30 s, no main-thread task > 200 ms. |
-| **M8. Optional** (only if asked) | Afterword index backend and Tauri desktop: designs and flagged stubs only, no cloud resources. | — |
+| **M8. Optional** (only if asked) | Umpteenth index backend and Tauri desktop: designs and flagged stubs only, no cloud resources. | — |
 
 ## Status
 
@@ -129,4 +129,4 @@ Exact versions get pinned in the lockfile. `pnpm-workspace.yaml` sets `minimumRe
 
 ### Questions only you can answer
 
-- The final domain for the share card footer. It stays `[afterword URL]` until you set one.
+- None open. The domain is umpteenth.app (2026-11-21).

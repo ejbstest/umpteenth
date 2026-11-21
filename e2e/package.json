@@ -1,15 +1,15 @@
 {
-  "name": "@afterword/e2e",
+  "name": "@umpteenth/e2e",
   "version": "0.0.0",
   "private": true,
   "license": "MIT",
   "type": "module",
   "dependencies": {
-    "@afterword/fixes": "workspace:*",
-    "@afterword/llm": "workspace:*"
+    "@umpteenth/fixes": "workspace:*",
+    "@umpteenth/llm": "workspace:*"
   },
   "devDependencies": {
-    "@afterword/fixtures": "workspace:*",
+    "@umpteenth/fixtures": "workspace:*",
     "@axe-core/playwright": "^4.14.0",
     "@fontsource/atkinson-hyperlegible-next": "^5.3.0",
     "@fontsource/hedvig-letters-serif": "^5.3.1",

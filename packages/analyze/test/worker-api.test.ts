@@ -1,5 +1,5 @@
 import { strToU8, zipSync } from 'fflate';
-import { buildSeededExport } from '@afterword/fixtures';
+import { buildSeededExport } from '@umpteenth/fixtures';
 import { expect, it } from 'vitest';
 import { createAuditApi } from '../src';
 

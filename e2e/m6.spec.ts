@@ -3,7 +3,7 @@
  * message text and merge into a team report. Also the replay check (labeled as a heuristic) and
  * before and after, which sends nothing until you press Send on its preview.
  */
-import { buildSeededExport } from '@afterword/fixtures';
+import { buildSeededExport } from '@umpteenth/fixtures';
 import { expect, test, type Page, type Request } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { expectNoAxeViolations, open, seededZip, upload } from './helpers';
@@ -18,7 +18,7 @@ async function summaryFor(page: Page, seed: number, conversations: number): Prom
   await expect(page).toHaveURL(/\/report$/);
   await page.getByRole('link', { name: 'Team audit' }).click();
   const [d] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download my team summary' }).click()]);
-  expect(d.suggestedFilename()).toBe('afterword-team-summary.json');
+  expect(d.suggestedFilename()).toBe('umpteenth-team-summary.json');
   return { name: `person-${seed}.json`, buffer: readFileSync((await d.path())!) };
 }
 
@@ -65,7 +65,7 @@ test('three team summaries carry no message text and merge into a team report', 
 
 test('a file that is not a team summary is refused with a reason', async ({ page }) => {
   await open(page, '/team');
-  const bad = { format: 'afterword-team-aggregate', version: 1, types: [{ ngrams: [{ phrase: 'here is a whole private message', count: 3 }] }] };
+  const bad = { format: 'umpteenth-team-aggregate', version: 1, types: [{ ngrams: [{ phrase: 'here is a whole private message', count: 3 }] }] };
   await page.getByTestId('team-input').setInputFiles([
     { name: 'notes.json', mimeType: 'application/json', buffer: Buffer.from('not json') },
     { name: 'tampered.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(bad)) },

@@ -1,5 +1,5 @@
-import { contentWords, jaccard, scannable, type Hit } from '@afterword/detect';
-import type { NormalizedConversation } from '@afterword/parsers';
+import { contentWords, jaccard, scannable, type Hit } from '@umpteenth/detect';
+import type { NormalizedConversation } from '@umpteenth/parsers';
 import { confidenceOf, fmt, type Evidence, type FixLine } from './types';
 
 export interface MemoryCandidate extends FixLine {

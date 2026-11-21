@@ -8,7 +8,7 @@ export interface EmbeddingModelSpec {
   id: EmbeddingModelId;
   label: string;
   repo: string;
-  /** Dimensions Afterword keeps. EmbeddingGemma is truncated (Matryoshka) and renormalized. */
+  /** Dimensions Umpteenth keeps. EmbeddingGemma is truncated (Matryoshka) and renormalized. */
   dims: number;
   /** Weights per device. */
   dtype: { webgpu: string; wasm: string };
@@ -40,7 +40,7 @@ export const EMBEDDING_MODELS: Record<EmbeddingModelId, EmbeddingModelSpec> = {
     downloadBytes: { webgpu: 202_300_000, wasm: 221_300_000 },
     // The model card's clustering prompt ("task: clustering | query: ") collapses short messages:
     // unrelated one-line follow-ups scored 0.84–0.89 cosine with it and 0.23–0.56 without (measured
-    // 2026-11-21, q4 on WASM). Afterword embeds short follow-ups, so it uses no prompt.
+    // 2026-11-21, q4 on WASM). Umpteenth embeds short follow-ups, so it uses no prompt.
     prefix: '',
     loader: 'sentence-embedding',
     devices: ['webgpu', 'wasm'],

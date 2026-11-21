@@ -43,7 +43,7 @@ export function Share() {
   if (!report) return <NoAudit />;
   const url = shareUrl.trim() || DEFAULTS.shareUrl;
   const { width, height } = CARD_SIZES[size];
-  const fileName = `afterword-card-${width}x${height}.png`;
+  const fileName = `umpteenth-card-${width}x${height}.png`;
   const render = () => {
     if (!svg.current) throw new Error('The card is not on the page yet.');
     return cardPng(svg.current, width, height);
@@ -97,7 +97,7 @@ export function Share() {
               Web address printed on the card
             </label>
             <p id="share-url-hint" className="m-0 mt-1 text-small text-slate">
-              Leave it blank to print the placeholder [afterword URL].
+              Leave it blank to print umpteenth.app.
             </p>
             <input
               id="share-url"

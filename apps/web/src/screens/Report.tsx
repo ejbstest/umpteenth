@@ -1,5 +1,5 @@
-import type { AuditReport } from '@afterword/analyze';
-import { fixesZip, type Fixes } from '@afterword/fixes';
+import type { AuditReport } from '@umpteenth/analyze';
+import { fixesZip, type Fixes } from '@umpteenth/fixes';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { FixesPanel } from '../components/FixesPanel';
@@ -192,7 +192,7 @@ function KeepACopy({ report, fixes, ticks, sample }: { report: AuditReport; fixe
           type="button"
           className={btn.secondary}
           onClick={() => {
-            download('afterword-fixes.zip', fixesZip(fixes), 'application/zip');
+            download('umpteenth-fixes.zip', fixesZip(fixes), 'application/zip');
             toast('Fixes downloaded as a zip');
           }}
         >

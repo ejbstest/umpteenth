@@ -2,13 +2,13 @@
 
 **One line:** One typed, local-first toolkit that reads every major AI assistant's history export and turns it into clean conversations, searchable archives and redacted, shareable datasets.
 
-**Why it exists:** Afterword and Commonplace Brief both sit on it. Developers building anything on top of personal AI history need it too, and today every project re-writes the same brittle parsers.
+**Why it exists:** Umpteenth and Commonplace Brief both sit on it. Developers building anything on top of personal AI history need it too, and today every project re-writes the same brittle parsers.
 
 ## Phases
 
 | Tag | Meaning |
 |---|---|
-| P0 | Tonight: needed before Afterword ships |
+| P0 | Tonight: needed before Umpteenth ships |
 | P1 | First weekend |
 | P2 | Within a month |
 | P3 | When there's pull for it |
@@ -179,7 +179,7 @@ docs/formats/*.md         # one page per provider: fields used, known quirks, la
 
 ## Monetization
 
-None directly. It's the free base layer that drives adoption of Afterword and Commonplace. Its docs site and per-format pages (`docs/formats`) can rank in search for "how to read ChatGPT export".
+None directly. It's the free base layer that drives adoption of Umpteenth and Commonplace. Its docs site and per-format pages (`docs/formats`) can rank in search for "how to read ChatGPT export".
 
 ## Design (first-class, mandatory)
 

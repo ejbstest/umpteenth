@@ -1,5 +1,5 @@
 {
-  "name": "@afterword/llm",
+  "name": "@umpteenth/llm",
   "version": "0.1.0",
   "description": "Optional wording polish: a local model (WebLLM) or your own Anthropic, OpenAI or Gemini key. Off by default; every request is previewed first.",
   "license": "MIT",
@@ -13,8 +13,8 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@afterword/fixes": "workspace:*",
-    "@afterword/parsers": "workspace:*",
+    "@umpteenth/fixes": "workspace:*",
+    "@umpteenth/parsers": "workspace:*",
     "@anthropic-ai/sdk": "^1.8.0",
     "@mlc-ai/web-llm": "^0.2.88",
     "idb": "^8.0.4",

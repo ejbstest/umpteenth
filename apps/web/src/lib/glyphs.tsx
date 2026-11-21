@@ -1,4 +1,4 @@
-import type { Glyph as GlyphName } from '@afterword/detect';
+import type { Glyph as GlyphName } from '@umpteenth/detect';
 import { createElement } from 'react';
 import { paint, shapeOf } from './glyphShapes';
 

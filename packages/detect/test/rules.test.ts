@@ -1,4 +1,4 @@
-import type { NormalizedConversation, NormalizedMessage } from '@afterword/parsers';
+import type { NormalizedConversation, NormalizedMessage } from '@umpteenth/parsers';
 import { describe, expect, it } from 'vitest';
 import { compileRules, corePack, detectConversation, validateRulePack } from '../src';
 

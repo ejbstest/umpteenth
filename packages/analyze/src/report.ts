@@ -1,5 +1,5 @@
-import { compileRules, corePack, detectConversation, scannable, type CompileOptions, type CompiledRules, type Hit, type RulePack } from '@afterword/detect';
-import type { NormalizedConversation, NormalizedMessage } from '@afterword/parsers';
+import { compileRules, corePack, detectConversation, scannable, type CompileOptions, type CompiledRules, type Hit, type RulePack } from '@umpteenth/detect';
+import type { NormalizedConversation, NormalizedMessage } from '@umpteenth/parsers';
 import { monthRange, snippet, tokens, topPhrases } from './text';
 import { describeTrend } from './trend';
 import type { AuditReport, Example, FrictionSummary, TimelineTick } from './types';

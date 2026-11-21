@@ -206,19 +206,19 @@ importers:
 
   apps/web:
     dependencies:
-      '@afterword/analyze':
+      '@umpteenth/analyze':
         specifier: workspace:*
         version: link:../../packages/analyze
-      '@afterword/detect':
+      '@umpteenth/detect':
         specifier: workspace:*
         version: link:../../packages/detect
-      '@afterword/fixes':
+      '@umpteenth/fixes':
         specifier: workspace:*
         version: link:../../packages/fixes
-      '@afterword/llm':
+      '@umpteenth/llm':
         specifier: workspace:*
         version: link:../../packages/llm
-      '@afterword/parsers':
+      '@umpteenth/parsers':
         specifier: workspace:*
         version: link:../../packages/parsers
       '@fontsource/atkinson-hyperlegible-next':
@@ -249,7 +249,7 @@ importers:
         specifier: ^5.1.0
         version: 5.1.0(@types/react@19.3.0)(react@19.3.1)
     devDependencies:
-      '@afterword/fixtures':
+      '@umpteenth/fixtures':
         specifier: workspace:*
         version: link:../../fixtures
       '@tailwindcss/vite':
@@ -273,14 +273,14 @@ importers:
 
   e2e:
     dependencies:
-      '@afterword/fixes':
+      '@umpteenth/fixes':
         specifier: workspace:*
         version: link:../packages/fixes
-      '@afterword/llm':
+      '@umpteenth/llm':
         specifier: workspace:*
         version: link:../packages/llm
     devDependencies:
-      '@afterword/fixtures':
+      '@umpteenth/fixtures':
         specifier: workspace:*
         version: link:../fixtures
       '@axe-core/playwright':
@@ -318,10 +318,10 @@ importers:
 
   packages/analyze:
     dependencies:
-      '@afterword/detect':
+      '@umpteenth/detect':
         specifier: workspace:*
         version: link:../detect
-      '@afterword/parsers':
+      '@umpteenth/parsers':
         specifier: workspace:*
         version: link:../parsers
       '@huggingface/transformers':
@@ -334,7 +334,7 @@ importers:
         specifier: ^8.0.4
         version: 8.0.4
     devDependencies:
-      '@afterword/fixtures':
+      '@umpteenth/fixtures':
         specifier: workspace:*
         version: link:../../fixtures
       fflate:
@@ -343,23 +343,23 @@ importers:
 
   packages/detect:
     dependencies:
-      '@afterword/parsers':
+      '@umpteenth/parsers':
         specifier: workspace:*
         version: link:../parsers
     devDependencies:
-      '@afterword/fixtures':
+      '@umpteenth/fixtures':
         specifier: workspace:*
         version: link:../../fixtures
 
   packages/fixes:
     dependencies:
-      '@afterword/analyze':
+      '@umpteenth/analyze':
         specifier: workspace:*
         version: link:../analyze
-      '@afterword/detect':
+      '@umpteenth/detect':
         specifier: workspace:*
         version: link:../detect
-      '@afterword/parsers':
+      '@umpteenth/parsers':
         specifier: workspace:*
         version: link:../parsers
       fflate:
@@ -369,16 +369,16 @@ importers:
         specifier: ^2.9.1
         version: 2.9.1
     devDependencies:
-      '@afterword/fixtures':
+      '@umpteenth/fixtures':
         specifier: workspace:*
         version: link:../../fixtures
 
   packages/llm:
     dependencies:
-      '@afterword/fixes':
+      '@umpteenth/fixes':
         specifier: workspace:*
         version: link:../fixes
-      '@afterword/parsers':
+      '@umpteenth/parsers':
         specifier: workspace:*
         version: link:../parsers
       '@anthropic-ai/sdk':
@@ -403,7 +403,7 @@ importers:
         specifier: ^0.8.3
         version: 0.8.3
     devDependencies:
-      '@afterword/fixtures':
+      '@umpteenth/fixtures':
         specifier: workspace:*
         version: link:../../fixtures
 

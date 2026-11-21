@@ -8,7 +8,7 @@
  * synthetic export, so no real data is ever recorded. Frames are screenshots; each GIF frame holds
  * only the part of the screen that changed, so the file stays small.
  */
-import { buildSeededExport } from '@afterword/fixtures';
+import { buildSeededExport } from '@umpteenth/fixtures';
 import { chromium, type Page } from '@playwright/test';
 import { spawn, type ChildProcess } from 'node:child_process';
 import { strToU8, zipSync } from 'fflate';
@@ -34,7 +34,7 @@ async function reachable(): Promise<boolean> {
 
 async function serve(): Promise<ChildProcess | undefined> {
   if (await reachable()) return undefined;
-  const p = spawn('sh', ['-c', 'pnpm --filter @afterword/web build && pnpm --filter @afterword/web exec vite preview --port 5181 --strictPort'], { stdio: 'inherit' });
+  const p = spawn('sh', ['-c', 'pnpm --filter @umpteenth/web build && pnpm --filter @umpteenth/web exec vite preview --port 5181 --strictPort'], { stdio: 'inherit' });
   for (let i = 0; i < 240 && !(await reachable()); i++) await new Promise((r) => setTimeout(r, 500));
   if (!(await reachable())) throw new Error(`The app did not start at ${BASE}`);
   return p;

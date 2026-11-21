@@ -48,7 +48,7 @@ for (const size of SIZES) {
       await page.getByLabel(size.label).check();
       await page.getByLabel(theme === 'ink' ? 'Ink' : 'Mist', { exact: true }).check();
       const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download image' }).click()]);
-      expect(download.suggestedFilename()).toBe(`afterword-card-${size.width}x${size.height}.png`);
+      expect(download.suggestedFilename()).toBe(`umpteenth-card-${size.width}x${size.height}.png`);
       await expect(page.getByRole('status')).toContainText(`Card downloaded, ${size.width} × ${size.height}`);
       const file = await png(download);
       expect([file.width, file.height]).toEqual([size.width, size.height]);

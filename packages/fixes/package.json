@@ -1,7 +1,7 @@
 {
-  "name": "@afterword/fixes",
+  "name": "@umpteenth/fixes",
   "version": "0.1.0",
-  "description": "Turns an Afterword audit into instructions, CLAUDE.md and AGENTS.md rules, memory, skills, a voice guide and a handoff.",
+  "description": "Turns an Umpteenth audit into instructions, CLAUDE.md and AGENTS.md rules, memory, skills, a voice guide and a handoff.",
   "license": "MIT",
   "type": "module",
   "sideEffects": false,
@@ -13,13 +13,13 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@afterword/analyze": "workspace:*",
-    "@afterword/detect": "workspace:*",
-    "@afterword/parsers": "workspace:*",
+    "@umpteenth/analyze": "workspace:*",
+    "@umpteenth/detect": "workspace:*",
+    "@umpteenth/parsers": "workspace:*",
     "fflate": "^0.8.3",
     "yaml": "^2.9.1"
   },
   "devDependencies": {
-    "@afterword/fixtures": "workspace:*"
+    "@umpteenth/fixtures": "workspace:*"
   }
 }

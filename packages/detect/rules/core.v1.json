@@ -1,8 +1,8 @@
 {
   "$schema": "../rule-pack.schema.json",
-  "id": "afterword-core",
+  "id": "umpteenth-core",
   "version": "1.0.0",
-  "description": "Afterword's built-in friction types. Phrases match whole words, ignoring case and apostrophe style. Only your own messages are scanned.",
+  "description": "Umpteenth's built-in friction types. Phrases match whole words, ignoring case and apostrophe style. Only your own messages are scanned.",
   "types": [
     {
       "id": "voice",

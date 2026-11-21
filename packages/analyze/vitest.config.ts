@@ -12,8 +12,8 @@ export default defineConfig({
   optimizeDeps: { include: ['idb', 'comlink', 'fflate'], exclude: ['@huggingface/transformers'] },
   define: {
     __ORT_DIST__: JSON.stringify(`/@fs${ortDist}`),
-    // Set AFTERWORD_GEMMA=1 to also test EmbeddingGemma (a 200 MB download).
-    __RUN_GEMMA__: JSON.stringify(process.env.AFTERWORD_GEMMA === '1'),
+    // Set UMPTEENTH_GEMMA=1 to also test EmbeddingGemma (a 200 MB download).
+    __RUN_GEMMA__: JSON.stringify(process.env.UMPTEENTH_GEMMA === '1'),
   },
   test: {
     projects: [

@@ -3,9 +3,9 @@
  * fixes. Used for "See a sample report" and for the side-by-side comparison with the reference.
  * Everything here is synthetic.
  */
-import type { AuditReport, FrictionSummary, TimelineTick } from '@afterword/analyze';
-import { corePack, type Glyph } from '@afterword/detect';
-import { batonTemplate, buildInstructions, describeReplay, handoffPrompt, renderAgentsMd, renderClaudeMd, type FixLine, type Fixes, type MemoryCandidate, type PastPrompt, type SkillDraft } from '@afterword/fixes';
+import type { AuditReport, FrictionSummary, TimelineTick } from '@umpteenth/analyze';
+import { corePack, type Glyph } from '@umpteenth/detect';
+import { batonTemplate, buildInstructions, describeReplay, handoffPrompt, renderAgentsMd, renderClaudeMd, type FixLine, type Fixes, type MemoryCandidate, type PastPrompt, type SkillDraft } from '@umpteenth/fixes';
 
 const MONTHS = ['2026-02', '2026-03', '2026-04', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09', '2026-10', '2026-11'];
 const ev = (types: string[], requests: number, followUps: number, conversations: number) => ({ types, requests, followUps, conversations, refs: [] });

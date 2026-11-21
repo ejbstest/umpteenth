@@ -1,5 +1,5 @@
-import { EMBEDDING_MODELS, formatBytes, type EmbeddingModelId } from '@afterword/analyze/semantic';
-import { IdbKeyStorage, listModels, LOCAL_MODELS, PROVIDERS, saveKey, unlockKey, webgpuAvailable, type EncryptedKey, type ProviderId } from '@afterword/llm';
+import { EMBEDDING_MODELS, formatBytes, type EmbeddingModelId } from '@umpteenth/analyze/semantic';
+import { IdbKeyStorage, listModels, LOCAL_MODELS, PROVIDERS, saveKey, unlockKey, webgpuAvailable, type EncryptedKey, type ProviderId } from '@umpteenth/llm';
 import { useEffect, useId, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { bytes, num } from '../lib/format';
@@ -182,7 +182,7 @@ function PolishSection() {
       {s.llm.enabled && !local && (
         <div className="mt-6 max-w-prose">
           <h3 className="m-0 text-title font-semibold">Your {PROVIDERS[provider].label.replace(/ \(your API key\)$/, '')} key</h3>
-          <p className="m-0 mt-1 text-ui text-slate">Stored only in this browser, encrypted with a passphrase you choose. Afterword never sees it, and your requests go straight to {PROVIDERS[provider].destination}.</p>
+          <p className="m-0 mt-1 text-ui text-slate">Stored only in this browser, encrypted with a passphrase you choose. Umpteenth never sees it, and your requests go straight to {PROVIDERS[provider].destination}.</p>
           {saved ? (
             <p className="m-0 mt-3 text-ui">
               A key ending in {saved.hint} is saved.{' '}
@@ -327,7 +327,7 @@ function DeleteAll() {
   const toast = useToast((t) => t.show);
   const navigate = useNavigate();
   return (
-    <Section title="Delete all data" intro="Removes everything Afterword stored in this browser: saved audits, encrypted keys, cached embeddings, downloaded models and settings. The page you have open forgets your audit too.">
+    <Section title="Delete all data" intro="Removes everything Umpteenth stored in this browser: saved audits, encrypted keys, cached embeddings, downloaded models and settings. The page you have open forgets your audit too.">
       {!confirming ? (
         <button type="button" className={btn.secondary} onClick={() => setConfirming(true)} aria-expanded={confirming}>
           Delete all data

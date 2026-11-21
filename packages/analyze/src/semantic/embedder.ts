@@ -17,7 +17,7 @@ export interface ModelProgress {
 export interface EmbedderOptions {
   device?: 'auto' | 'webgpu' | 'wasm';
   /**
-   * Where the ONNX runtime's WASM files are served from. Afterword serves them itself, so the
+   * Where the ONNX runtime's WASM files are served from. Umpteenth serves them itself, so the
    * only network request is the model download. Without this, Transformers.js uses a CDN.
    */
   wasmPaths?: { mjs: string; wasm: string };

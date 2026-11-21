@@ -1,5 +1,5 @@
-import type { AuditReport, Example, FrictionSummary } from '@afterword/analyze';
-import { exportMemory, type FixLine, type Fixes } from '@afterword/fixes';
+import type { AuditReport, Example, FrictionSummary } from '@umpteenth/analyze';
+import { exportMemory, type FixLine, type Fixes } from '@umpteenth/fixes';
 import { monthShort, num, providersText, range, when } from './format';
 import { glyphSvg } from './glyphShapes';
 import { barHeight, layoutSignature, monthLabels, signatureSummary, type SigTick } from './signature';
@@ -104,7 +104,7 @@ export function reportMarkdown({ report: r, fixes, sample, keptMemoryIds }: Expo
 
   out.push('## Your year in numbers', '', ...usageRows(r).map(([k, v]) => `- **${k}:** ${mdLine(v)}`), '');
 
-  out.push('## About this report', '', `Made with Afterword on ${madeOn(r.createdAt)}, in your browser. Rule packs: ${r.rulePacks.map((p) => `${p.id} ${p.version}`).join(', ')}.`, '', ABOUT, '');
+  out.push('## About this report', '', `Made with Umpteenth on ${madeOn(r.createdAt)}, in your browser. Rule packs: ${r.rulePacks.map((p) => `${p.id} ${p.version}`).join(', ')}.`, '', ABOUT, '');
   if (r.warnings.length) out.push(...r.warnings.map((w) => `- ${mdLine(w)}.`), '');
   return `${out.join('\n').replace(/\n{3,}/g, '\n\n').trim()}\n`;
 }
@@ -216,7 +216,7 @@ ${rule && replayOf(t.id) ? `<p class="muted">Replay check, a heuristic estimate:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; img-src data:">
 <meta name="referrer" content="no-referrer">
-<title>Afterword report, ${h(rangeText)}</title>
+<title>Umpteenth report, ${h(rangeText)}</title>
 <style>
 ${fontCss}
 :root{${root}}
@@ -225,7 +225,7 @@ ${STYLE}
 </head>
 <body>
 <main>
-<p class="meta">Afterword report: ${h(rangeText)}, from your ${h(providersText(r.totals.providers))} exports</p>
+<p class="meta">Umpteenth report: ${h(rangeText)}, from your ${h(providersText(r.totals.providers))} exports</p>
 <h1>${h(title)}</h1>
 ${sample ? '<p class="note">This is a sample report made from synthetic data.</p>' : ''}
 <p class="lead">${h(lead(types, head.length))}</p>
@@ -255,7 +255,7 @@ ${fixes.skills.length ? `<h3>Skills</h3><ul class="plain">${fixes.skills.map((s)
     .join('')}</dl>
 
 <footer>
-<p>Made with Afterword on ${h(madeOn(r.createdAt))}, in your browser. Rule packs: ${h(r.rulePacks.map((p) => `${p.id} ${p.version}`).join(', '))}.</p>
+<p>Made with Umpteenth on ${h(madeOn(r.createdAt))}, in your browser. Rule packs: ${h(r.rulePacks.map((p) => `${p.id} ${p.version}`).join(', '))}.</p>
 <p>${h(ABOUT)}</p>
 ${r.warnings.map((w) => `<p>${h(w)}.</p>`).join('')}
 </footer>
@@ -265,5 +265,5 @@ ${r.warnings.map((w) => `<p>${h(w)}.</p>`).join('')}
 `;
 }
 
-/** Report file names: "afterword-report-2026-11.md". */
-export const reportFileName = (r: Pick<AuditReport, 'createdAt'>, ext: 'md' | 'html') => `afterword-report-${r.createdAt.slice(0, 10)}.${ext}`;
+/** Report file names: "umpteenth-report-2026-11.md". */
+export const reportFileName = (r: Pick<AuditReport, 'createdAt'>, ext: 'md' | 'html') => `umpteenth-report-${r.createdAt.slice(0, 10)}.${ext}`;

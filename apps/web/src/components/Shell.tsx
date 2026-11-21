@@ -22,7 +22,7 @@ export function Header() {
   return (
     <header className="flex flex-wrap items-center justify-between gap-4 pt-7">
       <Link to="/" className="font-display text-logo text-ink no-underline hover:text-ink">
-        Afterword
+        Umpteenth
       </Link>
       <div className="flex flex-wrap items-center gap-3">
         <PrivacyPill />

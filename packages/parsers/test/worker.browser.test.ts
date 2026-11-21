@@ -3,7 +3,7 @@
  * and never blocks the main thread for more than 200 ms.
  * Runs in real Chromium (Vitest browser mode). The export is generated in memory.
  */
-import { LargeChatGptExport } from '@afterword/fixtures';
+import { LargeChatGptExport } from '@umpteenth/fixtures';
 import { proxy, wrap } from 'comlink';
 import { expect, it } from 'vitest';
 import type { FileProgress, ParserApi } from '../src';

@@ -35,7 +35,7 @@ export const PROVIDERS: Record<ProviderId, ProviderInfo> = {
     destination: 'api.openai.com',
     hosts: ['api.openai.com'],
     needsKey: true,
-    // No default: the model list comes from your account, so Afterword never guesses an ID.
+    // No default: the model list comes from your account, so Umpteenth never guesses an ID.
     defaultModel: '',
   },
   gemini: {
@@ -65,7 +65,7 @@ export interface SendPreview {
   provider: ProviderId;
   model: string;
   destination: string;
-  /** The instruction Afterword sends with your text. */
+  /** The instruction Umpteenth sends with your text. */
   instructions: string;
   /** The rules to reword, after redaction. */
   lines: PolishLine[];

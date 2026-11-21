@@ -1,6 +1,6 @@
-import { categorize, type AuditReport } from '@afterword/analyze';
-import type { Hit } from '@afterword/detect';
-import type { NormalizedConversation } from '@afterword/parsers';
+import { categorize, type AuditReport } from '@umpteenth/analyze';
+import type { Hit } from '@umpteenth/detect';
+import type { NormalizedConversation } from '@umpteenth/parsers';
 import { evidenceFor } from './rules';
 import { confidenceOf, fmt, plural, type FixLine } from './types';
 

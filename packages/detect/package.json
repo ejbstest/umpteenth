@@ -1,5 +1,5 @@
 {
-  "name": "@afterword/detect",
+  "name": "@umpteenth/detect",
   "version": "0.1.0",
   "description": "Friction detectors for AI chat histories. Rule packs are versioned JSON.",
   "license": "MIT",
@@ -14,9 +14,9 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@afterword/parsers": "workspace:*"
+    "@umpteenth/parsers": "workspace:*"
   },
   "devDependencies": {
-    "@afterword/fixtures": "workspace:*"
+    "@umpteenth/fixtures": "workspace:*"
   }
 }

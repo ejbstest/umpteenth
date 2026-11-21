@@ -2,8 +2,8 @@
  * A Baton handoff template (spec: docs/specs/03-baton.md, `baton/v1`), pre-filled with your
  * recurring projects, people you mention often, your voice rules and your standing constraints.
  */
-import { scannable } from '@afterword/detect';
-import type { NormalizedConversation } from '@afterword/parsers';
+import { scannable } from '@umpteenth/detect';
+import type { NormalizedConversation } from '@umpteenth/parsers';
 import type { FixLine } from './types';
 
 export interface Baton {
@@ -95,7 +95,7 @@ export function recurringProjects(conversations: NormalizedConversation[]): { na
 
 /**
  * A handoff template to fill in at the end of a session. The objective and next action are left
- * for you (or the assistant) to write; everything Afterword could measure is filled in.
+ * for you (or the assistant) to write; everything Umpteenth could measure is filled in.
  */
 export function batonTemplate(conversations: NormalizedConversation[], rules: FixLine[], voice: FixLine[], now: Date = new Date()): Baton {
   const projects = recurringProjects(conversations);
@@ -118,7 +118,7 @@ export function batonTemplate(conversations: NormalizedConversation[], rules: Fi
     constraints: rules.filter((r) => constraintIds.has(r.id)).map((r) => r.text),
     style: [...rules.filter((r) => r.id === 'rule.voice' || r.id === 'rule.length' || r.id === 'rule.tells').map((r) => r.text), ...voice.map((v) => v.text)],
     sensitivity: 'internal',
-    'x-afterword': {
+    'x-umpteenth': {
       note: 'Fill in objective, next_action, facts and remaining at the end of a session. People are suggestions from names you mention often; check them.',
       projects,
       people_suggested_from: people.map((p) => `${p.name}: mentioned in ${p.conversations} conversations`),

@@ -1,4 +1,4 @@
-import type { AuditReport } from '@afterword/analyze';
+import type { AuditReport } from '@umpteenth/analyze';
 import { buildInstructions, type InstructionsResult } from './instructions';
 import { frictionRules } from './rules';
 import type { FixLine } from './types';

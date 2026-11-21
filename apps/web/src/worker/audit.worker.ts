@@ -2,8 +2,8 @@
  * Everything that touches conversations runs here: parsing, redaction, the rules, the semantic
  * pass and fix generation. The page receives summaries, reports and fixes.
  */
-import { createAuditApi } from '@afterword/analyze';
-import { generateFixes, pastPrompts, type Fixes, type FixesOptions, type PastPrompt } from '@afterword/fixes';
+import { createAuditApi } from '@umpteenth/analyze';
+import { generateFixes, pastPrompts, type Fixes, type FixesOptions, type PastPrompt } from '@umpteenth/fixes';
 import { expose } from 'comlink';
 
 const audit = createAuditApi();

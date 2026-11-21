@@ -1,4 +1,4 @@
-import type { NormalizedConversation, NormalizedMessage } from '@afterword/parsers';
+import type { NormalizedConversation, NormalizedMessage } from '@umpteenth/parsers';
 import { contentWords, jaccard, scannable } from './text';
 import type { DetectorDef, FrictionTypeDef, Hit, RuleCondition, RulePack } from './types';
 
@@ -22,7 +22,7 @@ export interface CompiledRules {
 }
 
 export interface CompileOptions {
-  /** Names you use for your own voice or persona, such as "Elijah" or "the Afterword voice". */
+  /** Names you use for your own voice or persona, such as "Elijah" or "the Umpteenth voice". */
   personaNames?: string[];
 }
 

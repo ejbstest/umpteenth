@@ -1,4 +1,4 @@
-import type { AuditReport } from '@afterword/analyze';
+import type { AuditReport } from '@umpteenth/analyze';
 import { openDB, type IDBPDatabase } from 'idb';
 
 /** A finished audit, kept in this browser so you can compare it with a later one. */
@@ -12,7 +12,7 @@ export interface SavedAudit {
 
 let dbp: Promise<IDBPDatabase> | undefined;
 function db() {
-  dbp ??= openDB('afterword', 1, {
+  dbp ??= openDB('umpteenth', 1, {
     upgrade(d) {
       if (!d.objectStoreNames.contains('audits')) d.createObjectStore('audits', { keyPath: 'id' });
     },
@@ -44,14 +44,14 @@ export async function deleteAudit(id: string): Promise<void> {
   await (await db()).delete('audits', id);
 }
 
-/** Deletes everything Afterword stored in this browser: audits, keys, embeddings, model files, settings. */
+/** Deletes everything Umpteenth stored in this browser: audits, keys, embeddings, model files, settings. */
 export async function deleteAllData(): Promise<void> {
   (await dbp)?.close();
   dbp = undefined;
-  const names = ['afterword', 'afterword-keys', 'afterword-embeddings'];
+  const names = ['umpteenth', 'umpteenth-keys', 'umpteenth-embeddings'];
   try {
     const all = await indexedDB.databases?.();
-    for (const d of all ?? []) if (d.name && (d.name.startsWith('afterword') || d.name.startsWith('webllm') || d.name.startsWith('transformers'))) names.push(d.name);
+    for (const d of all ?? []) if (d.name && (d.name.startsWith('umpteenth') || d.name.startsWith('webllm') || d.name.startsWith('transformers'))) names.push(d.name);
   } catch {
     /* databases() is not available everywhere */
   }

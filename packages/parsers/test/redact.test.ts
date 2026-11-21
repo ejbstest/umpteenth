@@ -1,4 +1,4 @@
-import { redactionSeed } from '@afterword/fixtures';
+import { redactionSeed } from '@umpteenth/fixtures';
 import { describe, expect, it } from 'vitest';
 import { parseExport, redact, redactText } from '../src';
 import { fixtureBytes } from './helpers';

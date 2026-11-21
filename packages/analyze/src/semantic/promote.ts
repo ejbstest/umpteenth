@@ -1,4 +1,4 @@
-import { validateRulePack, type FrictionTypeDef, type RulePack } from '@afterword/detect';
+import { validateRulePack, type FrictionTypeDef, type RulePack } from '@umpteenth/detect';
 import { encodeCentroid, type SemanticCluster } from './cluster';
 
 /** Colors for types you name yourself. Measured: 5.6–6.3:1 on Mist, 7.3–9.0:1 for the dark variants on Ink. */

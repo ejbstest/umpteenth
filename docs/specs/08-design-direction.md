@@ -66,9 +66,9 @@ Each product gets its own identity, drawn from its subject matter. What they sha
 
 ## Product identities
 
-### Afterword: "your year, as a signal"
+### Umpteenth: "your year, as a signal"
 
-**Subject:** an afterword is a book's reflective last section, written after the fact. Here, the book is a year of conversations with AI.
+**Subject:** the request you make for the umpteenth time. The material is a year of conversations with AI, read for what keeps repeating.
 
 **The memorable element:** the **Signature**, the hero of the report and of the share card.
 
@@ -98,14 +98,14 @@ Each friction type also gets a glyph (circle, square, triangle, diamond, bar, cr
 
 **Type:**
 
-- **Display numbers and headlines: Redaction**, a free typeface made for a project about redacted legal documents. Its degraded weights fit Afterword's privacy and redaction story: the "Redact" step can visibly shift its sample from Redaction 10 to Redaction 100. `VERIFY` the license and the web-font files from the official source before use.
+- **Display numbers and headlines: Redaction**, a free typeface made for a project about redacted legal documents. Its degraded weights fit Umpteenth's privacy and redaction story: the "Redact" step can visibly shift its sample from Redaction 10 to Redaction 100. `VERIFY` the license and the web-font files from the official source before use.
 - **Interface and body: Atkinson Hyperlegible Next** (Google Fonts), chosen for clarity in dense reports.
 
 **Layout:**
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
-│ Afterword        [Your files stay in this browser ✓]          │
+│ Umpteenth        [Your files stay in this browser ✓]          │
 │                                                              │
 │ 2,418 conversations. You re-explained your voice 195 times.   │  ← one sentence, set large in Redaction
 │ ▌▌▏▌▌█▌▏▌▌▌▌█▌▌▏▌▌▌▌▌█▌▌▌▏▌▌▌▌▌▌▌▌█▌▌▌▌▏▌▌▌▌▌▌█▌▌▌▌▌▌▌▌▌▌▌▌▌  │  ← the Signature, full width

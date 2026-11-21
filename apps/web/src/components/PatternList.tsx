@@ -1,11 +1,11 @@
-import type { AuditReport, FrictionSummary } from '@afterword/analyze';
+import type { AuditReport, FrictionSummary } from '@umpteenth/analyze';
 import { useId, useRef, useState } from 'react';
 import { num, when } from '../lib/format';
 import { Glyph } from '../lib/glyphs';
 import { typeColor } from '../lib/types';
 import { btn, cx } from '../lib/ui';
 import { PatternDrawer } from './PatternDrawer';
-import type { FixLine, ReplayEstimate } from '@afterword/fixes';
+import type { FixLine, ReplayEstimate } from '@umpteenth/fixes';
 
 export function MonthBars({ t, months, height = 32, gap = 'gap-0.75' }: { t: FrictionSummary; months: string[]; height?: number; gap?: string }) {
   const values = months.map((m) => t.perMonth[m] ?? 0);

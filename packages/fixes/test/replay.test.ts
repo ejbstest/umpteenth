@@ -1,5 +1,5 @@
-import type { Hit } from '@afterword/detect';
-import type { NormalizedConversation, NormalizedMessage } from '@afterword/parsers';
+import type { Hit } from '@umpteenth/detect';
+import type { NormalizedConversation, NormalizedMessage } from '@umpteenth/parsers';
 import { describe, expect, it } from 'vitest';
 import { checksFor, replayCheck, type FixLine } from '../src';
 
@@ -77,9 +77,9 @@ describe('replay check', () => {
 
 describe('team instructions', () => {
   it('come from a merged team report, without a voice rule', async () => {
-    const { analyzeConversations, buildAggregate, mergeAggregates } = await import('@afterword/analyze');
-    const { buildSeededExport } = await import('@afterword/fixtures');
-    const { mergeResults, parseExport } = await import('@afterword/parsers');
+    const { analyzeConversations, buildAggregate, mergeAggregates } = await import('@umpteenth/analyze');
+    const { buildSeededExport } = await import('@umpteenth/fixtures');
+    const { mergeResults, parseExport } = await import('@umpteenth/parsers');
     const { teamFixes } = await import('../src');
     const aggs = await Promise.all(
       [1, 2, 3].map(async (seed) => {

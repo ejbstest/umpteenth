@@ -1,4 +1,4 @@
-import type { Glyph, Hit } from '@afterword/detect';
+import type { Glyph, Hit } from '@umpteenth/detect';
 import { monthRange, tokens } from './text';
 import { describeTrend } from './trend';
 import type { AuditReport, FrictionSummary, TimelineTick, UsageProfile } from './types';
@@ -13,7 +13,7 @@ import type { AuditReport, FrictionSummary, TimelineTick, UsageProfile } from '.
  * not look like counts, so a merged report can only ever contain what this format allows.
  */
 
-export const AGGREGATE_FORMAT = 'afterword-team-aggregate';
+export const AGGREGATE_FORMAT = 'umpteenth-team-aggregate';
 
 export interface AggregateType {
   id: string;
@@ -167,8 +167,8 @@ function counts(x: unknown, key: RegExp, what: string): Record<string, number> {
 export function validateAggregate(input: unknown): TeamAggregate {
   try {
     const o = obj(input, 'it is not a JSON object');
-    if (o.format !== AGGREGATE_FORMAT) fail('it is not an Afterword team summary');
-    if (o.version !== 1) fail('it was made by a newer version of Afterword');
+    if (o.format !== AGGREGATE_FORMAT) fail('it is not an Umpteenth team summary');
+    if (o.version !== 1) fail('it was made by a newer version of Umpteenth');
     const range = obj(o.range, 'the date range is missing');
     const totals = obj(o.totals, 'the totals are missing');
     const usage = obj(o.usage, 'the usage numbers are missing');

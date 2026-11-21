@@ -29,7 +29,7 @@ test('with the network gone, a full audit runs end to end', async ({ page, conte
   await context.setOffline(true);
   expect(await page.evaluate(() => navigator.onLine)).toBe(false);
   await page.reload();
-  await expect(page.getByRole('link', { name: 'Afterword' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Umpteenth' })).toBeVisible();
 
   await page.getByRole('link', { name: 'Privacy' }).click();
   await page.goto('/import');
@@ -52,7 +52,7 @@ test('with the network gone, a full audit runs end to end', async ({ page, conte
 
   await page.getByRole('link', { name: 'Make a share card' }).click();
   const [png] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download image' }).click()]);
-  expect(png.suggestedFilename()).toBe('afterword-card-1080x1350.png');
+  expect(png.suggestedFilename()).toBe('umpteenth-card-1080x1350.png');
 
   await page.getByRole('link', { name: 'Compare audits' }).click();
   await expect(page.getByRole('heading', { name: 'Compare two audits' })).toBeVisible();

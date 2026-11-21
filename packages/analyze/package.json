@@ -1,5 +1,5 @@
 {
-  "name": "@afterword/analyze",
+  "name": "@umpteenth/analyze",
   "version": "0.1.0",
   "description": "Friction statistics, usage profile and the opt-in semantic pass. Worker-safe.",
   "license": "MIT",
@@ -17,14 +17,14 @@
     "test:browser": "vitest run --project browser"
   },
   "dependencies": {
-    "@afterword/detect": "workspace:*",
-    "@afterword/parsers": "workspace:*",
+    "@umpteenth/detect": "workspace:*",
+    "@umpteenth/parsers": "workspace:*",
     "@huggingface/transformers": "^4.3.2",
     "comlink": "^4.4.2",
     "idb": "^8.0.4"
   },
   "devDependencies": {
-    "@afterword/fixtures": "workspace:*",
+    "@umpteenth/fixtures": "workspace:*",
     "fflate": "^0.8.3"
   }
 }

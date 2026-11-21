@@ -117,7 +117,7 @@ exports[`Agent logs and beta adapters > Claude Code: merges split replies, drops
           "text": "<command-name>/clear</command-name>",
         },
       ],
-      "project": "afterword-demo",
+      "project": "umpteenth-demo",
       "provider": "claude-code",
       "title": "Add CSV export to the report",
       "updatedAt": "2026-11-03T11:00:05.000Z",

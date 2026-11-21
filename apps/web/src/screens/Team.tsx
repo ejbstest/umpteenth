@@ -1,5 +1,5 @@
-import { buildAggregate, mergeAggregates, validateAggregate, type TeamAggregate, type TeamReport } from '@afterword/analyze/team';
-import { teamFixes, type InstructionTarget } from '@afterword/fixes';
+import { buildAggregate, mergeAggregates, validateAggregate, type TeamAggregate, type TeamReport } from '@umpteenth/analyze/team';
+import { teamFixes, type InstructionTarget } from '@umpteenth/fixes';
 import { useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { Signature } from '../components/Signature';
@@ -27,7 +27,7 @@ async function readSummary(file: File): Promise<Loaded> {
   try {
     return { name: file.name, aggregate: validateAggregate(JSON.parse(await file.text())) };
   } catch (e) {
-    return { name: file.name, error: e instanceof SyntaxError ? 'This file is not JSON. Ask for the file Afterword saves as “afterword-team-summary.json”.' : (e as Error).message };
+    return { name: file.name, error: e instanceof SyntaxError ? 'This file is not JSON. Ask for the file Umpteenth saves as “umpteenth-team-summary.json”.' : (e as Error).message };
   }
 }
 
@@ -48,7 +48,7 @@ function ShareMine() {
             className={cx(btn.primary, 'mt-5')}
             onClick={() => {
               const a = buildAggregate(report, { names });
-              download(demo ? 'afterword-team-summary-sample.json' : 'afterword-team-summary.json', `${JSON.stringify(a, null, 2)}\n`, 'application/json');
+              download(demo ? 'umpteenth-team-summary-sample.json' : 'umpteenth-team-summary.json', `${JSON.stringify(a, null, 2)}\n`, 'application/json');
               toast('Team summary downloaded');
             }}
           >
@@ -209,7 +209,7 @@ function TeamResult({ team, people }: { team: TeamReport; people: string[] }) {
               className={btn.secondary}
               disabled={n === 0}
               onClick={() => {
-                download('afterword-team-instructions.txt', instructions.text);
+                download('umpteenth-team-instructions.txt', instructions.text);
                 toast('Team instructions downloaded');
               }}
             >

@@ -1,4 +1,4 @@
-import { providerLabel } from '@afterword/parsers';
+import { providerLabel } from '@umpteenth/parsers';
 import { useEffect, useMemo, useRef } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { DropZone } from '../components/DropZone';

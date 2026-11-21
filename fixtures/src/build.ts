@@ -1,4 +1,4 @@
-/** Writes the small synthetic fixtures to disk. Run: pnpm --filter @afterword/fixtures build */
+/** Writes the small synthetic fixtures to disk. Run: pnpm --filter @umpteenth/fixtures build */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';

@@ -1,4 +1,4 @@
-import type { AuditReport, FrictionSummary, TimelineTick } from '@afterword/analyze';
+import type { AuditReport, FrictionSummary, TimelineTick } from '@umpteenth/analyze';
 import { monthShort } from './format';
 
 export interface SigTick {
