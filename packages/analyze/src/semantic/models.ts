@@ -45,7 +45,7 @@ export const EMBEDDING_MODELS: Record<EmbeddingModelId, EmbeddingModelSpec> = {
     loader: 'sentence-embedding',
     devices: ['webgpu', 'wasm'],
     license: { name: 'Gemma Terms of Use', url: 'https://ai.google.dev/gemma/terms' },
-    typeThreshold: 0.8,
+    typeThreshold: 0.75,
   },
   'minilm-l6-v2': {
     id: 'minilm-l6-v2',
@@ -75,7 +75,7 @@ export function formatBytes(n: number): string {
  * WebGPU has not been measured yet, so no estimate is given for it.
  */
 const SECONDS_PER_MESSAGE: Partial<Record<EmbeddingModelId, { wasm: number }>> = {
-  'embeddinggemma-300m': { wasm: 551 / 649 },
+  'embeddinggemma-300m': { wasm: 333 / 649 },
   'minilm-l6-v2': { wasm: 8.2 / 649 },
 };
 

@@ -22,7 +22,8 @@ Each milestone ends with its acceptance tests green, a commit, and (from M4) rev
 | Milestone | State | Notes |
 |---|---|---|
 | M1 | Done 2026-11-21 | 68 Node tests and 2 browser tests. 300 MB parsed in a worker in 2.5 s, longest main-thread task 0 ms. Spec 01's `cep` CLI is not in this prompt's M1 and is deferred to when the package is published |
-| M2–M8 | Not started | |
+| M2 | Done 2026-11-21 | Seeded accuracy 100% recall and precision on all ten types over 3 seeds; held-out phrasings 8/40 with rules alone (see DECISIONS). Semantic pass finds the seeded hidden cluster with MiniLM. Claude Code and Codex out of beta after a schema check on real logs |
+| M3–M8 | Not started | |
 
 ## Packages (versions checked on npm, 2026-11-21)
 
@@ -85,6 +86,12 @@ Exact versions get pinned in the lockfile. `pnpm-workspace.yaml` sets `minimumRe
 | WebLLM models that run well on WebGPU | M3 | Smallest listed instruct model, size shown first |
 | Atkinson Hyperlegible Next non-slashed zero | M4 | Document if no alternate exists |
 | Redaction typeface license | Not swapping. Hedvig Letters Serif stays | — |
+
+### Known limits after M2
+
+- **Rules miss new phrasing.** 20% recall on held-out phrasings. Real exports in `private/` are the real test: run `pnpm exec tsx scripts/verify-local.ts private/` for parser coverage, then look at the report.
+- **Matching by meaning is off by default.** With MiniLM it raised held-out recall only from 20% to 23%. EmbeddingGemma matched 24/40 held-out phrasings at a loose threshold (74% right) and 9/40 at 0.75 (91% right). Calibrate on real exports before turning it on.
+- **Cluster ranking.** "New" clusters are ordered by size, so frequent neutral requests can outrank real friction. Revisit with real data.
 
 ### Questions only you can answer
 

@@ -94,4 +94,6 @@ Measured in headless Chromium (no WebGPU) on this Mac:
 
 - The standard `q4` file fails on WASM ("Could not find an implementation for GatherBlockQuantized"). The repo's `model_no_gather_q4.onnx` runs, so it's used for WASM.
 - The model card's clustering prompt (`task: clustering | query: `) collapses short messages: unrelated one-line follow-ups scored 0.84–0.89 cosine similarity with it, and 0.23–0.56 without. Afterword embeds short follow-ups, so it uses no prompt.
-- Speed on WASM: 649 messages in 551 s (about 0.85 s each). That's too slow for a real export without WebGPU.
+- Speed on WASM, without the prompt: 649 messages in 333 s (about 0.5 s each). A real export with thousands of follow-ups would take most of an hour, so the app recommends EmbeddingGemma only where WebGPU works, and MiniLM otherwise.
+- Quality, without the prompt: all five semantic tests pass. It finds the hidden cluster (7 messages, 100% pure, no rule coverage).
+- Matching by meaning generalizes much better than MiniLM. At a 0.55 similarity threshold, Gemma matched 24 of 40 held-out phrasings (MiniLM: 6), but only 74% of its matches on seeded data were right. At 0.75: 9 of 40, 91% right. Matching stays off by default until it is calibrated on real exports; 0.75 is the starting point.
