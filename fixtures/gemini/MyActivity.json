@@ -1,0 +1,43 @@
+[
+  {
+    "header": "Gemini Apps",
+    "title": "Prompted Make this sound less robotic. Like a person wrote it.",
+    "time": "2026-10-01T09:00:30.000Z",
+    "products": [
+      "Gemini Apps"
+    ],
+    "activityControls": [
+      "Gemini Apps Activity"
+    ]
+  },
+  {
+    "header": "Gemini Apps",
+    "title": "Prompted Rewrite the intro for my newsletter about cycling routes",
+    "time": "2026-10-01T09:00:00.000Z",
+    "products": [
+      "Gemini Apps"
+    ],
+    "activityControls": [
+      "Gemini Apps Activity"
+    ]
+  },
+  {
+    "header": "Gemini Apps",
+    "title": "Prompted Plan a 3-day trip to Porto",
+    "time": "2026-10-04T18:00:00.000Z",
+    "products": [
+      "Gemini Apps"
+    ],
+    "activityControls": [
+      "Gemini Apps Activity"
+    ]
+  },
+  {
+    "header": "Search",
+    "title": "Searched for weather",
+    "time": "2026-10-04T18:10:00.000Z",
+    "products": [
+      "Search"
+    ]
+  }
+]

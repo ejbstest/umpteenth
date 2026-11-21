@@ -1,0 +1,14 @@
+{
+  "name": "@afterword/fixtures",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "node src/build.ts",
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}

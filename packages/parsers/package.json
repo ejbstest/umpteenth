@@ -1,0 +1,24 @@
+{
+  "name": "@afterword/parsers",
+  "version": "0.1.0",
+  "description": "Read AI assistant history exports into typed, normalized conversations. Runs in the browser and in Node, with no network access.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./worker": "./src/worker.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --project node",
+    "test:browser": "vitest run --project browser"
+  },
+  "dependencies": {
+    "comlink": "^4.4.2",
+    "fflate": "^0.8.3"
+  },
+  "devDependencies": {
+    "@afterword/fixtures": "workspace:*"
+  }
+}

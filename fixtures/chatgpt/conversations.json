@@ -1,0 +1,606 @@
+[
+  {
+    "title": "Launch note for the team",
+    "create_time": 1775743200,
+    "update_time": 1775743920,
+    "mapping": {
+      "root": {
+        "id": "root",
+        "message": null,
+        "parent": null,
+        "children": [
+          "sys"
+        ]
+      },
+      "sys": {
+        "id": "sys",
+        "message": {
+          "id": "sys",
+          "author": {
+            "role": "system",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1775743200,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              ""
+            ]
+          },
+          "status": "finished_successfully",
+          "end_turn": null,
+          "weight": 1,
+          "metadata": {
+            "is_visually_hidden_from_conversation": true
+          },
+          "recipient": "all",
+          "channel": null
+        },
+        "parent": "root",
+        "children": [
+          "u1"
+        ]
+      },
+      "u1": {
+        "id": "u1",
+        "message": {
+          "id": "u1",
+          "author": {
+            "role": "user",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1775743205,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Draft a short note to the team about moving the launch to May 12."
+            ]
+          },
+          "status": "finished_successfully",
+          "end_turn": null,
+          "weight": 1,
+          "metadata": {},
+          "recipient": "all",
+          "channel": null
+        },
+        "parent": "sys",
+        "children": [
+          "a1",
+          "a1b"
+        ]
+      },
+      "a1": {
+        "id": "a1",
+        "message": {
+          "id": "a1",
+          "author": {
+            "role": "assistant",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1775743220,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Subject: Exciting Update on Our Launch Timeline!\n\nHi team, I'm thrilled to share that we're moving our launch to May 12…"
+            ]
+          },
+          "status": "finished_successfully",
+          "end_turn": true,
+          "weight": 1,
+          "metadata": {
+            "model_slug": "gpt-4o"
+          },
+          "recipient": "all",
+          "channel": null
+        },
+        "parent": "u1",
+        "children": []
+      },
+      "a1b": {
+        "id": "a1b",
+        "message": {
+          "id": "a1b",
+          "author": {
+            "role": "assistant",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1775743270,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Hi team, the launch moves to May 12. The extra two weeks go to onboarding fixes. Questions to Dana."
+            ]
+          },
+          "status": "finished_successfully",
+          "end_turn": true,
+          "weight": 1,
+          "metadata": {
+            "model_slug": "gpt-4o"
+          },
+          "recipient": "all",
+          "channel": null
+        },
+        "parent": "u1",
+        "children": [
+          "u2",
+          "u2b"
+        ]
+      },
+      "u2": {
+        "id": "u2",
+        "message": {
+          "id": "u2",
+          "author": {
+            "role": "user",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1775743500,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Rewrite this in my voice. Less formal."
+            ]
+          },
+          "status": "finished_successfully",
+          "end_turn": null,
+          "weight": 1,
+          "metadata": {},
+          "recipient": "all",
+          "channel": null
+        },
+        "parent": "a1b",
+        "children": [
+          "a2"
+        ]
+      },
+      "a2": {
+        "id": "a2",
+        "message": {
+          "id": "a2",
+          "author": {
+            "role": "assistant",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1775743512,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Hey all, quick one: launch is now May 12."
+            ]
+          },
+          "status": "finished_successfully",
+          "end_turn": true,
+          "weight": 1,
+          "metadata": {
+            "model_slug": "gpt-4o"
+          },
+          "recipient": "all",
+          "channel": null
+        },
+        "parent": "u2",
+        "children": []
+      },
+      "u2b": {
+        "id": "u2b",
+        "message": {
+          "id": "u2b",
+          "author": {
+            "role": "user",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1775743560,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Shorter. Half this. And put the date in a table."
+            ]
+          },
+          "status": "finished_successfully",
+          "end_turn": null,
+          "weight": 1,
+          "metadata": {},
+          "recipient": "all",
+          "channel": null
+        },
+        "parent": "a1b",
+        "children": [
+          "a3"
+        ]
+      },
+      "a3": {
+        "id": "a3",
+        "message": {
+          "id": "a3",
+          "author": {
+            "role": "assistant",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1775743575,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Launch moves to May 12.\n\n| Item | Date |\n|---|---|\n| Launch | May 12 |\n\n```text\nLaunch: May 12\n```"
+            ]
+          },
+          "status": "finished_successfully",
+          "end_turn": true,
+          "weight": 1,
+          "metadata": {
+            "model_slug": "gpt-4o"
+          },
+          "recipient": "all",
+          "channel": null
+        },
+        "parent": "u2b",
+        "children": []
+      }
+    },
+    "moderation_results": [],
+    "current_node": "a3",
+    "plugin_ids": null,
+    "conversation_id": "chatgpt-branched-0001",
+    "conversation_template_id": null,
+    "gizmo_id": null,
+    "is_archived": false,
+    "safe_urls": [],
+    "default_model_slug": "gpt-4o",
+    "id": "chatgpt-branched-0001"
+  },
+  {
+    "title": "Budget spreadsheet check",
+    "create_time": 1780392600,
+    "update_time": 1780392840,
+    "mapping": {
+      "r": {
+        "id": "r",
+        "message": null,
+        "parent": null,
+        "children": [
+          "ctx"
+        ]
+      },
+      "ctx": {
+        "id": "ctx",
+        "message": {
+          "id": "ctx",
+          "author": {
+            "role": "user",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1780392600,
+          "update_time": null,
+          "content": {
+            "content_type": "user_editable_context",
+            "user_profile": "I run a small design studio.",
+            "user_instructions": "Keep answers under 150 words."
+          },
+          "status": "finished_successfully",
+          "end_turn": null,
+          "weight": 1,
+          "metadata": {
+            "is_visually_hidden_from_conversation": true
+          },
+          "recipient": "all",
+          "channel": null
+        },
+        "parent": "r",
+        "children": [
+          "q1"
+        ]
+      },
+      "q1": {
+        "id": "q1",
+        "message": {
+          "id": "q1",
+          "author": {
+            "role": "user",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1780392610,
+          "update_time": null,
+          "content": {
+            "content_type": "multimodal_text",
+            "parts": [
+              {
+                "content_type": "image_asset_pointer",
+                "asset_pointer": "file-service://file-synthetic01",
+                "size_bytes": 1024,
+                "width": 800,
+                "height": 600
+              },
+              "What is the total in column C?"
+            ]
+          },
+          "status": "finished_successfully",
+          "end_turn": null,
+          "weight": 1,
+          "metadata": {
+            "attachments": [
+              {
+                "id": "file-synthetic02",
+                "name": "q2-budget.csv",
+                "mime_type": "text/csv"
+              }
+            ]
+          },
+          "recipient": "all",
+          "channel": null
+        },
+        "parent": "ctx",
+        "children": [
+          "th"
+        ]
+      },
+      "th": {
+        "id": "th",
+        "message": {
+          "id": "th",
+          "author": {
+            "role": "assistant",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1780392612,
+          "update_time": null,
+          "content": {
+            "content_type": "thoughts",
+            "thoughts": [
+              {
+                "summary": "Reading the sheet",
+                "content": "Column C holds monthly costs."
+              }
+            ]
+          },
+          "status": "finished_successfully",
+          "end_turn": true,
+          "weight": 1,
+          "metadata": {},
+          "recipient": "all",
+          "channel": null
+        },
+        "parent": "q1",
+        "children": [
+          "py"
+        ]
+      },
+      "py": {
+        "id": "py",
+        "message": {
+          "id": "py",
+          "author": {
+            "role": "assistant",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1780392615,
+          "update_time": null,
+          "content": {
+            "content_type": "code",
+            "language": "unknown",
+            "text": "import pandas as pd\ndf = pd.read_csv('q2-budget.csv')\ndf['C'].sum()"
+          },
+          "status": "finished_successfully",
+          "end_turn": true,
+          "weight": 1,
+          "metadata": {
+            "model_slug": "gpt-4o"
+          },
+          "recipient": "python",
+          "channel": null
+        },
+        "parent": "th",
+        "children": [
+          "out"
+        ]
+      },
+      "out": {
+        "id": "out",
+        "message": {
+          "id": "out",
+          "author": {
+            "role": "tool",
+            "name": "python",
+            "metadata": {}
+          },
+          "create_time": 1780392616,
+          "update_time": null,
+          "content": {
+            "content_type": "execution_output",
+            "text": "18450"
+          },
+          "status": "finished_successfully",
+          "end_turn": null,
+          "weight": 1,
+          "metadata": {},
+          "recipient": "all",
+          "channel": null
+        },
+        "parent": "py",
+        "children": [
+          "quote"
+        ]
+      },
+      "quote": {
+        "id": "quote",
+        "message": {
+          "id": "quote",
+          "author": {
+            "role": "tool",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1780392618,
+          "update_time": null,
+          "content": {
+            "content_type": "tether_quote",
+            "url": "https://example.com/budget-guide",
+            "domain": "example.com",
+            "title": "Budget guide",
+            "text": "Totals belong in the last row."
+          },
+          "status": "finished_successfully",
+          "end_turn": null,
+          "weight": 1,
+          "metadata": {},
+          "recipient": "all",
+          "channel": null
+        },
+        "parent": "out",
+        "children": [
+          "ans"
+        ]
+      },
+      "ans": {
+        "id": "ans",
+        "message": {
+          "id": "ans",
+          "author": {
+            "role": "assistant",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1780392620,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "The total in column C is 18,450."
+            ]
+          },
+          "status": "finished_successfully",
+          "end_turn": true,
+          "weight": 1,
+          "metadata": {
+            "model_slug": "gpt-4o"
+          },
+          "recipient": "all",
+          "channel": null
+        },
+        "parent": "quote",
+        "children": []
+      }
+    },
+    "current_node": "ans",
+    "conversation_id": "chatgpt-tools-0002",
+    "id": "chatgpt-tools-0002"
+  },
+  {
+    "title": "Odd content",
+    "create_time": 1789668000,
+    "update_time": 1789668060,
+    "mapping": {
+      "r": {
+        "id": "r",
+        "message": null,
+        "parent": null,
+        "children": [
+          "u"
+        ]
+      },
+      "u": {
+        "id": "u",
+        "message": {
+          "id": "u",
+          "author": {
+            "role": "user",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1789668000,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "This does not sound like me at all."
+            ]
+          },
+          "status": "finished_successfully",
+          "end_turn": null,
+          "weight": 1,
+          "metadata": {},
+          "recipient": "all",
+          "channel": null
+        },
+        "parent": "r",
+        "children": [
+          "w"
+        ]
+      },
+      "w": {
+        "id": "w",
+        "message": {
+          "id": "w",
+          "author": {
+            "role": "assistant",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1789668005,
+          "update_time": null,
+          "content": {
+            "content_type": "mystery_widget",
+            "payload": 42
+          },
+          "status": "finished_successfully",
+          "end_turn": true,
+          "weight": 1,
+          "metadata": {},
+          "recipient": "all",
+          "channel": null
+        },
+        "parent": "u",
+        "children": [
+          "a"
+        ]
+      },
+      "a": {
+        "id": "a",
+        "message": {
+          "id": "a",
+          "author": {
+            "role": "assistant",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1789668010,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Understood. Here is a plainer version."
+            ]
+          },
+          "status": "finished_successfully",
+          "end_turn": true,
+          "weight": 1,
+          "metadata": {},
+          "recipient": "all",
+          "channel": null
+        },
+        "parent": "w",
+        "children": []
+      }
+    },
+    "current_node": "a",
+    "conversation_id": "chatgpt-unknown-0003",
+    "id": "chatgpt-unknown-0003"
+  }
+]

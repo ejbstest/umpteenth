@@ -1,0 +1,7 @@
+{"conversation":"seed","title":"Redaction seed","role":"user","content":"Email me at jordan.rivera@example.com or j.rivera+work@mail.example.org.","ts":"2026-05-10T10:00:00Z"}
+{"conversation":"seed","role":"user","content":"Call 415-555-0134 or (212) 555-0188, or from abroad +44 20 7946 0958.","ts":"2026-05-11T10:00:00Z"}
+{"conversation":"seed","role":"user","content":"My OpenAI key is sk-proj-AbCdEfGhIjKlMnOpQrStUvWx123456 and Anthropic is sk-ant-api03-ZyXwVuTsRqPoNmLkJiHg-0987654321.","ts":"2026-05-12T10:00:00Z"}
+{"conversation":"seed","role":"user","content":"AWS AKIAIOSFODNN7EXAMPLE, GitHub ghp_aBcDeFgHiJkLmNoPqRsTuVwXyZ0123456789, Slack xoxb-1234567890-abcdefghij.","ts":"2026-05-13T10:00:00Z"}
+{"conversation":"seed","role":"user","content":"Card 4242 4242 4242 4242, also 5555-5555-5555-4444. Order number 1234 5678 9012 3456 is not a card.","ts":"2026-05-14T10:00:00Z"}
+{"conversation":"seed","role":"user","content":"Ask Priya Natarajan and priya about it; Jordan Rivera agreed.","ts":"2026-05-15T10:00:00Z"}
+{"conversation":"seed","role":"user","content":"The meeting is on 2026-05-12 at 10:30, budget 18450, year 2026.","ts":"2026-05-16T10:00:00Z"}

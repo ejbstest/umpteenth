@@ -1,0 +1,1075 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Beta adapters > Claude Code: merges split replies, drops meta and subagent lines, marks tool results 1`] = `
+{
+  "beta": true,
+  "conversations": [
+    {
+      "createdAt": "2026-11-03T10:00:00.000Z",
+      "entities": {
+        "files": [],
+        "languages": [],
+        "urls": [],
+      },
+      "id": "cc-session-0001",
+      "messages": [
+        {
+          "blocks": [
+            {
+              "text": "Add a CSV export to the report page. Edit the existing file in place.",
+              "type": "text",
+            },
+          ],
+          "createdAt": "2026-11-03T10:00:00.000Z",
+          "id": "cc-1",
+          "index": 0,
+          "role": "user",
+          "text": "Add a CSV export to the report page. Edit the existing file in place.",
+        },
+        {
+          "blocks": [
+            {
+              "id": "toolu_1",
+              "input": {
+                "file_path": "src/report.ts",
+              },
+              "name": "Read",
+              "type": "tool_call",
+            },
+          ],
+          "createdAt": "2026-11-03T10:00:06.000Z",
+          "id": "cc-3",
+          "index": 1,
+          "model": "claude-sonnet-4-5",
+          "parentId": "cc-1",
+          "role": "assistant",
+          "text": "",
+        },
+        {
+          "blocks": [
+            {
+              "forId": "toolu_1",
+              "output": "export function report() {}",
+              "type": "tool_result",
+            },
+          ],
+          "createdAt": "2026-11-03T10:00:07.000Z",
+          "id": "cc-4",
+          "index": 2,
+          "parentId": "cc-3",
+          "role": "tool",
+          "text": "",
+        },
+        {
+          "blocks": [
+            {
+              "text": "Should I add a header row?",
+              "type": "text",
+            },
+          ],
+          "createdAt": "2026-11-03T10:00:09.000Z",
+          "id": "cc-5",
+          "index": 3,
+          "model": "claude-sonnet-4-5",
+          "parentId": "cc-4",
+          "role": "assistant",
+          "text": "Should I add a header row?",
+        },
+        {
+          "blocks": [
+            {
+              "text": "You decide.",
+              "type": "text",
+            },
+          ],
+          "createdAt": "2026-11-03T10:01:00.000Z",
+          "id": "cc-6",
+          "index": 4,
+          "parentId": "cc-5",
+          "role": "user",
+          "text": "You decide.",
+        },
+      ],
+      "project": "afterword-demo",
+      "provider": "claude-code",
+      "title": "Add CSV export to the report",
+      "updatedAt": "2026-11-03T10:01:00.000Z",
+      "warnings": [],
+    },
+  ],
+  "provider": "claude-code",
+  "stats": {
+    "byMonth": {
+      "2026-11": 1,
+    },
+    "conversations": 1,
+    "messages": 5,
+    "skipped": 0,
+  },
+  "warnings": [
+    "file: skipped records in an unrecognized shape",
+    "Claude Code: left out 1 subagent lines",
+  ],
+}
+`;
+
+exports[`Beta adapters > Codex: reads response items, marks injected context as system, ignores UI events 1`] = `
+{
+  "beta": true,
+  "conversations": [
+    {
+      "createdAt": "2026-10-15T12:00:00.000Z",
+      "entities": {
+        "files": [],
+        "languages": [],
+        "urls": [],
+      },
+      "id": "codex-session-0001",
+      "messages": [
+        {
+          "blocks": [
+            {
+              "text": "<environment_context>
+  <cwd>/Users/sam/code/sheet-tool</cwd>
+</environment_context>",
+              "type": "text",
+            },
+          ],
+          "createdAt": "2026-10-15T12:00:00.100Z",
+          "id": "codex-session-0001-0",
+          "index": 0,
+          "role": "system",
+          "text": "<environment_context>
+  <cwd>/Users/sam/code/sheet-tool</cwd>
+</environment_context>",
+        },
+        {
+          "blocks": [
+            {
+              "text": "That should have been a table. Fix the output format.",
+              "type": "text",
+            },
+          ],
+          "createdAt": "2026-10-15T12:00:01.000Z",
+          "id": "codex-session-0001-1",
+          "index": 1,
+          "role": "user",
+          "text": "That should have been a table. Fix the output format.",
+        },
+        {
+          "blocks": [
+            {
+              "id": "call_a",
+              "input": "{"command":["sed","-n","1,20p","out.md"]}",
+              "name": "shell",
+              "type": "tool_call",
+            },
+          ],
+          "createdAt": "2026-10-15T12:00:04.000Z",
+          "id": "codex-session-0001-2",
+          "index": 2,
+          "role": "assistant",
+          "text": "",
+        },
+        {
+          "blocks": [
+            {
+              "forId": "call_a",
+              "output": "{"output":"a,b\\n1,2","metadata":{"exit_code":0}}",
+              "type": "tool_result",
+            },
+          ],
+          "createdAt": "2026-10-15T12:00:05.000Z",
+          "id": "codex-session-0001-3",
+          "index": 3,
+          "role": "tool",
+          "text": "",
+        },
+        {
+          "blocks": [
+            {
+              "text": "| a | b |
+|---|---|
+| 1 | 2 |",
+              "type": "text",
+            },
+          ],
+          "createdAt": "2026-10-15T12:00:06.000Z",
+          "id": "codex-session-0001-4",
+          "index": 4,
+          "role": "assistant",
+          "text": "| a | b |
+|---|---|
+| 1 | 2 |",
+        },
+      ],
+      "project": "sheet-tool",
+      "provider": "codex",
+      "title": "That should have been a table. Fix the output format.",
+      "updatedAt": "2026-10-15T12:00:06.000Z",
+      "warnings": [],
+    },
+  ],
+  "provider": "codex",
+  "stats": {
+    "byMonth": {
+      "2026-10": 1,
+    },
+    "conversations": 1,
+    "messages": 5,
+    "skipped": 0,
+  },
+  "warnings": [],
+}
+`;
+
+exports[`Beta adapters > Gemini: groups prompts by time and leaves out other products 1`] = `
+{
+  "beta": true,
+  "conversations": [
+    {
+      "createdAt": "2026-10-01T09:00:00.000Z",
+      "entities": {
+        "files": [],
+        "languages": [],
+        "urls": [],
+      },
+      "id": "gemini-2026-10-01T09:00:00.000Z",
+      "messages": [
+        {
+          "blocks": [
+            {
+              "text": "Rewrite the intro for my newsletter about cycling routes",
+              "type": "text",
+            },
+          ],
+          "createdAt": "2026-10-01T09:00:00.000Z",
+          "id": "gemini-2026-10-01T09:00:00.000Z-0",
+          "index": 0,
+          "role": "user",
+          "text": "Rewrite the intro for my newsletter about cycling routes",
+        },
+        {
+          "blocks": [
+            {
+              "text": "Make this sound less robotic. Like a person wrote it.",
+              "type": "text",
+            },
+          ],
+          "createdAt": "2026-10-01T09:00:30.000Z",
+          "id": "gemini-2026-10-01T09:00:30.000Z-1",
+          "index": 1,
+          "role": "user",
+          "text": "Make this sound less robotic. Like a person wrote it.",
+        },
+      ],
+      "provider": "gemini",
+      "title": "Rewrite the intro for my newsletter about cycling routes",
+      "updatedAt": "2026-10-01T09:00:30.000Z",
+      "warnings": [],
+    },
+    {
+      "createdAt": "2026-10-04T18:00:00.000Z",
+      "entities": {
+        "files": [],
+        "languages": [],
+        "urls": [],
+      },
+      "id": "gemini-2026-10-04T18:00:00.000Z",
+      "messages": [
+        {
+          "blocks": [
+            {
+              "text": "Plan a 3-day trip to Porto",
+              "type": "text",
+            },
+          ],
+          "createdAt": "2026-10-04T18:00:00.000Z",
+          "id": "gemini-2026-10-04T18:00:00.000Z-0",
+          "index": 0,
+          "role": "user",
+          "text": "Plan a 3-day trip to Porto",
+        },
+      ],
+      "provider": "gemini",
+      "title": "Plan a 3-day trip to Porto",
+      "updatedAt": "2026-10-04T18:00:00.000Z",
+      "warnings": [],
+    },
+  ],
+  "provider": "gemini",
+  "stats": {
+    "byMonth": {
+      "2026-10": 2,
+    },
+    "conversations": 2,
+    "messages": 3,
+    "skipped": 0,
+  },
+  "warnings": [
+    "Google Takeout: left out activity from products other than Gemini",
+    "Gemini: Takeout responses are not read yet, so Gemini conversations show your prompts only",
+  ],
+}
+`;
+
+exports[`Beta adapters > Perplexity Markdown: headings are questions, links become citations 1`] = `
+{
+  "beta": true,
+  "conversations": [
+    {
+      "entities": {
+        "files": [],
+        "languages": [],
+        "urls": [
+          "https://example.org/ai-act-timeline",
+          "https://example.org/summary",
+        ],
+      },
+      "id": "eu-ai-act-thread",
+      "messages": [
+        {
+          "blocks": [
+            {
+              "text": "What changed in the EU AI Act timeline this year?",
+              "type": "text",
+            },
+          ],
+          "id": "eu-ai-act-thread-0",
+          "index": 0,
+          "role": "user",
+          "text": "What changed in the EU AI Act timeline this year?",
+        },
+        {
+          "blocks": [
+            {
+              "text": "The main obligations for general-purpose models started applying in August [1].
+
+[1]: https://example.org/ai-act-timeline",
+              "type": "text",
+            },
+            {
+              "type": "citation",
+              "url": "https://example.org/ai-act-timeline",
+            },
+          ],
+          "id": "eu-ai-act-thread-1",
+          "index": 1,
+          "role": "assistant",
+          "text": "The main obligations for general-purpose models started applying in August [1].
+
+[1]: https://example.org/ai-act-timeline",
+        },
+        {
+          "blocks": [
+            {
+              "text": "Shorter. Three bullets.",
+              "type": "text",
+            },
+          ],
+          "id": "eu-ai-act-thread-2",
+          "index": 2,
+          "role": "user",
+          "text": "Shorter. Three bullets.",
+        },
+        {
+          "blocks": [
+            {
+              "text": "- GPAI obligations apply from August
+- High-risk rules come later
+- See the [official summary](https://example.org/summary)
+
+Answer from Perplexity: pplx.ai/share",
+              "type": "text",
+            },
+            {
+              "title": "official summary",
+              "type": "citation",
+              "url": "https://example.org/summary",
+            },
+          ],
+          "id": "eu-ai-act-thread-3",
+          "index": 3,
+          "role": "assistant",
+          "text": "- GPAI obligations apply from August
+- High-risk rules come later
+- See the [official summary](https://example.org/summary)
+
+Answer from Perplexity: pplx.ai/share",
+        },
+      ],
+      "provider": "perplexity",
+      "title": "What changed in the EU AI Act timeline this year?",
+      "warnings": [
+        "Markdown threads carry no dates, so this conversation is left out of the timeline",
+      ],
+    },
+  ],
+  "provider": "perplexity",
+  "stats": {
+    "byMonth": {},
+    "conversations": 1,
+    "messages": 4,
+    "skipped": 0,
+  },
+  "warnings": [],
+}
+`;
+
+exports[`ChatGPT > keeps every branch when asked, with branch numbers 1`] = `
+[
+  [
+    "u1",
+    0,
+  ],
+  [
+    "a1b",
+    0,
+  ],
+  [
+    "u2b",
+    0,
+  ],
+  [
+    "a3",
+    0,
+  ],
+  [
+    "a1",
+    1,
+  ],
+  [
+    "u2",
+    2,
+  ],
+  [
+    "a2",
+    2,
+  ],
+]
+`;
+
+exports[`ChatGPT > matches the snapshot (active branch) 1`] = `
+{
+  "conversations": [
+    {
+      "branches": 3,
+      "createdAt": "2026-04-09T14:00:00.000Z",
+      "edits": 1,
+      "entities": {
+        "files": [],
+        "languages": [
+          "text",
+        ],
+        "urls": [],
+      },
+      "id": "chatgpt-branched-0001",
+      "messages": [
+        {
+          "blocks": [
+            {
+              "text": "Draft a short note to the team about moving the launch to May 12.",
+              "type": "text",
+            },
+          ],
+          "createdAt": "2026-04-09T14:00:05.000Z",
+          "id": "u1",
+          "index": 0,
+          "role": "user",
+          "text": "Draft a short note to the team about moving the launch to May 12.",
+        },
+        {
+          "blocks": [
+            {
+              "text": "Hi team, the launch moves to May 12. The extra two weeks go to onboarding fixes. Questions to Dana.",
+              "type": "text",
+            },
+          ],
+          "createdAt": "2026-04-09T14:01:10.000Z",
+          "id": "a1b",
+          "index": 1,
+          "model": "gpt-4o",
+          "parentId": "u1",
+          "role": "assistant",
+          "text": "Hi team, the launch moves to May 12. The extra two weeks go to onboarding fixes. Questions to Dana.",
+        },
+        {
+          "blocks": [
+            {
+              "text": "Shorter. Half this. And put the date in a table.",
+              "type": "text",
+            },
+          ],
+          "createdAt": "2026-04-09T14:06:00.000Z",
+          "id": "u2b",
+          "index": 2,
+          "parentId": "a1b",
+          "role": "user",
+          "text": "Shorter. Half this. And put the date in a table.",
+        },
+        {
+          "blocks": [
+            {
+              "text": "Launch moves to May 12.
+
+| Item | Date |
+|---|---|
+| Launch | May 12 |",
+              "type": "text",
+            },
+            {
+              "code": "Launch: May 12",
+              "language": "text",
+              "type": "code",
+            },
+          ],
+          "createdAt": "2026-04-09T14:06:15.000Z",
+          "id": "a3",
+          "index": 3,
+          "model": "gpt-4o",
+          "parentId": "u2b",
+          "role": "assistant",
+          "text": "Launch moves to May 12.
+
+| Item | Date |
+|---|---|
+| Launch | May 12 |
+
+Launch: May 12",
+        },
+      ],
+      "provider": "chatgpt",
+      "regenerations": 1,
+      "title": "Launch note for the team",
+      "updatedAt": "2026-04-09T14:12:00.000Z",
+      "warnings": [],
+    },
+    {
+      "branches": 1,
+      "createdAt": "2026-06-02T09:30:00.000Z",
+      "edits": 0,
+      "entities": {
+        "files": [
+          "q2-budget.csv",
+        ],
+        "languages": [],
+        "urls": [
+          "https://example.com/budget-guide",
+        ],
+      },
+      "id": "chatgpt-tools-0002",
+      "messages": [
+        {
+          "blocks": [
+            {
+              "text": "I run a small design studio.
+
+Keep answers under 150 words.",
+              "type": "text",
+            },
+          ],
+          "createdAt": "2026-06-02T09:30:00.000Z",
+          "id": "ctx",
+          "index": 0,
+          "role": "system",
+          "text": "I run a small design studio.
+
+Keep answers under 150 words.",
+        },
+        {
+          "blocks": [
+            {
+              "type": "image_ref",
+            },
+            {
+              "text": "What is the total in column C?",
+              "type": "text",
+            },
+            {
+              "mime": "text/csv",
+              "name": "q2-budget.csv",
+              "type": "file_ref",
+            },
+          ],
+          "createdAt": "2026-06-02T09:30:10.000Z",
+          "id": "q1",
+          "index": 1,
+          "parentId": "ctx",
+          "role": "user",
+          "text": "What is the total in column C?",
+        },
+        {
+          "blocks": [
+            {
+              "input": "import pandas as pd
+df = pd.read_csv('q2-budget.csv')
+df['C'].sum()",
+              "name": "python",
+              "type": "tool_call",
+            },
+          ],
+          "createdAt": "2026-06-02T09:30:15.000Z",
+          "id": "py",
+          "index": 2,
+          "model": "gpt-4o",
+          "parentId": "q1",
+          "role": "assistant",
+          "text": "",
+        },
+        {
+          "blocks": [
+            {
+              "output": "18450",
+              "type": "tool_result",
+            },
+          ],
+          "createdAt": "2026-06-02T09:30:16.000Z",
+          "id": "out",
+          "index": 3,
+          "parentId": "py",
+          "role": "tool",
+          "text": "",
+        },
+        {
+          "blocks": [
+            {
+              "title": "Budget guide",
+              "type": "citation",
+              "url": "https://example.com/budget-guide",
+            },
+          ],
+          "createdAt": "2026-06-02T09:30:18.000Z",
+          "id": "quote",
+          "index": 4,
+          "parentId": "out",
+          "role": "tool",
+          "text": "",
+        },
+        {
+          "blocks": [
+            {
+              "text": "The total in column C is 18,450.",
+              "type": "text",
+            },
+          ],
+          "createdAt": "2026-06-02T09:30:20.000Z",
+          "id": "ans",
+          "index": 5,
+          "model": "gpt-4o",
+          "parentId": "quote",
+          "role": "assistant",
+          "text": "The total in column C is 18,450.",
+        },
+      ],
+      "provider": "chatgpt",
+      "regenerations": 0,
+      "title": "Budget spreadsheet check",
+      "updatedAt": "2026-06-02T09:34:00.000Z",
+      "warnings": [],
+    },
+    {
+      "branches": 1,
+      "createdAt": "2026-09-17T18:00:00.000Z",
+      "edits": 0,
+      "entities": {
+        "files": [],
+        "languages": [],
+        "urls": [],
+      },
+      "id": "chatgpt-unknown-0003",
+      "messages": [
+        {
+          "blocks": [
+            {
+              "text": "This does not sound like me at all.",
+              "type": "text",
+            },
+          ],
+          "createdAt": "2026-09-17T18:00:00.000Z",
+          "id": "u",
+          "index": 0,
+          "role": "user",
+          "text": "This does not sound like me at all.",
+        },
+        {
+          "blocks": [
+            {
+              "text": "Understood. Here is a plainer version.",
+              "type": "text",
+            },
+          ],
+          "createdAt": "2026-09-17T18:00:10.000Z",
+          "id": "a",
+          "index": 1,
+          "parentId": "u",
+          "role": "assistant",
+          "text": "Understood. Here is a plainer version.",
+        },
+      ],
+      "provider": "chatgpt",
+      "regenerations": 0,
+      "title": "Odd content",
+      "updatedAt": "2026-09-17T18:01:00.000Z",
+      "warnings": [],
+    },
+  ],
+  "provider": "chatgpt",
+  "stats": {
+    "byMonth": {
+      "2026-04": 1,
+      "2026-06": 1,
+      "2026-09": 1,
+    },
+    "conversations": 3,
+    "messages": 12,
+    "skipped": 1,
+  },
+  "warnings": [
+    "ChatGPT: skipped messages with content type "mystery_widget"",
+  ],
+}
+`;
+
+exports[`Claude > matches the snapshot, including tool and thinking blocks 1`] = `
+{
+  "conversations": [
+    {
+      "branches": 1,
+      "createdAt": "2026-05-02T10:00:00.000Z",
+      "edits": 0,
+      "entities": {
+        "files": [
+          "last-email.txt",
+        ],
+        "languages": [],
+        "urls": [],
+      },
+      "id": "claude-conv-0001",
+      "messages": [
+        {
+          "blocks": [
+            {
+              "text": "Try again in the tone of my last email.",
+              "type": "text",
+            },
+            {
+              "mime": "text/plain",
+              "name": "last-email.txt",
+              "type": "file_ref",
+            },
+          ],
+          "createdAt": "2026-05-02T10:00:00.000Z",
+          "id": "c1-m1",
+          "index": 0,
+          "role": "user",
+          "text": "Try again in the tone of my last email.",
+        },
+        {
+          "blocks": [
+            {
+              "text": "Hi Morgan, quick update on the grant: the draft is attached.",
+              "type": "text",
+            },
+          ],
+          "createdAt": "2026-05-02T10:00:30.000Z",
+          "id": "c1-m2",
+          "index": 1,
+          "role": "assistant",
+          "text": "Hi Morgan, quick update on the grant: the draft is attached.",
+        },
+      ],
+      "provider": "claude",
+      "regenerations": 0,
+      "title": "Grant application tone",
+      "updatedAt": "2026-05-02T10:20:00.000Z",
+      "warnings": [],
+    },
+    {
+      "branches": 1,
+      "createdAt": "2026-10-21T16:00:00.000Z",
+      "edits": 0,
+      "entities": {
+        "files": [
+          "venue-shortlist.png",
+        ],
+        "languages": [],
+        "urls": [],
+      },
+      "id": "claude-conv-0002",
+      "messages": [
+        {
+          "blocks": [
+            {
+              "text": "Find three venues in Lisbon for 40 people. Keep the same format as last time.",
+              "type": "text",
+            },
+            {
+              "name": "venue-shortlist.png",
+              "type": "file_ref",
+            },
+          ],
+          "createdAt": "2026-10-21T16:00:00.000Z",
+          "id": "c2-m1",
+          "index": 0,
+          "role": "user",
+          "text": "Find three venues in Lisbon for 40 people. Keep the same format as last time.",
+        },
+        {
+          "blocks": [
+            {
+              "text": "The user wants a short list in their usual format.",
+              "type": "thinking",
+            },
+            {
+              "id": "toolu_synthetic01",
+              "input": {
+                "query": "Lisbon event venue 40 people",
+              },
+              "name": "web_search",
+              "type": "tool_call",
+            },
+            {
+              "forId": "toolu_synthetic01",
+              "output": "Result: Casa Exemplo, capacity 45.",
+              "type": "tool_result",
+            },
+            {
+              "text": "1. Casa Exemplo (45 people)
+2. Armazém Teste (60 people)
+3. Sala Modelo (40 people)",
+              "type": "text",
+            },
+          ],
+          "createdAt": "2026-10-21T16:00:40.000Z",
+          "id": "c2-m2",
+          "index": 1,
+          "role": "assistant",
+          "text": "1. Casa Exemplo (45 people)
+2. Armazém Teste (60 people)
+3. Sala Modelo (40 people)",
+        },
+      ],
+      "provider": "claude",
+      "regenerations": 0,
+      "title": "Search for venue options",
+      "updatedAt": "2026-10-21T16:05:00.000Z",
+      "warnings": [],
+    },
+  ],
+  "provider": "claude",
+  "stats": {
+    "byMonth": {
+      "2026-05": 1,
+      "2026-10": 1,
+    },
+    "conversations": 2,
+    "messages": 4,
+    "skipped": 0,
+  },
+  "warnings": [],
+}
+`;
+
+exports[`Generic > reads JSONL with role and content, grouped by conversation 1`] = `
+{
+  "conversations": [
+    {
+      "createdAt": "2026-07-30T08:00:00.000Z",
+      "entities": {
+        "files": [],
+        "languages": [],
+        "urls": [],
+      },
+      "id": "g1",
+      "messages": [
+        {
+          "blocks": [
+            {
+              "text": "Prep me for the 3pm with the vendor. As a table.",
+              "type": "text",
+            },
+          ],
+          "createdAt": "2026-07-30T08:00:00.000Z",
+          "id": "0",
+          "index": 0,
+          "role": "user",
+          "text": "Prep me for the 3pm with the vendor. As a table.",
+        },
+        {
+          "blocks": [
+            {
+              "text": "Here are the points to cover.",
+              "type": "text",
+            },
+          ],
+          "createdAt": "2026-07-30T08:00:10.000Z",
+          "id": "1",
+          "index": 1,
+          "role": "assistant",
+          "text": "Here are the points to cover.",
+        },
+        {
+          "blocks": [
+            {
+              "text": "Cut it to three sentences.",
+              "type": "text",
+            },
+          ],
+          "createdAt": "2026-07-30T08:01:00.000Z",
+          "id": "2",
+          "index": 2,
+          "role": "user",
+          "text": "Cut it to three sentences.",
+        },
+      ],
+      "provider": "generic",
+      "title": "Meeting prep",
+      "updatedAt": "2026-07-30T08:01:00.000Z",
+      "warnings": [],
+    },
+    {
+      "createdAt": "2026-11-12T20:00:00.000Z",
+      "entities": {
+        "files": [],
+        "languages": [],
+        "urls": [],
+      },
+      "id": "g2",
+      "messages": [
+        {
+          "blocks": [
+            {
+              "text": "Summarize where we are so I can continue in Claude Code.",
+              "type": "text",
+            },
+          ],
+          "createdAt": "2026-11-12T20:00:00.000Z",
+          "id": "0",
+          "index": 0,
+          "role": "user",
+          "text": "Summarize where we are so I can continue in Claude Code.",
+        },
+        {
+          "blocks": [
+            {
+              "text": "Objective: ship the parser. Next: fixtures.",
+              "type": "text",
+            },
+          ],
+          "createdAt": "2026-11-12T20:00:09.000Z",
+          "id": "1",
+          "index": 1,
+          "role": "assistant",
+          "text": "Objective: ship the parser. Next: fixtures.",
+        },
+      ],
+      "provider": "generic",
+      "title": "Summarize where we are so I can continue in Claude Code.",
+      "updatedAt": "2026-11-12T20:00:09.000Z",
+      "warnings": [],
+    },
+  ],
+  "provider": "generic",
+  "stats": {
+    "byMonth": {
+      "2026-07": 1,
+      "2026-11": 1,
+    },
+    "conversations": 2,
+    "messages": 5,
+    "skipped": 0,
+  },
+  "warnings": [],
+}
+`;
+
+exports[`Generic > reads OpenAI-style messages with tool calls 1`] = `
+{
+  "conversations": [
+    {
+      "entities": {
+        "files": [],
+        "languages": [],
+        "urls": [],
+      },
+      "id": "oa-1",
+      "messages": [
+        {
+          "blocks": [
+            {
+              "text": "You are a helpful assistant.",
+              "type": "text",
+            },
+          ],
+          "id": "0",
+          "index": 0,
+          "role": "system",
+          "text": "You are a helpful assistant.",
+        },
+        {
+          "blocks": [
+            {
+              "text": "Write release notes for v2. No emoji.",
+              "type": "text",
+            },
+          ],
+          "id": "1",
+          "index": 1,
+          "role": "user",
+          "text": "Write release notes for v2. No emoji.",
+        },
+        {
+          "blocks": [
+            {
+              "id": "call_1",
+              "input": "{"version":"2"}",
+              "name": "get_changelog",
+              "type": "tool_call",
+            },
+          ],
+          "id": "2",
+          "index": 2,
+          "role": "assistant",
+          "text": "",
+        },
+        {
+          "blocks": [
+            {
+              "forId": "call_1",
+              "output": "Added export. Fixed login.",
+              "type": "tool_result",
+            },
+          ],
+          "id": "3",
+          "index": 3,
+          "role": "tool",
+          "text": "",
+        },
+        {
+          "blocks": [
+            {
+              "text": "v2 adds export and fixes login.",
+              "type": "text",
+            },
+          ],
+          "id": "4",
+          "index": 4,
+          "role": "assistant",
+          "text": "v2 adds export and fixes login.",
+        },
+      ],
+      "provider": "generic",
+      "title": "Release notes",
+      "warnings": [],
+    },
+  ],
+  "provider": "generic",
+  "stats": {
+    "byMonth": {},
+    "conversations": 1,
+    "messages": 5,
+    "skipped": 0,
+  },
+  "warnings": [],
+}
+`;

@@ -1,0 +1,119 @@
+[
+  {
+    "uuid": "claude-conv-0001",
+    "name": "Grant application tone",
+    "summary": "",
+    "created_at": "2026-05-02T10:00:00.000000Z",
+    "updated_at": "2026-05-02T10:20:00.000000Z",
+    "account": {
+      "uuid": "acct-synthetic"
+    },
+    "chat_messages": [
+      {
+        "uuid": "c1-m1",
+        "text": "Try again in the tone of my last email.",
+        "content": [
+          {
+            "start_timestamp": "2026-05-02T10:00:00Z",
+            "stop_timestamp": "2026-05-02T10:00:00Z",
+            "type": "text",
+            "text": "Try again in the tone of my last email.",
+            "citations": []
+          }
+        ],
+        "sender": "human",
+        "created_at": "2026-05-02T10:00:00.000000Z",
+        "updated_at": "2026-05-02T10:00:00.000000Z",
+        "attachments": [
+          {
+            "file_name": "last-email.txt",
+            "file_size": 512,
+            "file_type": "text/plain",
+            "extracted_content": "Hi Morgan, quick update on the grant."
+          }
+        ],
+        "files": []
+      },
+      {
+        "uuid": "c1-m2",
+        "text": "Hi Morgan, quick update on the grant: the draft is attached.",
+        "content": [
+          {
+            "type": "text",
+            "text": "Hi Morgan, quick update on the grant: the draft is attached.",
+            "citations": []
+          }
+        ],
+        "sender": "assistant",
+        "created_at": "2026-05-02T10:00:30.000000Z",
+        "updated_at": "2026-05-02T10:00:30.000000Z",
+        "attachments": [],
+        "files": []
+      }
+    ]
+  },
+  {
+    "uuid": "claude-conv-0002",
+    "name": "Search for venue options",
+    "created_at": "2026-10-21T16:00:00.000000Z",
+    "updated_at": "2026-10-21T16:05:00.000000Z",
+    "chat_messages": [
+      {
+        "uuid": "c2-m1",
+        "text": "Find three venues in Lisbon for 40 people. Keep the same format as last time.",
+        "content": [
+          {
+            "type": "text",
+            "text": "Find three venues in Lisbon for 40 people. Keep the same format as last time."
+          }
+        ],
+        "sender": "human",
+        "created_at": "2026-10-21T16:00:00.000000Z",
+        "attachments": [],
+        "files": [
+          {
+            "file_name": "venue-shortlist.png"
+          }
+        ]
+      },
+      {
+        "uuid": "c2-m2",
+        "text": "",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "The user wants a short list in their usual format."
+          },
+          {
+            "type": "tool_use",
+            "id": "toolu_synthetic01",
+            "name": "web_search",
+            "input": {
+              "query": "Lisbon event venue 40 people"
+            }
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_synthetic01",
+            "name": "web_search",
+            "content": [
+              {
+                "type": "text",
+                "text": "Result: Casa Exemplo, capacity 45."
+              }
+            ],
+            "is_error": false
+          },
+          {
+            "type": "text",
+            "text": "1. Casa Exemplo (45 people)\n2. Armazém Teste (60 people)\n3. Sala Modelo (40 people)"
+          }
+        ],
+        "sender": "assistant",
+        "created_at": "2026-10-21T16:00:40.000000Z",
+        "attachments": [],
+        "files": []
+      }
+    ]
+  }
+]

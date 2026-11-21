@@ -1,0 +1,5 @@
+{"conversation":"g1","title":"Meeting prep","role":"user","content":"Prep me for the 3pm with the vendor. As a table.","ts":"2026-07-30T08:00:00Z"}
+{"conversation":"g1","role":"assistant","content":"Here are the points to cover.","ts":"2026-07-30T08:00:10Z"}
+{"conversation":"g1","role":"user","content":"Cut it to three sentences.","ts":"2026-07-30T08:01:00Z"}
+{"conversation":"g2","role":"user","content":[{"type":"text","text":"Summarize where we are so I can continue in Claude Code."}],"ts":"2026-11-12T20:00:00Z"}
+{"conversation":"g2","role":"assistant","content":"Objective: ship the parser. Next: fixtures.","ts":"2026-11-12T20:00:09Z"}

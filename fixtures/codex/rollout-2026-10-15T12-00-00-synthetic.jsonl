@@ -1,0 +1,9 @@
+{"timestamp":"2026-10-15T12:00:00.000Z","type":"session_meta","payload":{"id":"codex-session-0001","timestamp":"2026-10-15T12:00:00.000Z","cwd":"/Users/sam/code/sheet-tool","originator":"codex_cli_rs","cli_version":"0.130.0","instructions":null}}
+{"timestamp":"2026-10-15T12:00:00.100Z","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"<environment_context>\n  <cwd>/Users/sam/code/sheet-tool</cwd>\n</environment_context>"}]}}
+{"timestamp":"2026-10-15T12:00:01.000Z","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"That should have been a table. Fix the output format."}]}}
+{"timestamp":"2026-10-15T12:00:01.050Z","type":"event_msg","payload":{"type":"user_message","message":"That should have been a table. Fix the output format."}}
+{"timestamp":"2026-10-15T12:00:02.000Z","type":"turn_context","payload":{"cwd":"/Users/sam/code/sheet-tool","model":"gpt-5-codex"}}
+{"timestamp":"2026-10-15T12:00:03.000Z","type":"response_item","payload":{"type":"reasoning","summary":[{"type":"summary_text","text":"Switch to a Markdown table."}],"encrypted_content":null}}
+{"timestamp":"2026-10-15T12:00:04.000Z","type":"response_item","payload":{"type":"function_call","name":"shell","arguments":"{\"command\":[\"sed\",\"-n\",\"1,20p\",\"out.md\"]}","call_id":"call_a"}}
+{"timestamp":"2026-10-15T12:00:05.000Z","type":"response_item","payload":{"type":"function_call_output","call_id":"call_a","output":"{\"output\":\"a,b\\n1,2\",\"metadata\":{\"exit_code\":0}}"}}
+{"timestamp":"2026-10-15T12:00:06.000Z","type":"response_item","payload":{"type":"message","role":"assistant","content":[{"type":"output_text","text":"| a | b |\n|---|---|\n| 1 | 2 |"}]}}

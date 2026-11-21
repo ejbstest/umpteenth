@@ -1,0 +1,42 @@
+{
+  "id": "oa-1",
+  "title": "Release notes",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a helpful assistant."
+    },
+    {
+      "role": "user",
+      "content": "Write release notes for v2. No emoji."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_1",
+          "type": "function",
+          "function": {
+            "name": "get_changelog",
+            "arguments": "{\"version\":\"2\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_1",
+      "content": "Added export. Fixed login."
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "v2 adds export and fixes login."
+        }
+      ]
+    }
+  ]
+}
