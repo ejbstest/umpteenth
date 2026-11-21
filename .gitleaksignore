@@ -1,0 +1,8 @@
+# gitleaks false positives: names of browser storage keys, not secrets (reviewed 2026-11-21).
+# KEYS_KEY lists which providers have a saved key (names only); the keys themselves are encrypted in IndexedDB.
+3e00fdc80cbc09a34998ced2476b749e2b19af9a:apps/web/src/security/policy.ts:generic-api-key:46
+3e00fdc80cbc09a34998ced2476b749e2b19af9a:apps/web/src/storage/migrate.ts:generic-api-key:15
+3e00fdc80cbc09a34998ced2476b749e2b19af9a:apps/web/src/storage/migrate.ts:generic-api-key:32
+apps/web/src/security/policy.ts:generic-api-key:46
+apps/web/src/storage/migrate.ts:generic-api-key:15
+apps/web/src/storage/migrate.ts:generic-api-key:32
