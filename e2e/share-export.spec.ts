@@ -9,6 +9,11 @@ import pixelmatch from 'pixelmatch';
 import { PNG } from 'pngjs';
 import { open } from './helpers';
 
+// An image can't carry subpixel (LCD) text smoothing, so the PNG always has grayscale edges. Linux
+// Chromium draws on-screen text with LCD smoothing; turn it off here so the screen capture is
+// compared like with like. macOS never uses LCD text, so this changes nothing there.
+test.use({ launchOptions: { args: ['--disable-lcd-text'] } });
+
 const SIZES = [
   { id: 'portrait', label: 'Portrait, 1080 × 1350', width: 1080, height: 1350 },
   { id: 'wide', label: 'Wide, 1200 × 630', width: 1200, height: 630 },
