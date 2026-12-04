@@ -130,8 +130,12 @@ describe('Agent logs and beta adapters', () => {
     expect(r.provider).toBe('gemini');
     expect(r.conversations).toHaveLength(0);
     expect(r.warnings.join(' ')).toMatch(/Gemini is in beta.*Turn on beta formats in Settings/);
+  });
+
+  it('reads Perplexity Markdown threads by default, flagged as read by a heuristic', async () => {
     const md = await parseExport(fixtureBytes('perplexity/eu-ai-act-thread.md'));
-    expect(md.conversations).toHaveLength(0);
+    expect(md.conversations).toHaveLength(1);
+    expect(md.beta).toBe(true);
   });
 
   it('reads Claude Code and Codex without the beta flag (checked against real files)', async () => {

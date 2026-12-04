@@ -1,7 +1,8 @@
 import { providerLabel } from '@umpteenth/parsers';
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { DropZone } from '../components/DropZone';
+import { NotesSignup, notesInProgress } from '../components/NotesSignup';
 import { bytes, num, range } from '../lib/format';
 import { btn, cx, sectionTitle } from '../lib/ui';
 import { useAudit } from '../store/audit';
@@ -75,6 +76,9 @@ function Parsing() {
           detail={progress ? `${bytes(progress.bytesRead)}${progress.totalBytes ? ` of ${bytes(progress.totalBytes)}` : ''} read, ${num(progress.conversations)} conversations so far` : 'Starting'}
         />
       </div>
+      <div className="mt-10">
+        <NotesSignup source="loading" variant="loading" />
+      </div>
     </section>
   );
 }
@@ -84,6 +88,8 @@ function Summary() {
   const { summary, filters, setFilters, analyze, phase, analyzeStep, reset } = useAudit();
   const enableBeta = useSettings((s) => s.enableBeta);
   const heading = useRef<HTMLHeadingElement>(null);
+  // Set when the audit finished while someone was typing their email: the report waits for them.
+  const [reportWaiting, setReportWaiting] = useState(false);
   useEffect(() => heading.current?.focus(), []);
   if (!summary) return null;
   const providers = [...new Set(summary.conversations.map((c) => c.provider))];
@@ -156,7 +162,9 @@ function Summary() {
           onSubmit={async (e) => {
             e.preventDefault();
             await analyze();
-            if (useAudit.getState().phase === 'ready') navigate('/report');
+            if (useAudit.getState().phase !== 'ready') return;
+            if (notesInProgress()) setReportWaiting(true);
+            else navigate('/report');
           }}
         >
           <h2 id="filters-title" className={cx(sectionTitle, 'text-subsection')}>
@@ -195,7 +203,16 @@ function Summary() {
               ))}
             </fieldset>
           )}
-          {analyzing ? (
+          {reportWaiting ? (
+            <div className="flex flex-wrap items-center gap-3">
+              <Link to="/report" className={btn.primary}>
+                See your report
+              </Link>
+              <span role="status" className="text-ui text-slate">
+                Your audit is ready.
+              </span>
+            </div>
+          ) : analyzing ? (
             <Progress label="Finding patterns" value={analyzeStep?.done ?? 0} max={analyzeStep?.total ?? included} detail={`${num(analyzeStep?.done ?? 0)} of ${num(analyzeStep?.total ?? included)} conversations checked`} />
           ) : (
             <div className="flex flex-wrap gap-3">
@@ -214,6 +231,9 @@ function Summary() {
             </div>
           )}
         </form>
+      </div>
+      <div className="mt-12 max-w-prose">
+        <NotesSignup source="loading" variant="loading" />
       </div>
     </div>
   );

@@ -17,6 +17,7 @@ Umpteenth has no server and no account. Your export is read by code running in y
 - **The audit runs with the network off.** An end-to-end test (`e2e/prod/airgap.spec.ts`) loads the app, cuts the network, reloads from the service worker and runs a full audit, from file to report, fixes, downloads and share card, failing if a single request leaves the machine.
 - **A Content-Security-Policy limits every request.** The site may contact only itself. Model hosts are allowed only after you turn on semantic analysis, and a provider's API only once you save your own key for it. Offline mode blocks every other site, at once. Details are in [`apps/web/src/security/policy.ts`](apps/web/src/security/policy.ts).
 - **Anything sent to an AI provider is shown to you first.** Wording polish and the before-and-after check are off by default, use your own key (encrypted in this browser with a passphrase you choose), and show the exact request, after redaction, before anything is sent.
+- **The newsletter sign-up is the one exception, and it's opt-in.** If you type your email into the Umpteenth Notes form, that address (and which page you signed up from) is posted to this site's own form handler. Nothing from your export or audit goes with it, and nothing is gated behind it. `e2e/notes.spec.ts` checks exactly what is sent.
 - **Check it yourself:** open your browser's Network tab, run an audit, and look. The Privacy page in the app walks you through it.
 
 ## Friction types
@@ -48,7 +49,7 @@ Every line says what it is based on ("Based on 195 requests, 113 of them follow-
 - **Skills** in the Agent Skills format, for requests you build by hand again and again.
 - **A voice guide**, measured from your own messages.
 - **A handoff** (baton/v1) for moving a project to a new chat.
-- **A share card**: your Signature (one line per conversation) and counts, as a PNG of 1080 × 1350 or 1200 × 630. No message text, ever.
+- **Your AI Wrapped**: your year with AI in numbers (conversations, messages, your top pattern, busiest month, peak hour, longest thread) with your Signature, as a PNG of 1080 × 1350 or 1200 × 630. No message text or titles, ever. The original Signature card is still there.
 - **The report** as Markdown or one self-contained web page, and all fixes as a zip.
 - **A replay check** that estimates, as a labeled heuristic, how many follow-ups each rule might have prevented, and an optional before-and-after run of one of your past requests with your own key.
 - **Team audits:** each person shares a summary with counts only, and a lead merges them into a team report with team instructions.
@@ -63,7 +64,8 @@ Every line says what it is based on ("Based on 195 requests, 113 of them follow-
 | Codex | Session logs in `~/.codex/sessions` | Supported, checked against real logs |
 | JSONL or `messages[]` JSON | Any tool that writes role and content | Supported |
 | Gemini (Google Takeout) | Takeout, My Activity, Gemini Apps | Beta, turn on in Settings |
-| Perplexity and Markdown threads | Thread export | Beta, turn on in Settings |
+| Perplexity | Settings, Account, Export data (the `conversations-….json` file) | Supported, checked against a real export |
+| Markdown threads | Perplexity per-thread export, browser extensions, any role-labeled transcript | Supported, read by a heuristic |
 
 Several files at once are merged into one timeline. Field-level notes for each format are in [`docs/formats`](docs/formats).
 
@@ -91,7 +93,7 @@ Real exports go in `private/`, which git ignores. Every fixture is synthetic.
 
 - **Rules miss phrasings they don't know.** On synthetic phrasings held out from rule writing, the rules alone found 20%. Counts are estimates, and the report says so.
 - **Meaning-based matching is off by default.** It helps only a little on held-out phrasings so far and needs calibrating on real exports.
-- **The ChatGPT and Claude formats are assumed** from their public structure until checked against real files; Gemini and Perplexity are beta.
+- **The ChatGPT and Claude formats are assumed** from their public structure until checked against real files; Gemini is beta.
 - **Tested in Chromium.** Safari and Firefox haven't been tested yet; WebGPU paths for local models are unmeasured.
 - **The replay check is a heuristic.** It reads each rule's checkable parts (a word limit, em dashes, Markdown) against the reply before each follow-up.
 - **Small exports say little.** Patterns get reliable from about 50 conversations.

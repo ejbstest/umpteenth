@@ -130,3 +130,11 @@ Exact versions get pinned in the lockfile. `pnpm-workspace.yaml` sets `minimumRe
 ### Questions only you can answer
 
 - None open. The domain is umpteenth.app (2026-11-21).
+
+## Launch prep (2026-12-04)
+
+- **Deployed** to umpteenth.app (Netlify site `umpteenth`) as a prebuilt folder: `apps/web/dist` plus `netlify.toml` with the build step removed. Netlify's own build of the repo failed (exit 2, log in the Netlify dashboard); fix it before relying on Git deploys.
+- **Perplexity data export** (`conversations-….json`) is supported, checked against a real export (keys only): 2,359 of 2,361 threads, 0.01% of messages skipped. Markdown threads are read by default.
+- **2026 AI Wrapped** card is the default share card; the Signature card remains.
+- **Umpteenth Notes** sign-up: Netlify Forms, form `notes`, fields `email` and `source`. Shown while an export is read, under the import summary, after the report's patterns and on the landing page. A finished audit waits instead of navigating away while someone is typing their email.
+- **Checked in WebKit** (Safari's engine): import, audit, report, sign-up, history and both Wrapped PNGs.

@@ -50,9 +50,9 @@ test('with the network gone, a full audit runs end to end', async ({ page, conte
   const [html] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download report as a web page' }).click()]);
   expect(html.suggestedFilename()).toMatch(/\.html$/);
 
-  await page.getByRole('link', { name: 'Make a share card' }).click();
+  await page.getByRole('link', { name: 'Make my AI Wrapped' }).click();
   const [png] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download image' }).click()]);
-  expect(png.suggestedFilename()).toBe('umpteenth-card-1080x1350.png');
+  expect(png.suggestedFilename()).toMatch(/^umpteenth-\d{4}-ai-wrapped-1080x1350\.png$/);
 
   await page.getByRole('link', { name: 'Compare audits' }).click();
   await expect(page.getByRole('heading', { name: 'Compare two audits' })).toBeVisible();

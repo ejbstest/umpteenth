@@ -1,0 +1,27 @@
+{
+  "conversations": [
+    {
+      "context_uuid": "00000000-0000-4000-8000-000000000001",
+      "context_title": "Compare two standing desks",
+      "created_at": "2026-10-02T14:00:00.000000Z",
+      "updated_at": "2026-10-02T14:03:00.000000Z",
+      "mode": "COPILOT",
+      "collection_uuid": null,
+      "entries": [
+        { "entry_uuid": "00000000-0000-4000-8000-0000000000a1", "query": "Compare two standing desks under $500", "answer": "Here are two options [1](https://example.org/desk-a) and [2](https://example.org/desk-b).", "created_at": "2026-10-02T14:00:00.000000Z", "label": null, "query_status": "COMPLETED", "engine_mode": "pro" },
+        { "entry_uuid": "00000000-0000-4000-8000-0000000000a2", "query": "Shorter. Just a table.", "answer": "| Desk | Price |\n|---|---|\n| A | $399 |\n| B | $449 |", "created_at": "2026-10-02T14:03:00.000000Z", "label": null, "query_status": "COMPLETED", "engine_mode": "pro" }
+      ]
+    },
+    {
+      "context_uuid": "00000000-0000-4000-8000-000000000002",
+      "context_title": "Blocked question",
+      "created_at": "2026-10-05T09:00:00.000000Z",
+      "updated_at": "2026-10-05T09:00:00.000000Z",
+      "mode": "CONCISE",
+      "collection_uuid": null,
+      "entries": [
+        { "entry_uuid": "00000000-0000-4000-8000-0000000000b1", "query": "A question that was blocked", "answer": "", "created_at": "2026-10-05T09:00:00.000000Z", "label": null, "query_status": "BLOCKED", "engine_mode": null }
+      ]
+    }
+  ]
+}

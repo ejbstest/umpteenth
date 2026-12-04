@@ -20,6 +20,12 @@
   </head>
   <body>
     <div id="root"></div>
+    <!-- The newsletter form Netlify Forms reads at deploy time. Hidden: the app posts to it with fetch (components/NotesSignup.tsx). -->
+    <form name="notes" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="email" name="email" />
+      <input type="text" name="source" />
+      <input type="text" name="bot-field" />
+    </form>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

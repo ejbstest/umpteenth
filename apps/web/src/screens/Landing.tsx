@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { DropZone } from '../components/DropZone';
+import { NotesSignup } from '../components/NotesSignup';
 import { Signature } from '../components/Signature';
 import { DEMO_MAX_MESSAGES, demoReport } from '../lib/demo';
 import { signatureSummary, signatureTicks } from '../lib/signature';
@@ -77,11 +78,14 @@ export function Landing() {
             It stays on your computer
           </h2>
           <p className="m-0 text-body">Umpteenth reads your export in this browser tab. There is no account and no server: nothing you import is uploaded.</p>
-          <p className="m-0 mt-4 text-body">The only time text leaves is if you choose to have an AI provider polish the wording, with your own key. You see exactly what will be sent first.</p>
+          <p className="m-0 mt-4 text-body">Text leaves only if you choose to have an AI provider polish the wording, with your own key, and you see exactly what will be sent first. The newsletter sign-up sends your email address and nothing else.</p>
           <Link to="/privacy" className={cx(btn.secondary, 'mt-6')}>
             Check it yourself
           </Link>
         </section>
+      </div>
+      <div className="mt-16 max-w-prose">
+        <NotesSignup source="landing" />
       </div>
     </>
   );
