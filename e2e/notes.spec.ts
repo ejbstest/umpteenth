@@ -22,9 +22,11 @@ test('the newsletter sign-up sends only the email and where it was shown, to thi
   expect(posts).toHaveLength(1);
   expect(new URL(posts[0]!.url).pathname).toBe('/');
   expect(Object.fromEntries(new URLSearchParams(posts[0]!.body))).toEqual({ 'form-name': 'notes', email: 'reader@example.com', source: 'report', 'bot-field': '' });
-  // Once signed up, the form stays away.
+  // Once signed up, it says so, and offers another address.
   await page.reload();
-  await expect(page.locator('[data-notes]')).toHaveCount(0);
+  await expect(page.locator('[data-notes]').getByText('You’re subscribed to Umpteenth Notes.')).toBeVisible();
+  await page.locator('[data-notes]').getByRole('button', { name: 'Sign up another email' }).click();
+  await expect(page.locator('[data-notes]').getByLabel('Email address')).toBeVisible();
 });
 
 test('the Wrapped card is the default and carries no message text or titles', async ({ page }) => {

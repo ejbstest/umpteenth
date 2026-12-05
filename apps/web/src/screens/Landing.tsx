@@ -2,6 +2,7 @@ import { useEffect, useMemo } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { DropZone } from '../components/DropZone';
 import { NotesSignup } from '../components/NotesSignup';
+import { showNotes } from '../components/Shell';
 import { Signature } from '../components/Signature';
 import { DEMO_MAX_MESSAGES, demoReport } from '../lib/demo';
 import { signatureSummary, signatureTicks } from '../lib/signature';
@@ -22,10 +23,10 @@ export function Landing() {
   const { parse, loadDemo } = useAudit();
   const sample = useMemo(() => demoReport(), []);
   const ticks = useMemo(() => signatureTicks(sample, { maxMessages: DEMO_MAX_MESSAGES }), [sample]);
-  const { hash } = useLocation();
+  const { hash, key } = useLocation();
   useEffect(() => {
-    if (hash === '#notes') document.getElementById('notes')?.scrollIntoView({ block: 'start' });
-  }, [hash]);
+    if (hash === '#notes') requestAnimationFrame(showNotes);
+  }, [hash, key]);
   return (
     <>
       <section className="pb-10 pt-12 sm:pt-18">

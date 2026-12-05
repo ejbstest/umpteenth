@@ -9,6 +9,14 @@ import { btn, cx } from '../lib/ui';
  */
 
 const DONE_KEY = 'umpteenth.notes.signedUp';
+
+function forget() {
+  try {
+    localStorage.removeItem(DONE_KEY);
+  } catch {
+    /* Storage can be off. */
+  }
+}
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function signedUp(): boolean {
@@ -47,14 +55,13 @@ export function NotesSignup({ source, variant = 'card', pattern }: { source: 'lo
   const id = useId();
   const [email, setEmail] = useState('');
   const [state, setState] = useState<'idle' | 'sending' | 'done' | 'error'>(() => (signedUp() ? 'done' : 'idle'));
-  const [hidden] = useState(() => signedUp());
+  const [returning, setReturning] = useState(() => signedUp());
   useEffect(() => {
     typing = state !== 'done' && email.trim().length > 0;
     return () => {
       typing = false;
     };
   }, [email, state]);
-  if (hidden) return null;
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -84,9 +91,23 @@ export function NotesSignup({ source, variant = 'card', pattern }: { source: 'lo
   return (
     <section aria-labelledby={`${id}-title`} data-notes="" className={cx('rounded-panel border border-line bg-white', loading ? 'p-6' : 'p-6 sm:p-8')}>
       {state === 'done' ? (
-        <p role="status" className="m-0 text-body">
-          <span className="font-semibold">You’re in.</span> Watch your inbox for the first issue. Your chats stayed in this browser.
-        </p>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p role="status" className="m-0 text-body">
+            <span className="font-semibold">{returning ? 'You’re subscribed to Umpteenth Notes.' : 'You’re in.'}</span> {returning ? 'Thanks for reading.' : 'Watch your inbox for the first issue.'} Your chats stayed in this browser.
+          </p>
+          <button
+            type="button"
+            className={btn.link}
+            onClick={() => {
+              forget();
+              setReturning(false);
+              setEmail('');
+              setState('idle');
+            }}
+          >
+            Sign up another email
+          </button>
+        </div>
       ) : (
         <>
           <p className="m-0 text-small font-semibold uppercase tracking-wide text-slate">{loading ? 'While you wait' : 'Free newsletter'}</p>

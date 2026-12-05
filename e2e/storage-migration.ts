@@ -95,7 +95,8 @@ export async function migrationScenario(page: Page, origin: string) {
   await page.goto('/import');
   await upload(page, 'chatgpt-export.zip', seededZip(80, 31));
   await page.getByRole('button', { name: /Run the audit on 80 conversations/ }).click({ timeout: 30_000 });
-  await expect(page).toHaveURL(/\/report$/);
+  // The audit is shown step by step for about 7 s before the report opens (AnalyzingScreen).
+  await expect(page).toHaveURL(/\/report$/, { timeout: 20_000 });
 
   // 2. Store it all under the old names, as the previous version did.
   await putBackUnderOldNames(page);

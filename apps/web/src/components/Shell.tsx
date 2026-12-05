@@ -16,8 +16,18 @@ export function PrivacyPill() {
   );
 }
 
+/** Scrolls to the newsletter sign-up on the landing page and focuses its email box. */
+export function showNotes() {
+  const el = document.getElementById('notes');
+  if (!el) return;
+  const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  el.querySelector<HTMLInputElement>('input[type=email]')?.focus({ preventScroll: true });
+}
+
 export function Header() {
   const navigate = useNavigate();
+  const location = useLocation();
   const reset = useAudit((s) => s.reset);
   return (
     <header className="flex flex-wrap items-center justify-between gap-4 pt-7">
@@ -25,7 +35,16 @@ export function Header() {
         Umpteenth
       </Link>
       <div className="flex flex-wrap items-center gap-3">
-        <Link to={{ pathname: '/', hash: '#notes' }} className={btn.accent}>
+        <Link
+          to={{ pathname: '/', hash: '#notes' }}
+          className={btn.accent}
+          onClick={(e) => {
+            // Already on the landing page: scroll there and put the cursor in the email box.
+            if (location.pathname !== '/') return;
+            e.preventDefault();
+            showNotes();
+          }}
+        >
           Free AI newsletter
         </Link>
         <PrivacyPill />

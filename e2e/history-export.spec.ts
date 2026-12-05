@@ -11,7 +11,8 @@ async function runAudit(page: Page, conversations: number, seed: number) {
   await open(page, '/import');
   await upload(page, `export-${seed}.zip`, seededZip(conversations, seed));
   await page.getByRole('button', { name: new RegExp(`Run the audit on ${conversations} conversations`) }).click({ timeout: 30_000 });
-  await expect(page).toHaveURL(/\/report$/);
+  // The audit is shown step by step for about 7 s before the report opens (AnalyzingScreen).
+  await expect(page).toHaveURL(/\/report$/, { timeout: 20_000 });
 }
 
 async function downloadText(page: Page, name: string): Promise<{ file: string; text: string; bytes: Buffer }> {
