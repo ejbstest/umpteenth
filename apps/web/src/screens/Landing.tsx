@@ -1,5 +1,5 @@
-import { useMemo } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { useEffect, useMemo } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router';
 import { DropZone } from '../components/DropZone';
 import { NotesSignup } from '../components/NotesSignup';
 import { Signature } from '../components/Signature';
@@ -22,12 +22,16 @@ export function Landing() {
   const { parse, loadDemo } = useAudit();
   const sample = useMemo(() => demoReport(), []);
   const ticks = useMemo(() => signatureTicks(sample, { maxMessages: DEMO_MAX_MESSAGES }), [sample]);
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (hash === '#notes') document.getElementById('notes')?.scrollIntoView({ block: 'start' });
+  }, [hash]);
   return (
     <>
       <section className="pb-10 pt-12 sm:pt-18">
         <h1 className="m-0 max-w-headline font-display text-display-sm font-normal sm:text-display">See where you keep correcting your AI.</h1>
         <p className="m-0 mt-6 max-w-lead text-lead text-slate">
-          Drop in your ChatGPT, Claude or Claude Code history. Umpteenth finds the requests you repeat, then writes the instructions, memory and skills that stop them. Your files never leave this browser.
+          Drop in your ChatGPT, Claude, Perplexity or Claude Code history. Umpteenth finds the requests you repeat, then writes the instructions, memory and skills that stop them. Your files never leave this browser.
         </p>
       </section>
 
@@ -37,6 +41,10 @@ export function Landing() {
           navigate('/import');
         }}
       />
+
+      <div id="notes" className="mt-10 max-w-prose scroll-mt-6">
+        <NotesSignup source="landing" />
+      </div>
 
       <section aria-labelledby="sample-title" className="pt-16">
         <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
@@ -83,9 +91,6 @@ export function Landing() {
             Check it yourself
           </Link>
         </section>
-      </div>
-      <div className="mt-16 max-w-prose">
-        <NotesSignup source="landing" />
       </div>
     </>
   );

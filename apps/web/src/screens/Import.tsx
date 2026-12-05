@@ -274,7 +274,7 @@ export function Import() {
   return (
     <div className="pt-12 sm:pt-18">
       <h1 className="m-0 font-display font-normal text-section">Start an audit</h1>
-      <p className="m-0 mb-8 mt-2 max-w-lead text-lead text-slate">Export your history from ChatGPT (Settings, Data controls, Export) or Claude (Settings, Privacy, Export data), then drop the zip here.</p>
+      <p className="m-0 mb-8 mt-2 max-w-lead text-lead text-slate">Export your history from ChatGPT (Settings, Data controls, Export), Claude (Settings, Privacy, Export data) or Perplexity (its account data export), then drop the file here.</p>
       <DropZone onFiles={(files) => void parse(files)} />
     </div>
   );

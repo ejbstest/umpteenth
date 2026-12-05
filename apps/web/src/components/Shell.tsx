@@ -25,6 +25,9 @@ export function Header() {
         Umpteenth
       </Link>
       <div className="flex flex-wrap items-center gap-3">
+        <Link to={{ pathname: '/', hash: '#notes' }} className={btn.accent}>
+          Free AI newsletter
+        </Link>
         <PrivacyPill />
         <button
           type="button"

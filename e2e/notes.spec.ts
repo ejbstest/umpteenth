@@ -13,12 +13,12 @@ test('the newsletter sign-up sends only the email and where it was shown, to thi
   await page.goto('/report?demo');
   const signup = page.locator('[data-notes]');
   await signup.getByLabel('Email address').fill('not-an-email');
-  await signup.getByRole('button', { name: 'Send me the notes' }).click();
+  await signup.getByRole('button', { name: 'Subscribe free' }).click();
   await expect(signup.getByRole('alert')).toContainText('try again');
   expect(posts).toHaveLength(0);
   await signup.getByLabel('Email address').fill('reader@example.com');
-  await signup.getByRole('button', { name: 'Send me the notes' }).click();
-  await expect(page.getByRole('status').filter({ hasText: 'on the list' })).toBeVisible();
+  await signup.getByRole('button', { name: 'Subscribe free' }).click();
+  await expect(page.getByRole('status').filter({ hasText: 'You’re in' })).toBeVisible();
   expect(posts).toHaveLength(1);
   expect(new URL(posts[0]!.url).pathname).toBe('/');
   expect(Object.fromEntries(new URLSearchParams(posts[0]!.body))).toEqual({ 'form-name': 'notes', email: 'reader@example.com', source: 'report', 'bot-field': '' });

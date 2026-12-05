@@ -64,7 +64,7 @@ Every line says what it is based on ("Based on 195 requests, 113 of them follow-
 | Codex | Session logs in `~/.codex/sessions` | Supported, checked against real logs |
 | JSONL or `messages[]` JSON | Any tool that writes role and content | Supported |
 | Gemini (Google Takeout) | Takeout, My Activity, Gemini Apps | Beta, turn on in Settings |
-| Perplexity | Settings, Account, Export data (the `conversations-….json` file) | Supported, checked against a real export |
+| Perplexity | Your account data export from Perplexity (the `conversations-….json` file) | Supported, checked against a real export |
 | Markdown threads | Perplexity per-thread export, browser extensions, any role-labeled transcript | Supported, read by a heuristic |
 
 Several files at once are merged into one timeline. Field-level notes for each format are in [`docs/formats`](docs/formats).
