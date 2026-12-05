@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { NotesSignup } from '../components/NotesSignup';
 import { CARD_SIZES, cardHeadline, ShareCard, wrappedTag, wrappedYear, wrappedYears, type CardSize, type CardStyle, type CardTheme, type HeadlineChoice } from '../components/ShareCard';
 import { download } from '../lib/actions';
 import { cardPng, copyPng } from '../lib/cardImage';
@@ -156,6 +157,9 @@ export function Share() {
             <ShareCard ref={svg} report={report} ticks={ticks} size={size} theme={theme} headline={headline} style={style} url={url} fontsReady={fontsReady} />
           </div>
         </section>
+      </div>
+      <div className="mt-14 max-w-prose">
+        <NotesSignup source="share" />
       </div>
     </div>
   );

@@ -27,7 +27,7 @@ export function DropZone({ onFiles, title = 'Drop your export here', compact = f
     >
       <h2 className="m-0 font-display font-normal text-subsection">{title}</h2>
       <p id={hint} className="m-0 mt-2 max-w-lead text-body text-slate">
-        A ChatGPT or Claude export zip, a conversations.json, Claude Code or Codex session logs, or a JSONL file. You can add several at once.
+        A ChatGPT or Claude export zip, a Perplexity or ChatGPT conversations.json, Claude Code or Codex session logs, or a JSONL file. You can add several at once.
       </p>
       <div className="mt-6 flex flex-wrap items-center gap-4">
         <button type="button" className={btn.primary} aria-describedby={hint} onClick={() => input.current?.click()}>

@@ -1,5 +1,5 @@
 /**
- * Perplexity's account data export (Settings, Account, "Export data"), file
+ * Perplexity's account data export, file
  * `conversations-<date>_<time>-<id>.json`. Checked against a real export on 2026-12-04 (keys only):
  *
  *   { "conversations": [ { context_uuid, context_title, created_at, updated_at, mode,

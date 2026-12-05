@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { fitTicks, hourLabel, wrappedTag, wrappedTitle } from '../src/components/ShareCard';
+import type { SigTick } from '../src/lib/signature';
 
 describe('the Wrapped card', () => {
   it('names one year, or the span when the audit covers several', () => {
@@ -12,7 +13,7 @@ describe('the Wrapped card', () => {
   });
 
   it('fits a long history into the card, keeping friction visible', () => {
-    const ticks = Array.from({ length: 3000 }, (_, i) => ({ id: String(i), title: '', weight: (i % 10) / 10, month: '2026-01', ...(i % 7 === 3 ? { type: { id: 'voice' } as never } : {}) }));
+    const ticks: SigTick[] = Array.from({ length: 3000 }, (_, i) => ({ id: String(i), title: '', messages: 2, events: [], weight: (i % 10) / 10, month: '2026-01', ...(i % 7 === 3 ? { type: { id: 'voice' } as SigTick['type'] } : {}) }));
     const fit = fitTicks(ticks, 900);
     expect(fit.length).toBeLessThanOrEqual(600);
     expect(fit.filter((t) => t.type).length).toBeGreaterThan(fit.length / 2);

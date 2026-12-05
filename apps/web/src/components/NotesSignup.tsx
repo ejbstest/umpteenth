@@ -24,13 +24,26 @@ let typing = false;
 export const notesInProgress = () => typing;
 
 export const NOTES_PERKS = [
-  'Custom-instruction tricks that cut the follow-ups',
-  'Prompt hacks for ChatGPT, Claude and coding agents',
-  'New patterns Umpteenth can catch, as they ship',
-  'A nudge to re-run your audit and see what changed',
-];
+  'Hacks and workflows that get better answers, ready to copy',
+  'Custom instructions, memory and projects, set up right',
+  'Advanced techniques for agents, Claude Code and Codex',
+  'New AI tools worth your time, and the ones that aren’t',
+  'Early access to new Umpteenth features',
+]
 
-export function NotesSignup({ source, variant = 'card' }: { source: 'loading' | 'report' | 'landing'; variant?: 'card' | 'loading' }) {
+/** "You re-explained your voice 195 times." Built from the report in this browser; never sent. */
+const YOU: Record<string, string> = {
+  voice: 're-explained your voice',
+  length: 'asked AI for something shorter',
+  handoff: 'rebuilt your context for AI',
+  tells: 'scrubbed AI tells from a draft',
+  format: 'fixed the format AI gave you',
+  correction: 'corrected AI',
+  invented: 'caught AI inventing a fact',
+  over_asking: 'told AI to just decide',
+};
+
+export function NotesSignup({ source, variant = 'card', pattern }: { source: 'loading' | 'report' | 'landing' | 'fixes' | 'share'; variant?: 'card' | 'loading'; pattern?: { id: string; count: number } }) {
   const id = useId();
   const [email, setEmail] = useState('');
   const [state, setState] = useState<'idle' | 'sending' | 'done' | 'error'>(() => (signedUp() ? 'done' : 'idle'));
@@ -66,19 +79,21 @@ export function NotesSignup({ source, variant = 'card' }: { source: 'loading' | 
   };
 
   const loading = variant === 'loading';
+  const phrase = pattern && pattern.count > 1 ? YOU[pattern.id] : undefined;
+  const headline = phrase ? `You ${phrase} ${pattern!.count.toLocaleString('en-US')} times. Get the techniques that fix it.` : 'Get more out of AI than everyone else';
   return (
     <section aria-labelledby={`${id}-title`} data-notes="" className={cx('rounded-panel border border-line bg-white', loading ? 'p-6' : 'p-6 sm:p-8')}>
       {state === 'done' ? (
         <p role="status" className="m-0 text-body">
-          <span className="font-semibold">You’re on the list.</span> The first Umpteenth Notes arrives next month. Your chats stayed in this browser.
+          <span className="font-semibold">You’re in.</span> Watch your inbox for the first issue. Your chats stayed in this browser.
         </p>
       ) : (
         <>
-          <p className="m-0 text-small font-semibold uppercase tracking-wide text-slate">{loading ? 'While you wait' : 'Free, once a month'}</p>
+          <p className="m-0 text-small font-semibold uppercase tracking-wide text-slate">{loading ? 'While you wait' : 'Free newsletter'}</p>
           <h2 id={`${id}-title`} className="m-0 mt-1.5 font-display font-normal text-subsection">
-            Stop repeating yourself to AI, a little more each month
+            {headline}
           </h2>
-          <p className="m-0 mt-2 text-body text-slate">Umpteenth Notes is one short email a month:</p>
+          <p className="m-0 mt-2 text-body text-slate">Umpteenth Notes is practical AI know-how for everyone from first-timers to power users:</p>
           <ul className="m-0 mt-3 flex list-disc flex-col gap-1.5 pl-5 text-body">
             {NOTES_PERKS.map((p) => (
               <li key={p}>{p}</li>
@@ -104,11 +119,11 @@ export function NotesSignup({ source, variant = 'card' }: { source: 'loading' | 
               className="min-h-11 min-w-0 flex-1 basis-56 rounded-pill border border-line bg-white px-4 text-base"
             />
             <button type="submit" className={btn.primary} disabled={state === 'sending'}>
-              {state === 'sending' ? 'Sending…' : 'Send me the notes'}
+              {state === 'sending' ? 'Subscribing…' : 'Subscribe free'}
             </button>
           </form>
           <p id={`${id}-note`} className="m-0 mt-2.5 text-small text-slate" role={state === 'error' ? 'alert' : undefined}>
-            {state === 'error' ? 'That didn’t go through. Check the address and try again.' : 'Only your email is sent, to umpteenth.app. Never your chats or your audit. Unsubscribe anytime.'}
+            {state === 'error' ? 'That didn’t go through. Check the address and try again.' : 'Free. Only your email is sent, never your chats. Unsubscribe anytime.'}
           </p>
         </>
       )}

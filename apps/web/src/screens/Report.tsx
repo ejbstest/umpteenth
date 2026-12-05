@@ -271,6 +271,10 @@ export function Report() {
         </ul>
       </section>
 
+      <div className="mt-12 max-w-prose">
+        <NotesSignup source="report" pattern={report.types.find((t) => t.count > 0)} />
+      </div>
+
       <div className="flex flex-wrap items-start gap-14 pt-16">
         <section aria-labelledby="what-title" className="min-w-0 flex-1 basis-130">
           <h2 id="what-title" className={cx(sectionTitle, 'mb-1.5')}>
@@ -280,10 +284,6 @@ export function Report() {
           <PatternList report={report} rules={fixes.rules} replay={fixes.replay} />
         </section>
         <FixesPanel fixes={fixes} report={report} onFixes={(f) => useAudit.setState({ fixes: f })} />
-      </div>
-
-      <div className="mt-16 max-w-prose">
-        <NotesSignup source="report" />
       </div>
 
       <MissedGroups />
