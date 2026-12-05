@@ -9,7 +9,8 @@ test("the share card carries counts, never message text", async ({ page }) => {
   await page
     .getByRole("button", { name: /Run the audit/ })
     .click({ timeout: 30_000 });
-  await expect(page).toHaveURL(/\/report$/);
+  // The audit is shown step by step for about 7 s before the report opens (AnalyzingScreen).
+  await expect(page).toHaveURL(/\/report$/, { timeout: 20_000 });
   await page.getByRole("link", { name: "Make my AI Wrapped" }).click();
   for (const style of [/AI Wrapped:/, /^Signature:/]) {
     await page.getByLabel(style).check();

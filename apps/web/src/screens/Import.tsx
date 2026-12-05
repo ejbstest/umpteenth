@@ -1,6 +1,7 @@
 import { providerLabel } from '@umpteenth/parsers';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
+import { AnalyzingScreen } from '../components/AnalyzingScreen';
 import { DropZone } from '../components/DropZone';
 import { NotesSignup, notesInProgress } from '../components/NotesSignup';
 import { bytes, num, range } from '../lib/format';
@@ -83,7 +84,7 @@ function Parsing() {
   );
 }
 
-function Summary() {
+function Summary({ auditing, onAudit }: { auditing: boolean; onAudit: () => void }) {
   const navigate = useNavigate();
   const { summary, filters, setFilters, analyze, phase, analyzeStep, reset } = useAudit();
   const enableBeta = useSettings((s) => s.enableBeta);
@@ -104,6 +105,18 @@ function Summary() {
   }).length;
   const analyzing = phase === 'analyzing';
   const toggle = (list: string[], v: string) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
+  if (auditing)
+    return (
+      <AnalyzingScreen
+        total={included}
+        waiting={reportWaiting}
+        onDone={() => {
+          if (useAudit.getState().phase !== 'ready') return;
+          if (notesInProgress()) setReportWaiting(true);
+          else navigate('/report');
+        }}
+      />
+    );
 
   return (
     <div className="pt-12 sm:pt-18">
@@ -159,12 +172,10 @@ function Summary() {
         <form
           aria-labelledby="filters-title"
           className="flex min-w-0 flex-1 basis-110 flex-col gap-6 rounded-panel bg-white p-6 sm:p-8"
-          onSubmit={async (e) => {
+          onSubmit={(e) => {
             e.preventDefault();
-            await analyze();
-            if (useAudit.getState().phase !== 'ready') return;
-            if (notesInProgress()) setReportWaiting(true);
-            else navigate('/report');
+            onAudit();
+            void analyze();
           }}
         >
           <h2 id="filters-title" className={cx(sectionTitle, 'text-subsection')}>
@@ -268,8 +279,10 @@ function Failed() {
 
 export function Import() {
   const { phase, parse } = useAudit();
+  // Set once an audit starts here: the step-by-step screen stays up until it hands over to the report.
+  const [auditing, setAuditing] = useState(false);
   if (phase === 'parsing') return <Parsing />;
-  if (phase === 'summary' || phase === 'analyzing') return <Summary />;
+  if (phase === 'summary' || phase === 'analyzing' || (auditing && phase === 'ready')) return <Summary auditing={auditing} onAudit={() => setAuditing(true)} />;
   if (phase === 'error') return <Failed />;
   return (
     <div className="pt-12 sm:pt-18">

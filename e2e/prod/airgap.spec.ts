@@ -36,7 +36,8 @@ test('with the network gone, a full audit runs end to end', async ({ page, conte
   await page.locator('main').waitFor();
   await upload(page, 'chatgpt-export.zip', seededZip(160, 4242));
   await page.getByRole('button', { name: /Run the audit on 160 conversations/ }).click({ timeout: 30_000 });
-  await expect(page).toHaveURL(/\/report$/);
+  // The audit is shown step by step for about 7 s before the report opens (AnalyzingScreen).
+  await expect(page).toHaveURL(/\/report$/, { timeout: 20_000 });
   await expect(page.getByRole('heading', { level: 1 })).toContainText(/times\.$/);
   await expect(page.getByRole('img', { name: /^Signature chart of 160 conversations/ })).toBeVisible();
 

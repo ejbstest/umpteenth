@@ -9,8 +9,12 @@ test('drop an export, run the audit and use the report', async ({ page }) => {
   await expect(page.getByRole('heading', { name: /160 conversations found/ })).toBeVisible({ timeout: 30_000 });
   await expect(page.getByText('chatgpt-export.zip')).toBeVisible();
   await page.getByRole('button', { name: /Run the audit on 160 conversations/ }).click();
+  await expect(page.getByRole('heading', { name: 'Auditing 160 conversations' })).toBeVisible();
+  await expect(page.getByRole('list', { name: 'Audit steps' }).getByRole('listitem')).toHaveCount(5);
+  await expect(page.locator('[data-notes]')).toBeVisible();
 
-  await expect(page).toHaveURL(/\/report$/);
+  // The audit is shown step by step for about 7 s before the report opens (AnalyzingScreen).
+  await expect(page).toHaveURL(/\/report$/, { timeout: 20_000 });
   await expect(page.getByRole('heading', { level: 1 })).toContainText(/times\.$/);
   await expect(page.getByRole('img', { name: /^Signature chart of 160 conversations/ })).toBeVisible();
 

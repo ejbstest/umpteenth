@@ -15,7 +15,8 @@ async function summaryFor(page: Page, seed: number, conversations: number): Prom
   await open(page, '/import');
   await upload(page, `export-${seed}.zip`, seededZip(conversations, seed));
   await page.getByRole('button', { name: new RegExp(`Run the audit on ${conversations} conversations`) }).click({ timeout: 30_000 });
-  await expect(page).toHaveURL(/\/report$/);
+  // The audit is shown step by step for about 7 s before the report opens (AnalyzingScreen).
+  await expect(page).toHaveURL(/\/report$/, { timeout: 20_000 });
   await page.getByRole('link', { name: 'Team audit' }).click();
   const [d] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download my team summary' }).click()]);
   expect(d.suggestedFilename()).toBe('umpteenth-team-summary.json');
