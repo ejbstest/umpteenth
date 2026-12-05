@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { FixesPanel } from '../components/FixesPanel';
 import { NotesSignup } from '../components/NotesSignup';
-import { wrappedYear } from '../components/ShareCard';
+import { wrappedTag } from '../components/ShareCard';
 import { PatternList } from '../components/PatternList';
 import { Signature } from '../components/Signature';
 import { DEMO_MAX_MESSAGES } from '../lib/demo';
@@ -294,7 +294,7 @@ export function Report() {
 
       <section className="mt-16 flex flex-wrap items-center justify-between gap-5 border-t border-line pt-7">
         <div className="min-w-0">
-          <h2 className="m-0 font-display font-normal text-subsection">Your {wrappedYear(report)} AI Wrapped</h2>
+          <h2 className="m-0 font-display font-normal text-subsection">Your {wrappedTag(report)}</h2>
           <p className="m-0 mt-1.5 text-base text-slate">Your year with AI in numbers, as an image to share. Counts only, none of your messages.</p>
         </div>
         <Link to="/share" className={cx(btn.primary, 'px-5')}>

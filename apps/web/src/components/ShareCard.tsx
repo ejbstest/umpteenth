@@ -94,9 +94,12 @@ export const ShareCard = forwardRef<SVGSVGElement, Props>(function ShareCard({ r
   const rangeText = range(report.range.from, report.range.to);
   const title = style === 'wrapped' ? wrappedTitle(report) : cardHeadline(headline, report);
   const stats = useMemo(() => wrappedStats(report), [report]);
+  // Long histories have more conversations than the card has pixels: merge neighbours so the
+  // timeline fits, keeping any friction in a merged group visible.
+  const shown = useMemo(() => fitTicks(ticks, size === 'portrait' ? W - 176 : style === 'wrapped' ? 440 : W - 616 - 64), [ticks, size, style, W]);
 
   const layout = useMemo(() => {
-    if (style === 'wrapped') return wrappedLayout({ size, W, H, th, title, stats, ticks, url, year: wrappedYear(report) });
+    if (style === 'wrapped') return wrappedLayout({ size, W, H, th, title, stats, ticks: shown, url, tag: wrappedTag(report) });
     const texts: Txt[] = [];
     const rules: { x1: number; x2: number; y: number }[] = [];
     const glyphs: { t: FrictionSummary; x: number; y: number; s: number }[] = [];
@@ -135,7 +138,7 @@ export const ShareCard = forwardRef<SVGSVGElement, Props>(function ShareCard({ r
         const monthF: Font = { family: 'sans', size: 22 };
         const mt = sigTop + sigBox + 14;
         const mb = lineBoxes(1, mt, monthF);
-        mo.push(...monthTexts(ticks, inner, side, mb.baselines[0]!, monthF, th.secondary));
+        mo.push(...monthTexts(shown, inner, side, mb.baselines[0]!, monthF, th.secondary));
         const listTop = mt + mb.height + 64;
         const colW = (inner - 48) / 2;
         const labelF: Font = { family: 'sans', size: 26 };
@@ -188,7 +191,7 @@ export const ShareCard = forwardRef<SVGSVGElement, Props>(function ShareCard({ r
       rules.push({ x1: 616, x2: W - side, y: 136 + 200 + 1 });
       const monthF: Font = { family: 'sans', size: 16 };
       const mb = lineBoxes(1, 348, monthF);
-      months.push(...monthTexts(ticks, sig.w, 616, mb.baselines[0]!, monthF, th.secondary));
+      months.push(...monthTexts(shown, sig.w, 616, mb.baselines[0]!, monthF, th.secondary));
       const colW = (W - side * 2) / Math.max(1, types.length);
       const countF: Font = { family: 'display', size: 36 };
       const labelF: Font = { family: 'sans', size: 17 };
@@ -208,9 +211,9 @@ export const ShareCard = forwardRef<SVGSVGElement, Props>(function ShareCard({ r
     }
     return { texts, rules, glyphs, sig, months };
     // fontsReady re-runs the layout after the web fonts load.
-  }, [size, theme, title, rangeText, url, ticks, types, W, H, th, fontsReady, style, stats, report]);
+  }, [size, theme, title, rangeText, url, shown, types, W, H, th, fontsReady, style, stats, report]);
 
-  const sl = layoutSignature(ticks.length, layout.sig.w, 1);
+  const sl = layoutSignature(shown.length, layout.sig.w, 1);
   const desc =
     style === 'wrapped'
       ? `${title} ${stats.map((s) => `${s.value} ${s.label}`).join('; ')}. ${rangeText}.`
@@ -224,7 +227,7 @@ export const ShareCard = forwardRef<SVGSVGElement, Props>(function ShareCard({ r
         <Text key={i} t={t} />
       ))}
       <g aria-hidden="true">
-        {layout.sig.w > 0 && ticks.map((t, i) => {
+        {layout.sig.w > 0 && shown.map((t, i) => {
           const h = barHeight(t.weight, layout.sig.min, layout.sig.max);
           const w = sl.barWidth(!!t.type);
           return <rect key={t.id} x={layout.sig.x + sl.x(i)} y={layout.sig.top + layout.sig.h - h} width={w} height={h} rx={1} fill={t.type ? typeColor(t.type, th.dark) : th.tick} />;
@@ -248,13 +251,18 @@ function monthTexts(ticks: SigTick[], width: number, left: number, baseline: num
   const sl = layoutSignature(ticks.length, width, 1);
   const seen = new Set<string>();
   const out: Txt[] = [];
+  const years = new Set(ticks.map((t) => t.month?.slice(0, 4)).filter(Boolean));
+  const multiYear = years.size > 1;
   ticks.forEach((t, i) => {
     if (!t.month || seen.has(t.month)) return;
     seen.add(t.month);
+    // Over several years, label only the years (at each one's first conversation).
+    if (multiYear && seen.has(t.month.slice(0, 4))) return;
+    if (multiYear) seen.add(t.month.slice(0, 4));
     const x = left + sl.x(i);
     const prev = out[out.length - 1];
     if (prev && x - prev.x < f.size * 2.4) return;
-    out.push({ x, y: baseline, text: monthShort(t.month), f, fill });
+    out.push({ x, y: baseline, text: multiYear ? t.month.slice(0, 4) : monthShort(t.month), f, fill });
   });
   const last = out[out.length - 1];
   if (last && left + width - last.x < f.size * 2) {
@@ -269,8 +277,38 @@ export function wrappedYear(report: Pick<AuditReport, 'range'>): number {
   return report.range.to ? new Date(report.range.to).getUTCFullYear() : new Date().getUTCFullYear();
 }
 
+/** The first and last year of the audit, or one year twice. */
+export function wrappedYears(report: Pick<AuditReport, 'range'>): [number, number] {
+  const last = wrappedYear(report);
+  const first = report.range.from ? new Date(report.range.from).getUTCFullYear() : last;
+  return [Math.min(first, last), last];
+}
+
+/** "My 2026 with AI." for one year; "My AI years, 2023 to 2026." when the audit spans more. */
 export function wrappedTitle(report: Pick<AuditReport, 'range'>): string {
-  return `My ${wrappedYear(report)} with AI.`;
+  const [a, b] = wrappedYears(report);
+  return a === b ? `My ${b} with AI.` : `My AI years, ${a} to ${b}.`;
+}
+
+/** "2026 AI Wrapped", or "AI Wrapped 2023–2026". */
+export function wrappedTag(report: Pick<AuditReport, 'range'>): string {
+  const [a, b] = wrappedYears(report);
+  return a === b ? `${b} AI Wrapped` : `AI Wrapped ${a}–${b}`;
+}
+
+/** Merges neighbouring ticks so at most one bar per 1.5 px remains. A merged bar keeps a friction type if any member had one, and the tallest weight. */
+export function fitTicks(ticks: SigTick[], width: number): SigTick[] {
+  const max = Math.max(1, Math.floor(width / 1.5));
+  if (ticks.length <= max) return ticks;
+  const per = ticks.length / max;
+  const out: SigTick[] = [];
+  for (let i = 0; i < max; i++) {
+    const group = ticks.slice(Math.floor(i * per), Math.floor((i + 1) * per));
+    if (group.length === 0) continue;
+    const pick = group.find((t) => t.type) ?? group[0]!;
+    out.push({ ...pick, weight: Math.max(...group.map((t) => t.weight)), month: group.find((t) => t.month)?.month ?? pick.month });
+  }
+  return out;
 }
 
 /** "10 a.m.", "noon", "11 p.m." */
@@ -313,8 +351,8 @@ export function wrappedStats(report: Pick<AuditReport, 'types' | 'totals' | 'usa
   return out.slice(0, 6);
 }
 
-function wrappedLayout(o: { size: CardSize; W: number; H: number; th: Theme; title: string; stats: WrappedStat[]; ticks: SigTick[]; url: string; year: number }) {
-  const { size, W, H, th, title, stats, ticks, url, year } = o;
+function wrappedLayout(o: { size: CardSize; W: number; H: number; th: Theme; title: string; stats: WrappedStat[]; ticks: SigTick[]; url: string; tag: string }) {
+  const { size, W, H, th, title, stats, ticks, url, tag } = o;
   const texts: Txt[] = [];
   const rules: { x1: number; x2: number; y: number }[] = [];
   const months: Txt[] = [];
@@ -327,7 +365,7 @@ function wrappedLayout(o: { size: CardSize; W: number; H: number; th: Theme; tit
     const tagF: Font = { family: 'sans', size: 26, weight: 600 };
     const asc = Math.max(metrics(logoF).ascent, metrics(tagF).ascent);
     const headerBottom = 88 + asc + Math.max(metrics(logoF).descent, metrics(tagF).descent);
-    texts.push({ x: side, y: 88 + asc, text: 'Umpteenth', f: logoF, fill: th.text }, { x: W - side, y: 88 + asc, text: `${year} AI Wrapped`, f: tagF, fill: th.secondary, anchor: 'end' });
+    texts.push({ x: side, y: 88 + asc, text: 'Umpteenth', f: logoF, fill: th.text }, { x: W - side, y: 88 + asc, text: tag, f: tagF, fill: th.secondary, anchor: 'end' });
     const h1F: Font = { family: 'display', size: 112, tracking: -0.025 };
     const lines = wrap(title, h1F, inner);
     const h1 = lineBoxes(lines.length, headerBottom + 72, h1F, 1.0);
@@ -374,7 +412,7 @@ function wrappedLayout(o: { size: CardSize; W: number; H: number; th: Theme; tit
   const logoF: Font = { family: 'display', size: 28 };
   const tagF: Font = { family: 'sans', size: 20, weight: 600 };
   const asc = Math.max(metrics(logoF).ascent, metrics(tagF).ascent);
-  texts.push({ x: side, y: 56 + asc, text: 'Umpteenth', f: logoF, fill: th.text }, { x: W - side, y: 56 + asc, text: `${year} AI Wrapped`, f: tagF, fill: th.secondary, anchor: 'end' });
+  texts.push({ x: side, y: 56 + asc, text: 'Umpteenth', f: logoF, fill: th.text }, { x: W - side, y: 56 + asc, text: tag, f: tagF, fill: th.secondary, anchor: 'end' });
   const h1F: Font = { family: 'display', size: 56, tracking: -0.02 };
   const lines = wrap(title, h1F, 440).slice(0, 3);
   const h1 = lineBoxes(lines.length, 132, h1F, 1.02);

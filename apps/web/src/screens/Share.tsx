@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { CARD_SIZES, cardHeadline, ShareCard, wrappedYear, type CardSize, type CardStyle, type CardTheme, type HeadlineChoice } from '../components/ShareCard';
+import { CARD_SIZES, cardHeadline, ShareCard, wrappedTag, wrappedYear, wrappedYears, type CardSize, type CardStyle, type CardTheme, type HeadlineChoice } from '../components/ShareCard';
 import { download } from '../lib/actions';
 import { cardPng, copyPng } from '../lib/cardImage';
 import { DEMO_MAX_MESSAGES } from '../lib/demo';
 import { signatureTicks } from '../lib/signature';
-import { btn, sectionTitle } from '../lib/ui';
+import { btn, cx, sectionTitle } from '../lib/ui';
 import { useAudit } from '../store/audit';
 import { DEFAULTS, useSettings } from '../store/settings';
 import { useToast } from '../store/toast';
@@ -27,7 +27,7 @@ function Choice<T extends string>({ legend, name, value, options, onChange }: { 
 }
 
 export function Share() {
-  const { report, demo } = useAudit();
+  const { report, demo, summary, phase, setFilters, analyze } = useAudit();
   const { shareUrl, update } = useSettings();
   const [style, setStyle] = useState<CardStyle>('wrapped');
   const [size, setSize] = useState<CardSize>('portrait');
@@ -44,7 +44,7 @@ export function Share() {
   if (!report) return <NoAudit />;
   const url = shareUrl.trim() || DEFAULTS.shareUrl;
   const { width, height } = CARD_SIZES[size];
-  const fileName = style === 'wrapped' ? `umpteenth-${wrappedYear(report)}-ai-wrapped-${width}x${height}.png` : `umpteenth-card-${width}x${height}.png`;
+  const fileName = style === 'wrapped' ? `umpteenth-${[...new Set(wrappedYears(report))].join('-')}-ai-wrapped-${width}x${height}.png` : `umpteenth-card-${width}x${height}.png`;
   const render = () => {
     if (!svg.current) throw new Error('The card is not on the page yet.');
     return cardPng(svg.current, width, height);
@@ -87,10 +87,28 @@ export function Share() {
             value={style}
             onChange={setStyle}
             options={[
-              { id: 'wrapped', label: `${wrappedYear(report)} AI Wrapped: your year in numbers` },
+              { id: 'wrapped', label: `${wrappedTag(report)}: your year in numbers` },
               { id: 'signature', label: 'Signature: one pattern and your timeline' },
             ]}
           />
+          {style === 'wrapped' && !demo && summary && wrappedYears(report)[0] !== wrappedYears(report)[1] && (
+            <div className="rounded-panel border border-line bg-white p-4">
+              <p className="m-0 text-ui">
+                Your audit covers {wrappedYears(report)[0]} to {wrappedYears(report)[1]}, so the card counts all of it.
+              </p>
+              <button
+                type="button"
+                className={cx(btn.secondary, 'mt-3')}
+                disabled={phase === 'analyzing'}
+                onClick={async () => {
+                  setFilters({ from: `${wrappedYear(report)}-01-01`, to: undefined });
+                  await analyze();
+                }}
+              >
+                {phase === 'analyzing' ? 'Counting…' : `Make it ${wrappedYear(report)} only`}
+              </button>
+            </div>
+          )}
           <Choice legend="Size" name="size" value={size} onChange={setSize} options={(Object.keys(CARD_SIZES) as CardSize[]).map((id) => ({ id, label: CARD_SIZES[id].label }))} />
           <Choice
             legend="Theme"
