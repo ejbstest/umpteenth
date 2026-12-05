@@ -389,8 +389,8 @@ export function Settings() {
           Save names
         </button>
       </Section>
-      <Section title="Formats" intro="Gemini Takeout and Perplexity exports have not been checked against real files yet, so they are off until you turn them on.">
-        <Toggle label="Read beta formats (Gemini, Perplexity)" checked={s.enableBeta} onChange={(enableBeta) => s.update({ enableBeta })} />
+      <Section title="Formats" intro="Gemini Takeout exports have not been checked against a real file yet, so they are off until you turn them on.">
+        <Toggle label="Read beta formats (Gemini)" checked={s.enableBeta} onChange={(enableBeta) => s.update({ enableBeta })} />
       </Section>
       <Section title="Instruction length" intro="ChatGPT allows 1,500 characters of custom instructions on Free and Go, and 5,000 on paid plans.">
         <fieldset className="m-0 border-0 p-0">

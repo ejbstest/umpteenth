@@ -15,7 +15,7 @@ export function Privacy() {
   return (
     <div className="pt-12 sm:pt-18">
       <h1 className="m-0 max-w-headline font-display text-display-sm font-normal sm:text-display">Your files stay in this browser</h1>
-      <p className="m-0 mt-6 max-w-lead text-lead text-slate">Umpteenth has no server and no account. Your export is read by code running in this tab, and nothing you import is uploaded.</p>
+      <p className="m-0 mt-6 max-w-lead text-lead text-slate">Umpteenth has no server and no account. Your export is read by code running in this tab, and nothing you import is uploaded. If you sign up for Umpteenth Notes, the email address you type is sent to this site, and nothing else with it.</p>
 
       <div className="mt-14 flex flex-wrap items-start gap-14">
         <section aria-labelledby="verify-title" className="min-w-0 flex-1 basis-130">

@@ -1,5 +1,6 @@
 import { isGeminiActivity } from './providers/gemini';
 import { looksLikePerplexity } from './providers/markdown';
+import { isPerplexityThread } from './providers/perplexity';
 import type { Provider } from './types';
 import { isObject, normalizeRole } from './util';
 
@@ -11,6 +12,7 @@ export type RecordKind =
   | 'claude-code-line'
   | 'codex-line'
   | 'gemini-activity'
+  | 'perplexity-thread'
   | 'takeout-other'
   | 'generic-conversation'
   | 'generic-message'
@@ -33,6 +35,7 @@ export function recordKind(v: unknown): RecordKind {
   ) {
     return 'claude-code-line';
   }
+  if (isPerplexityThread(v)) return 'perplexity-thread';
   if (isGeminiActivity(v)) return 'gemini-activity';
   // Other Google products in the same My Activity file. Recognized, then left out.
   if (typeof v.header === 'string' && typeof v.title === 'string' && typeof v.time === 'string' && Array.isArray(v.products)) return 'takeout-other';
@@ -56,6 +59,8 @@ export function providerOfKind(k: RecordKind): Provider | 'unknown' {
       return 'codex';
     case 'gemini-activity':
       return 'gemini';
+    case 'perplexity-thread':
+      return 'perplexity';
     case 'generic-conversation':
     case 'generic-message':
       return 'generic';
@@ -102,7 +107,12 @@ export function detectProvider(sample: unknown): Provider | 'unknown' {
       }
       return 'unknown';
     }
-    return providerOfKind(recordKind(sample));
+    const direct = providerOfKind(recordKind(sample));
+    // A wrapper object such as {"conversations": [...]} (Perplexity's export): judge its first array of records.
+    if (direct === 'unknown' && isObject(sample)) {
+      for (const v of Object.values(sample)) if (Array.isArray(v) && v.length > 0) return detectProvider(v);
+    }
+    return direct;
   } catch {
     return 'unknown';
   }

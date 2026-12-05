@@ -7,6 +7,7 @@ import { CodexCollector } from './providers/codex';
 import { GeminiCollector } from './providers/gemini';
 import { GenericCollector } from './providers/generic';
 import { looksLikePerplexity, parseMarkdownThread } from './providers/markdown';
+import { PerplexityCollector } from './providers/perplexity';
 import type { AdapterContext, Collector } from './providers/types';
 import { computeStats } from './stats';
 import { JsonArraySplitter, LineSplitter } from './stream/json-array';
@@ -116,6 +117,9 @@ class Session {
         break;
       case 'gemini-activity':
         this.sharedCollector('gemini', () => new GeminiCollector()).accept(record, ctx);
+        break;
+      case 'perplexity-thread':
+        this.sharedCollector('perplexity', () => new PerplexityCollector()).accept(record, ctx);
         break;
       case 'generic-conversation':
       case 'generic-message':
@@ -300,12 +304,7 @@ class EntrySink {
   private finishText(): void {
     const text = this.joined();
     const provider = looksLikePerplexity(text) ? 'perplexity' : 'generic';
-    // Markdown transcripts are read by a heuristic, so they count as beta even when generic.
-    if (!this.session.opts.enableBeta) {
-      this.session.betaBlocked.set('perplexity', (this.session.betaBlocked.get('perplexity') ?? 0) + 1);
-      this.knownRecords++;
-      return;
-    }
+    // Markdown transcripts are read by default, but by a heuristic, so the report flags them.
     const c = parseMarkdownThread(text, this.file.key, provider);
     if (c) {
       this.session.conversations.push(c);

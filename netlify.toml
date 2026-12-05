@@ -1,4 +1,4 @@
-# Netlify: a static site, no functions, no server. Not deployed yet.
+# Netlify: a static site, no functions, no server. Live at umpteenth.app since 2026-12-04 (uploaded as a prebuilt folder; see docs/PLAN.md).
 # The security headers must match apps/web/src/security/policy.ts (SECURITY_HEADERS);
 # apps/web/test/security.test.ts checks that they do.
 

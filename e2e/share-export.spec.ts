@@ -50,6 +50,8 @@ for (const size of SIZES) {
   for (const theme of ['ink', 'mist'] as const) {
     test(`the ${size.id} ${theme} card downloads as an exact PNG that matches the screen`, async ({ page }, info) => {
       await open(page, '/share?demo=reference');
+      // The /card reference page draws the Signature card, so compare that one.
+      await page.getByLabel(/^Signature:/).check();
       await page.getByLabel(size.label).check();
       await page.getByLabel(theme === 'ink' ? 'Ink' : 'Mist', { exact: true }).check();
       const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download image' }).click()]);

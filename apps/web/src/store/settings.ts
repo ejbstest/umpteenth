@@ -3,7 +3,7 @@ import type { ProviderId } from '@umpteenth/llm';
 import { create } from 'zustand';
 
 export interface Settings {
-  /** Read formats not yet checked against a real file (Gemini, Perplexity). */
+  /** Read formats not yet checked against a real file (Gemini). */
   enableBeta: boolean;
   /** Names to remove before anything is shown in a preview or sent. */
   redactNames: string[];

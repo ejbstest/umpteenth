@@ -3,6 +3,8 @@ import { fixesZip, type Fixes } from '@umpteenth/fixes';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { FixesPanel } from '../components/FixesPanel';
+import { NotesSignup } from '../components/NotesSignup';
+import { wrappedTag } from '../components/ShareCard';
 import { PatternList } from '../components/PatternList';
 import { Signature } from '../components/Signature';
 import { DEMO_MAX_MESSAGES } from '../lib/demo';
@@ -280,6 +282,10 @@ export function Report() {
         <FixesPanel fixes={fixes} report={report} onFixes={(f) => useAudit.setState({ fixes: f })} />
       </div>
 
+      <div className="mt-16 max-w-prose">
+        <NotesSignup source="report" />
+      </div>
+
       <MissedGroups />
 
       <UsageSection report={report} />
@@ -288,11 +294,11 @@ export function Report() {
 
       <section className="mt-16 flex flex-wrap items-center justify-between gap-5 border-t border-line pt-7">
         <div className="min-w-0">
-          <h2 className="m-0 font-display font-normal text-subsection">Share your signature</h2>
-          <p className="m-0 mt-1.5 text-base text-slate">The card shows counts and the timeline. None of your messages.</p>
+          <h2 className="m-0 font-display font-normal text-subsection">Your {wrappedTag(report)}</h2>
+          <p className="m-0 mt-1.5 text-base text-slate">Your year with AI in numbers, as an image to share. Counts only, none of your messages.</p>
         </div>
         <Link to="/share" className={cx(btn.primary, 'px-5')}>
-          Make a share card
+          Make my AI Wrapped
         </Link>
       </section>
     </>
