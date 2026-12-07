@@ -24,28 +24,45 @@
     Referrer-Policy = "no-referrer"
     X-Frame-Options = "DENY"
     Cross-Origin-Opener-Policy = "same-origin"
-    Cross-Origin-Resource-Policy = "same-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
     Strict-Transport-Security = "max-age=31536000; includeSubDomains"
 
+# The app's own code, fonts and model files load only on this site (Cross-Origin-Resource-Policy).
+# It is not set on every path: the link-preview image and the icon must load on other sites,
+# such as Reddit, LinkedIn and Slack, which show them in link previews.
 # Hashed files never change.
 [[headers]]
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+    Cross-Origin-Resource-Policy = "same-origin"
 
 [[headers]]
   for = "/ort/*"
   [headers.values]
     Cache-Control = "public, max-age=604800"
+    Cross-Origin-Resource-Policy = "same-origin"
+
+[[headers]]
+  for = "/social-preview.png"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+    Cross-Origin-Resource-Policy = "cross-origin"
+
+[[headers]]
+  for = "/favicon.svg"
+  [headers.values]
+    Cross-Origin-Resource-Policy = "cross-origin"
 
 # The service worker and the boot script must always be checked for a new version.
 [[headers]]
   for = "/sw.js"
   [headers.values]
     Cache-Control = "no-cache"
+    Cross-Origin-Resource-Policy = "same-origin"
 
 [[headers]]
   for = "/boot.js"
   [headers.values]
     Cache-Control = "no-cache"
+    Cross-Origin-Resource-Policy = "same-origin"
