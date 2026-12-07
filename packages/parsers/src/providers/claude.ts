@@ -61,6 +61,11 @@ function contentBlocks(items: unknown[], ctx: AdapterContext): Block[] {
         if (text) out.push({ type: 'thinking', text });
         break;
       }
+      case 'token_budget':
+      case 'injected_prompt_block':
+      case 'document':
+        // Non-display blocks. Named files are collected from message metadata.
+        break;
       case 'image':
         out.push({ type: 'image_ref' });
         break;
@@ -102,13 +107,11 @@ export function convertClaudeConversation(raw: unknown, ctx: AdapterContext): No
       continue;
     }
     const content = Array.isArray(m.content) ? m.content : [];
-    let blocks = content.length > 0 ? contentBlocks(content, ctx) : [];
-    if (!blocks.some((b) => b.type === 'text' || b.type === 'code') && typeof m.text === 'string') {
-      blocks = [...splitFenced(m.text), ...blocks];
-    }
+    // Structured turns can repeat hidden/tool content in the legacy text field.
+    let blocks = content.length ? contentBlocks(content, ctx) : splitFenced(str(m.text) ?? '');
     blocks = [...blocks, ...fileBlocks(m)];
     if (!includeThinking) blocks = blocks.filter((b) => b.type !== 'thinking');
-    if (blocks.length === 0) continue;
+    // Keep even empty nodes until the active branch has been traced.
     const msg = makeMessage({ id: str(m.uuid) ?? `${i}`, role, blocks, createdAt: toIso(m.created_at), index: 0 }) as NormalizedMessage & { _parent?: string };
     const parent = str(m.parent_message_uuid);
     if (parent) msg._parent = parent;
@@ -116,7 +119,7 @@ export function convertClaudeConversation(raw: unknown, ctx: AdapterContext): No
   }
 
   // Branches, when the export records parent links.
-  let messages: NormalizedMessage[] = all;
+  let messages = all;
   let edits = 0;
   let regenerations = 0;
   let branches = 1;
@@ -137,10 +140,12 @@ export function convertClaudeConversation(raw: unknown, ctx: AdapterContext): No
       if (a > 1) regenerations += a - 1;
     }
     branches = Math.max(1, all.filter((m) => !(children.get(m.id)?.length)).length);
-    // The active branch ends at the last message in export order.
+    // Ignore an unrelated blank trailer, but follow a linked empty leaf:
+    // its parent can be on a different branch from the last visible message.
+    const tip = all.findLast((m) => m.blocks.length > 0 || (m._parent && byId.has(m._parent)));
     const path: (NormalizedMessage & { _parent?: string })[] = [];
     const seen = new Set<string>();
-    for (let m = all[all.length - 1]; m && !seen.has(m.id); m = m._parent ? byId.get(m._parent) : undefined) {
+    for (let m = tip; m && !seen.has(m.id); m = m._parent ? byId.get(m._parent) : undefined) {
       seen.add(m.id);
       path.push(m);
     }
@@ -150,8 +155,17 @@ export function convertClaudeConversation(raw: unknown, ctx: AdapterContext): No
       messages = [...path.map((m) => ({ ...m, branch: 0 })), ...rest.map((m) => ({ ...m, branch: 1 }))];
     } else messages = path;
   }
-  for (const m of messages as (NormalizedMessage & { _parent?: string })[]) {
-    if (m._parent && byId.has(m._parent)) m.parentId = m._parent;
+  // Omit suppressed nodes from output and link each child to its nearest
+  // retained ancestor. Guard against malformed parent cycles as on the active path.
+  messages = messages.filter((m) => m.blocks.length > 0);
+  for (const m of messages) {
+    let parent = m._parent ? byId.get(m._parent) : undefined;
+    const visited = new Set([m.id]);
+    while (parent && !parent.blocks.length && !visited.has(parent.id)) {
+      visited.add(parent.id);
+      parent = parent._parent ? byId.get(parent._parent) : undefined;
+    }
+    if (parent && !visited.has(parent.id)) m.parentId = parent.id;
     delete m._parent;
   }
 
