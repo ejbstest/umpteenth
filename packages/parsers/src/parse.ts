@@ -30,7 +30,7 @@ export function providerLabel(p: string): string {
 }
 
 // Zip entries that never hold conversations. users.json holds account details and is never read.
-const SKIP_ENTRY = /(^|\/)(__MACOSX\/|\.DS_Store$|users?\.json$|message_feedback\.json$|shared_conversations\.json$|model_comparisons\.json$|chat\.html$)/i;
+const SKIP_ENTRY = /(^|\/)(__MACOSX\/|\.DS_Store$|users?\.json$|login_history\.json$|message_feedback\.json$|shared_conversations\.json$|model_comparisons\.json$|chat\.html$)/i;
 const READ_ENTRY = /\.(json|jsonl|ndjson|md|markdown|txt)$/i;
 
 const decoder = new TextDecoder();
@@ -315,11 +315,32 @@ class EntrySink {
   }
 }
 
+// Count bytes actually emitted by the inflater, independent of ZIP header sizes.
+// Each worker selection shares one budget. Raw JSON still streams without this cap.
+const ZIP_LIMIT = 192 * 1024 * 1024;
+const ZIP_STEP = 16 * 1024;
+export class ZipBudget {
+  private remaining = ZIP_LIMIT;
+
+  get exceeded() {
+    return this.remaining < 0;
+  }
+
+  consume(bytes: number) {
+    this.remaining -= bytes;
+    if (this.exceeded) throw new Error('ZIP data exceeds 192 MiB after decompression. Choose fewer files or use the unzipped conversations.json.');
+  }
+}
+
 /**
  * Parses an export: a zip, a JSON or JSONL file, or a Markdown thread.
  * Never throws on unknown or damaged input. Problems come back as warnings.
  */
 export async function parseExport(input: ParseInput, opts: ParseOptions = {}): Promise<ParseResult> {
+  return parseWithBudget(input, opts, new ZipBudget());
+}
+
+export async function parseWithBudget(input: ParseInput, opts: ParseOptions, budget: ZipBudget): Promise<ParseResult> {
   const session = new Session(opts);
   const every = opts.progressEvery ?? 1 << 20;
   let source;
@@ -347,9 +368,13 @@ export async function parseExport(input: ParseInput, opts: ParseOptions = {}): P
             entryName = file.name;
             file.ondata = (err, data, final) => {
               if (err) {
+                // fflate catches exceptions from a deflated entry's callback and
+                // calls it again with the error. Abort the archive on overflow.
+                if (budget.exceeded) throw err;
                 session.warnings.add(`${file.name}: could not be decompressed (${err.message})`);
                 return;
               }
+              budget.consume(data.byteLength);
               if (data.length > 0) entry.push(data);
               if (final) entry.end();
             };
@@ -358,8 +383,10 @@ export async function parseExport(input: ParseInput, opts: ParseOptions = {}): P
           zip.register(UnzipInflate);
         } else sink = new EntrySink(session, entryName);
       }
-      if (zip) zip.push(chunk, false);
-      else sink!.push(chunk);
+      if (zip) {
+        // Limit how much highly compressible data can inflate between checks.
+        for (let i = 0; i < chunk.length; i += ZIP_STEP) zip.push(chunk.subarray(i, i + ZIP_STEP), false);
+      } else sink!.push(chunk);
       bytesRead += chunk.length;
       if (bytesRead - lastReport >= every) {
         lastReport = bytesRead;
@@ -369,6 +396,11 @@ export async function parseExport(input: ParseInput, opts: ParseOptions = {}): P
     if (zip) zip.push(new Uint8Array(0), true);
     else sink?.end();
   } catch (e) {
+    if (budget.exceeded) {
+      session.conversations.length = 0;
+      report('done');
+      return emptyResult([(e as Error).message]);
+    }
     session.warnings.add(`The file could not be read completely (${(e as Error).message}). Results include what was read before the error`);
   }
   session.finish();

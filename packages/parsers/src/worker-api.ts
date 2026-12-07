@@ -1,4 +1,4 @@
-import { mergeResults, parseExport } from './parse';
+import { mergeResults, parseWithBudget, ZipBudget } from './parse';
 import { redact, type RedactOptions, type RedactionReport } from './redact';
 import type { NormalizedConversation, ParseOptions, ParseProgress, ParseResult, Provider } from './types';
 
@@ -62,16 +62,22 @@ export function createParserApi() {
   let current: ParseResult | undefined;
   return {
     async parse(files: ParseFile[], opts: WorkerParseOptions = {}, onProgress?: (p: FileProgress) => void): Promise<ParseSummary> {
+      const budget = new ZipBudget();
       const results: ParseResult[] = [];
       const fileInfo: ParseSummary['files'] = [];
       for (const [i, f] of files.entries()) {
         const totalBytes = sizeOf(f.data);
-        const r = await parseExport(f.data, {
+        const r = await parseWithBudget(f.data, {
           ...opts,
           fileName: f.name,
           ...(totalBytes === undefined ? {} : { totalBytes }),
           onProgress: onProgress ? (p) => onProgress({ ...p, file: f.name, fileIndex: i, fileCount: files.length }) : undefined,
-        });
+        }, budget);
+        if (budget.exceeded) {
+          // Do not publish a partial batch or keep a previous audit accessible.
+          current = r;
+          return { ...r, conversations: [], files: [] };
+        }
         results.push(r);
         fileInfo.push({ name: f.name, provider: r.provider, conversations: r.conversations.length });
       }
